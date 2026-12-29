@@ -1,0 +1,24 @@
+component,field,type,constraints,meaning
+HomeScene,levels,object,Per key integer 0..100 or object with level 1..100 and color string,Blank keys unchanged and zero off
+GET /control/admin/scenes/new/,target level color second,query,Admin only optional prefill with valid target and level and color and optional second,Preview saved settings without execution
+POST /control/admin/scenes/,color_<key>,string,Optional for positive levels in create and edit,Only Hue and practice support color
+group_key,keys,list,Sorted unique selected keys joined with commas,SHA-256 first 20 hex characters
+HomeRule,scene,string,room:group:preset or existing selection,Room membership bound at save
+bridge_config,lights,object,Protected base plus active extras at most 32 keys,Used by bridge_client on worker reads and dispatch
+POST /control/lighting/,action,string,off or level or color or effect or stop,Manual control with verified identity and CSRF
+POST /control/lighting/,target,string,bulb-key or room-digest or all-digest required except stop,Recomputed against selected lamps
+POST /control/lighting/,level,integer,1 through 100 required except stop and off,Static brightness or pattern peak
+POST /control/lighting/,color,string,Nonblack #RRGGBB or white Kelvin 2000 through 6500,Required for color and effect
+POST /control/lighting/,second,string,Optional second static color or white,Applied to alternating lights
+POST /control/lighting/,confirm,string,play for effect only,Manual authorization to start pattern
+POST /control/lighting/,response,JSON,Event id and detail and status or stopping,Queued or simulated or busy or stop requested
+HomeEvent,command,object,levels with optional colors or keys and effect plus optional stop boolean,Resolved target and server-validated playback instructions
+pattern,kind,string,breathe flag aurora volley embers chase flash custom,Approved effect only
+pattern,speed,integer,1500 or 2500 or 4000 milliseconds,Flash twice always uses 1500
+pattern,sequence,repeated string,Two to six colors for custom,Order preserved
+pattern,blend,string,steps fade or wave for custom,Transition style
+GET /control/lighting/preview/,target and effect fields,query,Valid selection of up to eight and same parameters as playback,Returns target and frames without delivery
+GET /control/lighting/status/,id,integer,Optional positive event number,Author receipt for five minutes or unknown
+GET /control/lighting/status/,response,JSON,Active effect label and stopping flag and lights plus optional status,Cached on brightness and stale fields only
+dispatch,client and stop,object,Use new bridge client on null and optional worker stop event,Restores on observed interruption
+playback,delivery,manual,Expire queued effects after 5 seconds and interrupt on another command,See home_playback.csv

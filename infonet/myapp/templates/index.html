@@ -3,7 +3,7 @@
 
 {% block title %}Den - Home{% endblock %}
 
-{% block extra_css %}<link rel="stylesheet" href="{% static 'den/index.css' %}">{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'den/index.css' %}?v=tv1">{% endblock %}
 
 {% block content %}
 <div class="hero">
@@ -11,6 +11,12 @@
     <h1>Welcome to Den</h1>
     <p class="lead">Your cozy household hub</p>
 </div>
+
+<a href="{% url 'tv' %}" class="card home-tv" aria-label="Open Den TV">
+    <span class="home-tv-icon" aria-hidden="true">📺</span>
+    <span>Den TV</span>
+    <span class="home-tv-action">Open <span aria-hidden="true">→</span></span>
+</a>
 
 <div class="row home-feature-grid">
     <div class="col-md-6 mb-4">
@@ -46,6 +52,22 @@
             <h3>Recipes</h3>
             <p>Your family's favorite meals, all in one place.<br>Easy to find, easy to plan.</p>
             <a href="{% url 'recipe_list' %}" class="btn btn-primary">Browse Recipes</a>
+        </div>
+    </div>
+    <div class="col-md-6 mb-4">
+        <div class="card feature-card">
+            <span class="feature-icon" aria-hidden="true">🏋️</span>
+            <h3>Fitness</h3>
+            <p>Plan your next 90 minutes at the gym. Log sets and see what to lift next.</p>
+            <a href="{% url 'workouts' %}" class="btn btn-primary">Open Fitness</a>
+        </div>
+    </div>
+    <div class="col-md-6 mb-4">
+        <div class="card feature-card">
+            <span class="feature-icon" aria-hidden="true">💡</span>
+            <h3>Home Control</h3>
+            <p>Set the lights, choose a scene or pause household routines.</p>
+            <a href="{% url 'control' %}" class="btn btn-primary">Open Control</a>
         </div>
     </div>
 </div>

@@ -1,53 +1,66 @@
 {% extends 'base.html' %}
-{% load static %}
+{% load static tz %}
 
 {% block title %}Recipes - Den{% endblock %}
-
-{% block extra_css %}<link rel="stylesheet" href="{% static 'den/recipes-recipe_list.css' %}">{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'den/column_controls.css' %}">
+<link rel="stylesheet" href="{% static 'den/recipes-recipe_list.css' %}">
+{% endblock %}
+{% block extra_js %}<script defer src="{% static 'den/column_controls.js' %}"></script>{% endblock %}
 
 {% block content %}
-<div class="page-header">
-    <h1><span class="icon">🍳</span> Recipes</h1>
+<header class="page-header">
+    <h1><span class="icon" aria-hidden="true">&#127859;</span> Recipes</h1>
     <a href="{% url 'recipe_create' %}" class="btn btn-primary">+ Add Recipe</a>
-</div>
-
+</header>
 {% if recipes %}
-<div class="row">
-    {% for recipe in recipes %}
-    <div class="col-md-6 col-lg-4 mb-4">
-        <div class="card recipe-card">
-            <div class="card-body">
-                <h3 class="recipe-name">{{ recipe.name }}</h3>
-                <span class="protein-badge protein-{{ recipe.protein_type }}">
-                    {{ recipe.get_protein_type_display }}
-                </span>
-                <div class="ingredients-preview">
-                    {% if recipe.ingredients %}
-                        {{ recipe.ingredients|slice:":5"|join:", " }}{% if recipe.ingredients|length > 5 %}, ...{% endif %}
-                    {% else %}
-                        <em>No ingredients listed</em>
-                    {% endif %}
-                </div>
-                <div class="recipe-actions">
-                    <a href="{% url 'recipe_edit' recipe.id %}" class="btn btn-sm btn-outline-primary">Edit</a>
-                    <form class="recipes-recipe_list-inline-1" method="post" action="{% url 'recipe_delete' recipe.id %}" data-confirm="Delete this recipe? Any planned meals using it will show as blank days.">
-                        {% csrf_token %}
-                        <button type="submit" class="btn btn-sm btn-outline-danger w-100">Delete</button>
-                    </form>
-                </div>
-            </div>
-        </div>
+<section class="recipe-library" aria-label="Recipe collection">
+    <fieldset class="recipe-view">
+        <legend class="sr-only">Recipe layout</legend>
+        <label><input type="radio" name="layout" value="table" checked> Table</label>
+        <label><input type="radio" name="layout" value="cards" id="recipe-cards"> Cards</label>
+    </fieldset>
+    {% include 'table_filters.html' with noun='recipes' %}
+    <div class="recipe-tools">
+        <span class="small text-muted" data-table-status role="status">{{ recipes|length }} recipe{{ recipes|length|pluralize }}</span>
+        <button type="button" class="btn btn-link btn-sm" data-clear-filters hidden>Clear all filters</button>
     </div>
-    {% endfor %}
-</div>
+    <div class="recipe-table-wrap" role="region" aria-label="Recipe table" tabindex="0">
+        <table class="recipe-table" data-column-table="recipes">
+            <thead><tr>{% include 'column_headers.html' with initial_sort='name' direction='ascending' %}
+                <th scope="col"><span class="sr-only">Recipe actions</span></th>
+            </tr></thead>
+            <tbody>
+                {% timezone display_time_zone %}
+                {% for recipe in recipes %}
+                <tr>
+                    <th scope="row" class="recipe-name">{{ recipe.name }}</th>
+                    <td><span class="protein-badge protein-{{ recipe.protein_type }}">{{ recipe.get_protein_type_display }}</span></td>
+                    <td data-value="{{ recipe.frequency }}" data-heading="Rotation">{{ recipe.get_frequency_display }}</td>
+                    <td data-label="{{ recipe.ingredients|length }} ingredient{{ recipe.ingredients|length|pluralize }}" data-sort-value="{{ recipe.ingredients|length }}">
+                        {% if recipe.ingredients %}<details>
+                            <summary>{{ recipe.ingredients|length }} ingredient{{ recipe.ingredients|length|pluralize }}<span class="sr-only"> for {{ recipe.name }}</span></summary>
+                            <ul>{% for ingredient in recipe.ingredients %}<li data-option>{{ ingredient }}</li>{% endfor %}</ul>
+                        </details>{% else %}No ingredients{% endif %}
+                    </td>
+                    <td data-heading="Added by" data-value="{{ recipe.added_by }}">{{ recipe.added_by|default:"Unknown" }}</td>
+                    <td data-heading="Date added" data-sort-value="{{ recipe.created_at|date:'U.u' }}">{{ recipe.created_at|date:"M j, Y"|default:"Unknown" }}</td>
+                    <td><div class="recipe-actions">
+                        <a href="{% url 'recipe_edit' recipe.pk %}" class="btn btn-sm btn-outline-primary" aria-label="Edit {{ recipe.name }}">Edit</a>
+                        <form method="post" action="{% url 'recipe_delete' recipe.pk %}" data-confirm="Remove this recipe and its planned meals? Their history will be kept.">
+                            {% csrf_token %}<button type="submit" class="btn btn-sm btn-outline-danger" aria-label="Remove {{ recipe.name }}">Remove</button>
+                        </form>
+                    </div></td>
+                </tr>
+                {% endfor %}
+                {% endtimezone %}
+            </tbody>
+        </table>
+    </div>
+</section>
 {% else %}
-<div class="card">
-    <div class="empty-state">
-        <div class="icon">📖</div>
-        <h3>No recipes yet</h3>
-        <p>Start building your family's recipe collection!</p>
-        <a href="{% url 'recipe_create' %}" class="btn btn-primary">Add Your First Recipe</a>
-    </div>
-</div>
+<div class="card"><div class="empty-state"><h2>No recipes yet</h2>
+    <a href="{% url 'recipe_create' %}" class="btn btn-primary">Add Your First Recipe</a>
+</div></div>
 {% endif %}
 {% endblock %}

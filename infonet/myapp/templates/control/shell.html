@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Home Control · Den{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'den/home-control.css' %}?v=arrivals">{% block lighting_css %}{% endblock %}{% endblock %}
+{% block extra_js %}<script defer src="{% static 'den/home-control.js' %}?v=camera1"></script>{% block lighting_js %}{% endblock %}{% endblock %}
+{% block content %}
+<div class="hc">
+    {% for msg in messages %}<p class="hc-note {{ msg.tags }}" role="status">{{ msg }}</p>{% endfor %}
+    {% block panel %}{% endblock %}
+</div>
+{% endblock %}

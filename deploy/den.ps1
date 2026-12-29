@@ -156,7 +156,7 @@ if ($Action -in @('Install','Upgrade')) {
         try { Run-Native $servicePython @('-X','utf8',"$runtimeRoot\tools\maintenance.py",'backup','--root',$runtimeRoot) }
         catch { Start-Service DenHub; throw }
     }
-    Copy-Item -LiteralPath "$PSScriptRoot\maintenance.py","$PSScriptRoot\identity_probe.py","$PSScriptRoot\sync_devices.py" -Destination "$runtimeRoot\tools" -Force
+    Copy-Item -LiteralPath "$PSScriptRoot\maintenance.py","$PSScriptRoot\identity_probe.py","$PSScriptRoot\sync_devices.py","$release\myapp\grocery_rules_v1.py" -Destination "$runtimeRoot\tools" -Force
     if (-not (Test-Path "$runtimeRoot\identity\owners.json")) {
         Copy-Item -LiteralPath $OwnersFile -Destination "$runtimeRoot\identity\owners.json"
     }

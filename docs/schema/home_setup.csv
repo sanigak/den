@@ -1,0 +1,14 @@
+interface,field,type,constraints,meaning
+enable-home.ps1,HueLabel,optional string,1 to 32 lowercase letters digits hyphens or underscores starting with a letter,Import one private lights-only selection or leave lighting disconnected
+enable-home.ps1,server,Windows service,Elevated administrator on running production DenHub with protected settings,Requires already installed Home Control release
+enable-home.ps1,selection,local JSON file,Restricted fixed local AppData folder den-hue-LABEL with hue_bridge.json up to 16384 bytes,Preserve pairing file outside source and runtime package
+identity,Self.ID,string,Exact stable local Tailscale ID matched to current account and addresses in installed registry,Grant only the server device
+identity,generated_at,epoch seconds,Registry age between -30 and 300,Reject stale or future map
+identity,productionOrigin,HTTPS origin,Exact local Tailscale hostname from installation and status,Require verified HTTPS GET of /control/ showing this device ID
+configure,home_admin_nodes,array,No existing admins controller fields rules or pending commands,Set single verified local node as administrator
+configure,hue_bridge,optional object,Valid installed HueBridge config with one or more lights and empty scenes and sensors,Only this allowlist becomes available for household manual commands
+prepare,secrets.json,protected JSON,Up to 65536 UTF-8 bytes without duplicate keys,Retain unrelated fields and atomically replace under original ACL
+verify,worker_seen and observed,UTC timestamps,Since restart and no older than 90 seconds,Require worker and each selected lamp to report before completing
+verify,/control/admin/,HTTPS GET,HTTP 200 with admin page and expected controller and worker status,No commands or form submissions
+Set-DenHomeSettings,rollback,protected file,Keep original until activation verified and reject conflicting updates,Restore original settings and restart on failed activation
+enable-home.ps1,result,PowerShell,Success messages or terminating error,No credential values in output

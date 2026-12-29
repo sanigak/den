@@ -1,4 +1,5 @@
 from django import forms
+from .device_identity import household_members
 from .models import HouseholdProject, Item, ProjectComment, Recipe
 
 
@@ -16,9 +17,20 @@ class ItemForm(forms.ModelForm):
 
 # DOC: household_projects#validation
 class HouseholdProjectForm(forms.ModelForm):
+    assignees = forms.MultipleChoiceField(required=False, widget=forms.CheckboxSelectMultiple)
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        names = sorted(set(household_members()) | set(self.instance.assignees), key=str.casefold)
+        self.fields['assignees'].choices = [(name, name) for name in names]
+
+    def clean_assignees(self):
+        return sorted(set(self.cleaned_data['assignees']), key=str.casefold)
+
     class Meta:
         model = HouseholdProject
-        fields = ['name', 'description', 'project_type', 'urgency', 'scheduled_start', 'estimated_days']
+        fields = ['name', 'description', 'project_type', 'urgency', 'assignees', 'estimated_days',
+                  'scheduled_start', 'due_date']
         labels = {
             'name': 'Project name',
             'description': 'Description',
@@ -39,6 +51,7 @@ class HouseholdProjectForm(forms.ModelForm):
             'project_type': forms.Select(attrs={'class': 'form-control'}),
             'urgency': forms.Select(attrs={'class': 'form-control'}),
             'scheduled_start': forms.DateInput(format='%Y-%m-%d', attrs={'class': 'form-control', 'type': 'date'}),
+            'due_date': forms.DateInput(format='%Y-%m-%d', attrs={'class': 'form-control', 'type': 'date'}),
             'estimated_days': forms.NumberInput(attrs={
                 'class': 'form-control', 'min': '0.1', 'max': '9999.9', 'step': '0.1', 'placeholder': 'e.g. 2',
             }),

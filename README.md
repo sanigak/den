@@ -1,18 +1,24 @@
 # Den
 
 A small, self-hosted household hub for meal planning, shopping lists, recipes,
-and projects. Built with Django, SQLite, and plain HTML, CSS, and JavaScript.
+projects and workouts. Built with Django, SQLite, and plain HTML, CSS, and JavaScript.
 
-- Generate meal plans from your recipe rotation, with manual choices and skip days.
-- Keep a shared shopping list and download it as text or optional AI-organized Markdown.
-- Track household projects in an active-first table, with details and comments.
+- Plan meals on a five-week calendar with protein colors, two-date swaps, overwrites and skips.
+- Browse recipes as a filterable table or cards. Expand ingredients and retain removed recipes in history.
+- Sort and filter groceries by item, aisle category, or time added. Print a PDF checklist grouped by aisle and keep a history of cleared items.
+- Assign projects to household members and filter by assignee, type, urgency, estimated time and overdue status.
+- Use [Fitness](docs/workouts.md) to plan Push, Pull and Legs workouts, check form, log sets and track personal records.
+- Try [Home Control and Den Admin](docs/home_control.md) for shared lights, routines, PC listeners and content history.
 - Run privately on Windows behind Tailscale, or try it locally with sample data.
 
 **Den is designed for one trusted household. It has no application login.**
-Everyone admitted through the network boundary can read and change shared data.
+Everyone admitted through the network boundary can read and change shared lists.
+Home Control requires an enrolled Tailscale device. Den Admin additionally
+requires a protected device allowlist. The local Home Control demo uses sample lights.
 Keep the household instance private. Optional [home-network access](docs/deployment.md#home-network-access)
 lets trusted LAN devices use the same data without Tailscale. Use a separate,
-disposable database for demos.
+disposable database for demos. Fitness uses verified Tailscale household names
+for separate histories. Local development without a device map uses Demo.
 
 ## Run locally
 
@@ -23,6 +29,10 @@ py -3.14 -m venv .venv
 .venv/Scripts/python.exe -m pip install --require-hashes -r infonet/requirements.txt
 .venv/Scripts/python.exe scripts/dev.py
 ```
+
+For a disposable Home Control tour with sample routines and history, run
+`.venv/Scripts/python.exe scripts/preview_home.py` and open
+[Home Control](http://127.0.0.1:18376/control/). Stopping the preview server discards the sample data.
 
 On macOS or Linux, use `python3.14 -m venv .venv`, then `.venv/bin/python` for
 the same commands. The app's local workflow uses Python's development server;
@@ -72,9 +82,9 @@ it does not inherit your interactive user's environment. Existing protected
 owners, secrets, and data are preserved on upgrades.
 
 See [configuration](docs/configuration.md), [Windows deployment](docs/deployment.md),
-and the [security boundary](docs/security.md). AI export is off by default and
-requires an explicit enable flag plus an OpenRouter key. When enabled, shopping
-list text is sent to that provider; basic text export works without it.
+and the [security boundary](docs/security.md). Grocery entries are categorized locally first. An optional enable flag and OpenRouter
+key allow unmatched names to be classified when added. Shopping exports work offline.
+See the [shopping list guide](docs/shopping_list.md) for the rules and fallback behavior.
 
 ## Checks and contributions
 

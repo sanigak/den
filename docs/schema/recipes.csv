@@ -1,0 +1,16 @@
+component,field_or_input,contract
+Recipe,id,Stable ID retained after archival
+Recipe,name,Recipe name up to 200 characters
+Recipe,protein_type,beef or chicken or pork or fish or veggie or tofu
+Recipe,frequency,Rotation weighting from 1 through 3
+Recipe,ingredients,Ordered list of ingredient lines retained after removal
+Recipe,created_at,Server UTC creation time; null for legacy entries
+Recipe,added_via,manual or demo; blank for unknown
+Recipe,added_by and added_device_id,Verified display name and stable node ID at creation; blank if unknown
+Recipe,edited_at and edited_by and edited_device_id,Latest form edit timestamp and available verified actor and node ID
+Recipe,removed_at,First removal in server UTC; null means active
+Recipe,removed_via and removed_by and removed_device_id,delete and available verified actor and node ID
+GET /recipes/,presentation,Table initially; card layout shares filters and sorting; ingredient disclosures initially collapsed
+GET /recipes/,filters,Search across displayed values and ingredients; within-column OR and across-column AND
+POST /recipes/<id>/delete/,archive,Archive recipe and active assignments atomically; archived and missing IDs return 404
+migration 0014,existing recipes,Active with unchanged content and unknown historical attribution

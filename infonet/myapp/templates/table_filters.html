@@ -1,0 +1,6 @@
+<div class="table-filters" role="group" aria-label="{{ noun }} filters">
+    <label class="table-search"><span class="sr-only">Search {{ noun }}</span><input type="search" data-table-search placeholder="Search {{ noun }}" class="form-control"></label>
+    {% for key, label in filter_columns %}
+    <button type="button" class="btn btn-outline-secondary btn-sm quick-filter" data-quick-filter="{{ key }}" popovertarget="filter-{{ key }}">{{ label }} <span aria-hidden="true">▾</span></button>
+    {% endfor %}
+</div>

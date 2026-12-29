@@ -5,6 +5,8 @@ HouseholdProject,description,TextField,no,empty string,max_length=10000,Freeform
 HouseholdProject,project_type,CharField,yes,other,maintenance|repair|cleaning|organization|app_tech_idea|ama|other,Project category
 HouseholdProject,urgency,PositiveSmallIntegerField,yes,2,1=Low|2=Normal|3=High|4=Urgent,Higher values sort first
 HouseholdProject,scheduled_start,DateField,no,NULL,valid date; ISO YYYY-MM-DD form value,Planned start date without time
+HouseholdProject,due_date,DateField,no,NULL,ISO YYYY-MM-DD form value,Incomplete projects with a date before household today are overdue
+HouseholdProject,assignees,JSONField,no,[],Distinct household display names or existing assignments,Zero or more assigned members from the multiselect
 HouseholdProject,estimated_days,DecimalField,no,NULL,max_digits=5; decimal_places=1; 0.1 to 9999.9,Manual duration estimate in days
 HouseholdProject,is_completed,BooleanField,automatic,false,true|false,Set by completion endpoint; excluded from entry form
 HouseholdProject,created_at,DateTimeField,automatic,current timestamp,auto_now_add; immutable through form,Creation time for stable ordering

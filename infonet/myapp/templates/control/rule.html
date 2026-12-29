@@ -1,0 +1,95 @@
+{% extends 'control/shell.html' %}
+{% load static %}
+{% block lighting_css %}<link rel="stylesheet" href="{% static 'den/home-conditions.css' %}?v=1">{% endblock %}
+{% block lighting_js %}<script defer src="{% static 'den/home-conditions.js' %}?v=1"></script>{% endblock %}
+{% block panel %}
+<div class="hc-narrow">
+    <a href="{% url 'control_admin' %}">← Den Admin</a>
+    <h1>{% if rule.pk %}Edit{% else %}New{% endif %} routine</h1>
+    {% if not rule.pk %}
+    <details class="hc-panel"{% if draft_error %} open{% endif %}>
+        <summary>Draft from a sentence</summary>
+        <form method="post" class="hc-stack">{% csrf_token %}
+            <label>Describe your routine<input class="form-control" name="draft" value="{{ request.POST.draft }}" maxlength="200" placeholder="Weekdays at 5 pm, run Evening" required></label>
+            <small>Use the exact scene name. For example, “Weekdays at 5 pm, run Evening”{% if demo %} or “When Phone arrives on weekdays between 4 pm and 8 pm, run Welcome home”{% endif %}.</small>
+            {% if draft_error %}<p class="errorlist" role="alert">{{ draft_error }}</p>{% endif %}
+            <button class="btn hc-soft">Fill in form</button>
+        </form>
+    </details>
+    {% if draft and not draft_error %}<div class="hc-note" role="status">Draft ready. Review the details before saving.</div>{% endif %}
+    {% endif %}
+    <form method="post" class="hc-stack hc-builder" data-rule>{% csrf_token %}
+        {{ form.non_field_errors }}
+        {% if form.unavailable %}<p class="hc-note error" role="alert">A saved device or scene is unavailable. Check the conditions and actions before saving.</p>{% endif %}
+        <section class="hc-panel hc-stack">
+            <label>{{ form.name.label }}{{ form.name }}{{ form.name.errors }}</label>
+            <h2><span>1</span> When</h2>
+            <label>{{ form.trigger.label }}{{ form.trigger }}{{ form.trigger.errors }}</label>
+            <div data-door>
+                <label>{{ form.door.label }}{{ form.door }}{{ form.door.errors }}</label>
+                <small>Both signals must arrive within two minutes, in either order.</small>
+                <p class="hc-note" data-sound-note hidden>A possible door sound can only log a match. Choose a contact sensor to run actions.</p>
+            </div>
+            <fieldset><legend>Days</legend><div class="hc-days">
+                {% for day in form.days %}{{ day }}{% endfor %}
+            </div>{{ form.days.errors }}</fieldset>
+            <div class="hc-actions">
+                <label>{{ form.start.label }}{{ form.start }}{{ form.start.errors }}</label>
+                <label data-end>{{ form.end.label }}{{ form.end }}{{ form.end.errors }}</label>
+            </div>
+            <small>Once per selected day · {{ zone }}. Timed routines run at the start time.</small>
+        </section>
+        <section class="hc-panel hc-stack">
+            <h2><span>2</span> Only when <small>Optional</small></h2>
+            {% if form.groups or form.has_conditions %}
+            <small>All readings must match. Missing or outdated readings block the routine. Choose “No condition” to remove a check.</small>
+            <small data-arrival-recheck hidden>After a phone arrives, a fresh change can complete the match within two minutes of arrival.</small>
+            {% for selected, missing in form.rows %}
+            <label data-condition-row>Condition {{ forloop.counter }}
+                <select class="form-control" name="conditions">
+                    <option value="">No condition</option>
+                    {% if missing %}<option value="unavailable" selected>Unavailable · choose again</option>{% endif %}
+                    {% for name, options in form.groups %}
+                    <optgroup label="{{ name }}">
+                        {% for value, label in options %}<option value="{{ value }}"{% if selected == value %} selected{% endif %}>{{ label }}</option>{% endfor %}
+                    </optgroup>
+                    {% endfor %}
+                </select>
+                <small data-choice aria-hidden="true"></small>
+            </label>
+            {% endfor %}
+            <button type="button" class="btn hc-soft" data-add-condition hidden>+ Add condition</button>
+            {% else %}
+            <small>Connect a phone or PC in Den Admin to add conditions, like whether the room is dim or a game is running.</small>
+            {% endif %}
+            {% if form.conditions.errors %}<p class="errorlist" role="alert">Choose an available reading from the list.</p>{% endif %}
+            {% if form.has_context %}<small>To use a PC’s room sound or camera readings here, allow them in routines under Listeners.</small>{% endif %}
+        </section>
+        <section class="hc-panel hc-stack">
+            <h2><span>3</span> Then</h2>
+            <label>{{ form.scene.label }}{{ form.scene }}{{ form.scene.errors }}</label>
+            {% if form.can_fade %}
+            <label data-fade>{{ form.fade.label }}{{ form.fade }}</label>
+            <small data-preset hidden>Imported scenes use their own transition.</small>
+            {% endif %}
+            {{ form.fade.errors }}
+            {% if form.has_speaker %}
+            <div class="hc-actions">
+                <label>{{ form.speaker.label }}{{ form.speaker }}</label>
+                <label data-chime>{{ form.chime.label }}{{ form.chime }}</label>
+            </div>
+            {% endif %}
+            {{ form.speaker.errors }}{{ form.chime.errors }}
+            {% if form.has_tv %}<label>Resume Den TV on{{ form.tv }}</label>{% endif %}
+            {{ form.tv.errors }}
+            {% if form.has_speaker or form.has_tv %}<small>Choose one or more actions. Offline PCs skip their part.</small>{% endif %}
+            {% if not form.has_speaker or not form.has_tv %}<small>Allow a PC to play chimes or resume Den TV under Listeners to add those actions here.</small>{% endif %}
+        </section>
+        <section class="hc-panel hc-stack">
+            <label>{{ form.mode.label }}{{ form.mode }}{{ form.mode.errors }}</label>
+            <small>Watch only records matches without changing anything at home. You can test the routine after saving.{% if demo %} Practice mode uses sample lights.{% endif %}</small>
+            <button class="btn hc-main">Save routine</button>
+        </section>
+    </form>
+</div>
+{% endblock %}

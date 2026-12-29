@@ -100,8 +100,8 @@ def valid_range(start, days):
     return days
 
 
-def ensure_capacity(model, additional, cap):
-    if model.objects.count() + additional > cap:
+def ensure_capacity(records, additional, cap):
+    if records.count() + additional > cap:
         raise InputError('The list is full. Remove entries before adding more.')
 
 

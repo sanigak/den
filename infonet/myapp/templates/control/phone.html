@@ -1,0 +1,100 @@
+{% extends 'control/shell.html' %}
+{% load tz %}
+{% block title %}Phone arrivals · Den{% endblock %}
+{% block panel %}
+{% timezone zone %}
+<div class="hc-narrow hc-phone">
+    <a href="{% url 'control' %}">← Home Control</a>
+    <h1>Phone arrivals</h1>
+    {% if not phone %}
+    <section class="hc-panel hc-stack">
+        <h2>Open this page on your phone</h2>
+        <p>Connect to Tailscale and open Den on the phone you want to use. Each phone has its own device ID.</p>
+        <p>To enable this device, have a household admin open <strong>Den Admin → Listeners → Enroll a device</strong> and choose only <strong>Home or away</strong>.</p>
+        <div class="hc-copy"><label>This device’s ID<input class="form-control" value="{{ user_device }}" readonly></label>
+            <button class="btn hc-soft" type="button" data-copy>Copy ID</button></div>
+        <a class="btn hc-main" href="{% url 'control_phone' %}">Check enrollment</a>
+    </section>
+    <p>Enrolling permits reports. Nothing is sent until you check in or set up an automation.</p>
+    {% else %}
+    <section class="hc-band hc-stack">
+        <div class="hc-row"><h2>{{ phone.name }}</h2>
+            <strong>{% if live or condition %}Live routines{% elif watching %}Watch only{% else %}No arrival routines{% endif %}</strong>
+        </div>
+        <div>{% if presence %}Last report · <strong>{{ presence }}</strong> on {{ phone.seen|date:"M j, g:i a" }}
+        {% else %}No report in the past day{% endif %}</div>
+        {% if live or condition %}<strong>Reporting Home or Away can affect active routines. Test leaves all devices alone.</strong>
+        {% elif watching %}<p>Den logs routine matches. Your reports won’t change the lights.</p>{% endif %}
+        <form data-phone-test action="{{ urls.test }}" method="post" class="hc-stack">{% csrf_token %}
+            <button type="button" class="btn hc-main">Test connection</button>
+            <span role="status" aria-live="polite">Checks this browser without sending Home or Away.</span>
+        </form>
+    </section>
+    <p>Your phone detects the boundary. Den receives Home or Away and records the time. Household admins can see the last report and routine matches. Den receives no coordinates.</p>
+    {% if phone.history %}<p>Timeline is on. Home and Away changes are visible in Den Admin until the history expires.</p>{% endif %}
+    <section class="hc-panel hc-stack">
+        <h2>Set up automatic reports</h2>
+        <p>Use Tailscale on both Wi-Fi and cellular. Set both triggers for any time of day. Den handles your routine’s schedule.</p>
+        <details class="hc-line"{% if not android %} open{% endif %}>
+            <summary>iPhone · Shortcuts</summary>
+            <ol>
+                <li>Install <a href="https://apps.apple.com/us/app/scriptable/id1405459188" rel="noreferrer">Scriptable</a>. Create a new script named <strong>Den arrival</strong>. Copy the script below and paste it into the editor.</li>
+                <li>Run it once in Scriptable. Allow the connection to Den and look for “Connected to Den.” This run is only a test.</li>
+                <li>In <strong>Shortcuts → Automation</strong>, add an <strong>Arrive</strong> automation. Select your home, Any Time and Run Immediately.</li>
+                <li>In a blank automation add <strong>Text</strong> containing <code>home</code>. Below it add Scriptable’s <strong>Run Saved Script</strong> and select <strong>Den arrival</strong>.</li>
+                <li>Expand the arrow. Set <strong>Input Type</strong> to <strong>Text</strong>. Add one Text Input row if needed. Tap the row, then <strong>Select Variable</strong> and the blue <strong>Text</strong> under the first action. If you see a parameter field instead, enter <code>home</code> there.</li>
+                <li>Turn off <strong>Open When Run</strong> and <strong>Show When Run</strong> if shown. Allow running when locked under Privacy. Save and reopen to check the input.</li>
+                <li>Repeat for <strong>Leave</strong> using <code>away</code>. To test either shortcut, temporarily use <code>test</code> and tap play. Restore the original text afterward.</li>
+            </ol>
+            <div class="hc-copy"><label>Scriptable script<textarea class="form-control" rows="3" readonly spellcheck="false">{{ ios_script }}</textarea></label>
+                <button type="button" data-copy class="btn hc-soft">Copy script</button></div>
+            <p><a href="https://support.apple.com/guide/shortcuts/add-automations-apdfbdbd7123/ios" rel="noreferrer">Apple’s automation guide</a></p>
+        </details>
+        <details class="hc-line"{% if android %} open{% endif %}>
+            <summary>Galaxy · HTTP Shortcuts</summary>
+            <ol>
+                <li>Install <a href="https://http-shortcuts.rmy.ch/" rel="noreferrer">HTTP Shortcuts</a> on this phone.</li>
+                <li>Download the three shortcuts. In HTTP Shortcuts choose <strong>Import / Export → Import from file → Merge</strong>. Replace would remove existing shortcuts.</li>
+                <li>Run <strong>Den Test</strong> first. Keep Den Home and Den Away for the two boundary triggers.</li>
+                <li>In MacroDroid create a geofence around home. For entry, add <strong>Applications → Tasker/Locale Plugin → HTTP Shortcuts → Execute HTTP Shortcut</strong> and choose <strong>Den Home</strong>.</li>
+                <li>Create a second macro for exiting the same area and choose <strong>Den Away</strong>. Allow the location and background access the macros need.</li>
+            </ol>
+            <a href="{% url 'control_phone_android' %}" class="btn hc-main" download>Download Galaxy shortcuts</a>
+            <p><a href="https://http-shortcuts.rmy.ch/advanced" rel="noreferrer">HTTP Shortcuts integration guide</a></p>
+        </details>
+        <details class="hc-line">
+            <summary>Manual setup · HTTP request</summary>
+            <p>For a client such as Shortcuts’ Get Contents of URL, choose POST and send an empty JSON object. Add all three headers from the same page load. Start with Test and check for <code>"ok": true</code>.</p>
+            <h3>Request URLs</h3>
+            {% for label, value in urls.items %}
+            <div class="hc-copy"><label>{{ label|capfirst }}<input class="form-control" readonly value="{{ value }}"></label>
+                <button type="button" data-copy class="btn hc-soft" aria-label="Copy {{ label }} URL">Copy</button></div>
+            {% endfor %}
+            <h3>Headers</h3>
+            {% for label, value in headers.items %}
+            <div class="hc-copy"><label>{{ label }}<input class="form-control" readonly value="{{ value }}"></label>
+                <button type="button" data-copy class="btn hc-soft" aria-label="Copy {{ label }} value">Copy</button></div>
+            {% endfor %}
+            <p>Keep these values private. If your client drops cookies or headers, use the phone-specific option above.</p>
+        </details>
+    </section>
+    <section class="hc-panel hc-stack">
+        <h2>Check the first trip</h2>
+        <p>After you leave, check for Away. When you return, check for Home. The first Home report counts as an arrival. Repeating Home won’t create another arrival.</p>
+        <div class="hc-actions">
+            <a class="btn hc-soft" href="{% url 'control_phone' %}">Refresh status</a>
+            <a href="{% url 'control' %}">Check in manually</a>
+        </div>
+    </section>
+    <details class="hc-panel">
+        <summary>Stop sharing</summary>
+        <p>Disable the two automations on this phone. Disconnecting removes the current signal, blocks these shortcuts and disables routines tied to this enrollment. Past routine activity follows Den’s retention setting.</p>
+        <form method="post" data-confirm-home="Disconnect this phone and disable its routines?">{% csrf_token %}
+            <input type="hidden" name="key" value="{{ phone.pk }}">
+            <button class="btn hc-delete" name="action" value="disconnect">Disconnect this phone</button>
+        </form>
+    </details>
+    {% endif %}
+</div>
+{% endtimezone %}
+{% endblock %}

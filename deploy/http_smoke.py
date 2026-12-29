@@ -35,7 +35,10 @@ def main():
         check('staging cookies', 'Secure' not in initial.headers.get('set-cookie', ''))
         check('CSRF enforced', client.post('/shopping/', data={'content': 'must fail'}).status_code == 403)
         check('PUT rejected', client.put('/shopping/', content=b'{}').status_code == 405)
-        check('body cap', client.post('/shopping/', content=b'x'*262145).status_code == 413)
+        # Read the rejection before a large upload can reset the socket on Windows.
+        with socket.create_connection(('127.0.0.1', 8082), timeout=5) as connection:
+            connection.sendall(b'POST /shopping/ HTTP/1.1\r\nHost: localhost\r\nContent-Length: 262145\r\n\r\n')
+            check('body cap', b' 413 ' in connection.recv(4096).split(b'\r\n')[0])
         check('host rejected', client.get('/', headers={'Host': 'attacker.invalid'}).status_code == 400)
         check('no inline scripts', "'unsafe-inline'" not in initial.headers['content-security-policy'])
         check('admin removed', client.get('/admin/').status_code == 404)
@@ -44,7 +47,7 @@ def main():
         post('/shopping/', {'content': attack})
         shopping = get('/shopping/').text
         check('hostile text escaped', html.escape(attack) in shopping and '<img src=x' not in shopping)
-        item_id = re.search(r'data-item-id="(\d+)">\s*<span>'+re.escape(html.escape(attack)), shopping).group(1)
+        item_id = re.search(r'data-item-id="(\d+)">\s*<th scope="row">'+re.escape(html.escape(attack)), shopping).group(1)
         post('/shopping/delete/'+item_id+'/')
 
         recipes_before = set(re.findall(r'/recipes/(\d+)/edit/', get('/recipes/').text))
@@ -63,24 +66,28 @@ def main():
         post('/planner/skip/', {'date': 'not-a-date'}, status=400)
         post('/recipes/'+recipe_id+'/delete/')
 
-        projects_before = set(re.findall(r'/projects/(\d+)/edit/', get('/projects/?status=all').text))
+        projects_before = set(re.findall(r'href="/projects/(\d+)/"', get('/projects/?status=all').text))
         project = {'name': marker, 'description': attack, 'project_type': 'other', 'urgency': '2'}
         post('/projects/', project)
-        project_id, = set(re.findall(r'/projects/(\d+)/edit/', get('/projects/?status=all').text)) - projects_before
+        project_id, = set(re.findall(r'href="/projects/(\d+)/"', get('/projects/?status=all').text)) - projects_before
         project['name'] += ' Edited'
         post('/projects/'+project_id+'/edit/', project)
-        check('project edited and escaped', html.escape(attack) in get('/projects/').text)
+        check('project edited and escaped', html.escape(attack) in get('/projects/'+project_id+'/').text)
         post('/projects/'+project_id+'/completion/', {'is_completed': 'true'})
         check('completed project visible', project['name'] in get('/projects/?status=completed').text)
         post('/projects/'+project_id+'/completion/', {'is_completed': 'false'})
         post('/projects/'+project_id+'/delete/')
 
         plain = get('/shopping/download/')
-        fallback = post('/shopping/smart-export/', status=200)
-        check('AI disabled plain fallback', fallback.content == plain.content)
+        check('text export', plain.headers['content-type'].startswith('text/plain') and recipe['name'] in plain.text)
+        exported = post('/shopping/smart-export/', status=200)
+        check('smart export preserves items', get('/shopping/download/').content == plain.content)
         download = post('/shopping/download-and-clear/', status=200)
-        check('download matches cleared snapshot', download.content == plain.content)
-        check('download attachment', 'attachment;' in download.headers['content-disposition'])
+        for action, result in [('smart export', exported), ('export and clear', download)]:
+            check(action + ' PDF', result.headers['content-type'] == 'application/pdf'
+                  and result.content.startswith(b'%PDF-') and result.content.rstrip().endswith(b'%%EOF'))
+            check(action + ' attachment', re.fullmatch(r'attachment; filename="shopping_list_[\d-]+\.pdf"',
+                                                        result.headers['content-disposition']))
         check('cleared list', 'Your shopping list is empty.' in get('/shopping/').text)
         post('/shopping/', {'content': marker})
         post('/shopping/clear/')

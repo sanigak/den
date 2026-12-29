@@ -30,7 +30,7 @@ database on a fresh install, pass `-ImportDatabase <absolute-path>`. The SQLite
 backup API copies it and verifies table fingerprints before migration. Import is
 rejected during upgrades or when an installed database already exists.
 
-`deploy/package.py` copies the exact 72-file application allowlist in
+`deploy/package.py` copies the application allowlist in
 `deploy/package-files.txt`, recording SHA-256 hashes. Tests, source archives,
 configuration examples, credentials, and databases are excluded. New production
 files must be added explicitly. The WinSW binary is checked against
@@ -63,6 +63,15 @@ If preparation fails, the running release has not been stopped. A later failure
 can leave Den stopped for diagnosis; use the protected backup and previous release
 for recovery. Never start the obsolete source launcher or replace live data with
 a stale development copy.
+
+## Den TV
+
+The standard upgrade includes the web player and local artwork. Its routes
+use the existing access controls. See [Den TV publication](den_tv.md#publication)
+for the optional scheduled export on the station PC. Install the export
+separately and verify its last result after changing accounts or moving a
+checkout. Preserve the protected `tv` directory outside releases. A database
+backup does not capture the station's separate source files.
 
 ## Tailscale cutover
 
@@ -151,9 +160,9 @@ References: [Python process isolation](https://docs.python.org/3/library/multipr
 
 ## Secrets
 
-The installer generates a Django key and disables AI export. Import an existing
-OpenRouter credential from an elevated shell containing its process environment
-variable:
+The installer generates a Django key and disables AI fallback at grocery entry. Import an existing
+Infonet OpenRouter credential from an elevated shell containing the project
+environment variable `OPENROUTER_API_KEY_infonet`:
 
 ```powershell
 ./deploy/set-ai-key.ps1 -FromEnvironment
@@ -163,7 +172,59 @@ Omit the switch for a hidden prompt. `-ProtectedKeyFile` supports a CurrentUser
 DPAPI handoff across elevation; the importer consumes that file. Never place
 keys in arguments, repository files, or issue reports. The importer updates the
 protected secret file, enables AI, and restarts Den. Revoking a retired credential
-is a separate provider action. Plain export needs no key.
+is a separate provider action. Both shopping export actions work offline.
+
+## First Home administrator
+
+Use `deploy/enable-home.ps1` once on an already upgraded production server.
+It grants the server's own verified Tailscale device access to
+[Den Admin](home_control.md#access). Run it only if this specific PC should
+manage the household. The role applies to anyone using that enrolled device.
+The script grants no other device an administrative role.
+
+In elevated PowerShell choose **one** of these commands. Use the first
+for admin access with no lighting. Use the second to include a private
+[lights-only selection](pair_hue.md#selection) owned by the same Windows
+user. Replace `selected` with the label from the selection step.
+
+```powershell
+./deploy/enable-home.ps1
+./deploy/enable-home.ps1 -HueLabel selected
+```
+
+Adding a controller makes its selected lamps available for manual control
+by all verified household devices through Home Control. The setup script
+sends no lighting commands. It creates no rules and enrolls no listeners.
+It refuses any existing administrator, controller field, routine or pending
+command. For subsequent changes, use the [protected configuration](configuration.md#home-control)
+and restart Den after reviewing existing routines.
+
+The script checks the installed production release, protected permissions,
+Tailscale hostname and stable node ID, fresh device map and device ID
+displayed by the HTTPS Home Control page. The companion `home_setup.py`
+uses the installed Python and Hue adapter. A private selection must
+contain at least one light and no scenes or sensors. The selection file
+and folder must have restricted local permissions.
+
+Setup atomically replaces the protected secrets document while retaining
+its other settings and permissions. Avoid concurrent configuration changes.
+Expect a short interruption as Den restarts. Verification checks the HTTPS
+admin page and a new routine worker check-in. With Hue enabled it also
+requires a new reading from every selected lamp. Make sure each lamp has
+power and the Bridge is reachable. Verification retries transient failures
+for about a minute. These reads cannot establish that a physical switch
+or brightness command will work.
+
+If activation fails, setup attempts to restore the original protected
+document and restarts Den with it. It leaves any worker observations in
+the database. If recovery cannot be verified, inspect service status and
+the protected runtime directory before retrying. Retain any
+`home-*.pending.previous` file privately until recovery is complete.
+Never publish that file or either secrets document. See the
+[setup contract](schema/home_setup.csv). For isolated checks run
+`python -B -m unittest discover -s scripts -p test_home_setup.py`.
+The Windows test exercises file replacement with temporary files and
+simulates both service restarts and verification.
 
 ## Service
 
@@ -177,6 +238,19 @@ configuration, and the device map, and writes only data, logs, and temporary fil
 Backups are separately protected. Request logs contain status/timing and fixed
 error categories, rotate at 2 MB, and retain four previous files. They contain no
 request bodies or keys. This is a Windows access boundary, not a VM sandbox.
+
+[Home diagnostics](home_debug.md) rotate separately under the private log
+directory. Migration 0019 adds empty routine options and listener history
+off by default. The maintenance fingerprints normalize these defaults for
+older databases. Keep the pre-upgrade backup when rolling back this change.
+
+Production starts the [Home Control worker](home_control.md#worker) only
+with a configured administrator. The LAN listener never starts a worker.
+The web package contains the direct Bridge and Home Assistant clients.
+Pairing utilities, PC agents, the offline sound experiment and preview
+launcher remain separate from the installed service. The OpenRouter key
+importer preserves nested controller settings. Keep private configuration,
+device selections, optional TV exports and enrollment files outside releases.
 
 ## Identity verification
 
@@ -214,13 +288,30 @@ Configuration changes need a device-map refresh, not a Den restart or migration.
 
 The SYSTEM backup task runs daily at 03:00 local time, including missed starts.
 It uses SQLite's backup API, checks integrity, and records counts and complete
-row hashes for shopping, recipes, meals, projects, and comments. Backups older
+row hashes for shopping, category corrections, recipes, meals, projects and comments. Backups older
 than 30 days are pruned. The app cannot read or modify them.
 
 Restore accepts only a protected backup path. It creates an isolated candidate,
 applies migrations, verifies fingerprints, then stops Den, takes a fresh backup,
 copies the verified candidate, and restarts. Older backups without comments treat
-the missing comments table as empty. Device maps regenerate separately.
+the missing comments table as empty. Pre-category shopping backups derive the
+original aisle labels. Pre-history shopping backups treat all existing items as
+active with empty attribution. Pre-history meal backups derive the recipe names
+available at migration and leave entry times and actors unknown. Current
+fingerprints include archived shopping, recipe and meal rows and their action metadata.
+Migration 0014 verification includes project assignees, due dates, classification
+outcomes and recipe metadata. Older backups treat the missing corrections table
+as empty and use the same unknown metadata defaults as the forward migration.
+Migration 0016 updates workout choices without rewriting existing sessions.
+Migration 0018 adds the [Hue selections](home_discovery.md) table, keyed by lamp key.
+Migration 0017 adds the other six Home Control tables. All participate in
+backup and restore fingerprints. Missing tables in older snapshots compare
+as empty. Review restored rules and listener permissions before reactivating
+a controller. Pending commands are cancelled at worker startup.
+Migration 0015 adds workout sessions. Fingerprints include every target and
+logged set. Backups from earlier releases treat the missing workout table as empty.
+Use the pre-upgrade backup to roll back meal history migration 0013.
+Device maps regenerate separately.
 
 `recovery-check.ps1` exercises restore, scheduled execution, and service recovery
 only before production cutover. It refuses to terminate a live production service.

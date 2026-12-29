@@ -1,0 +1,3 @@
+{% csrf_token %}
+<input type="hidden" name="revision" value="{{ workout.revision }}">
+{% if current %}<input type="hidden" name="slot" value="{{ current.slot }}">{% endif %}

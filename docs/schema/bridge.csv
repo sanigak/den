@@ -1,0 +1,34 @@
+interface,field,type,constraints,meaning
+HueBridge(config),config,object,Production hue_bridge property and approved administrator,No other controller enabled
+config,origin,URL,Exact https:// followed by RFC 1918 IPv4 address only,Port 443 and no credentials path query fragment or hostnames
+config,fingerprint,string,64 lowercase hexadecimal characters,SHA-256 of the expected leaf certificate in DER format
+config,key,string,1 to 128 ASCII letters digits hyphens or underscores,Private hue-application-key request header
+config,lights,object,0 to 32 unique v2 light IDs,Individual light access
+config,scenes,object,0 to 32 unique v2 scene IDs,Recall stored scenes
+config,sensors,object,0 to 16 unique v2 contact IDs,Read contact state
+resource map,key,string,1 to 32 lowercase ASCII letters digits underscores or hyphens beginning with a letter,Stable local key for controls and routines
+resource map,value,string,Canonical lowercase UUID,Selected Hue v2 resource identifier
+probe(origin),result,string,Unauthenticated TLS handshake only,Observed certificate fingerprint for independent confirmation
+pair(origin fingerprint),result,string,One HTTPS POST /api after pin validation and physical link authorization,New application key from success.username
+list_resources(),result,object,lights scenes sensors each map UUID to at most 80 printable characters,Setup reads light scene contact and optionally device catalogs
+discover_lights(),catalogs,GET,room and zigbee_connectivity and light,Join by owner device UUID without enrollment
+discover_lights(),id,UUID,Unique lowercase light service ID for each returned item,Room or owner collisions and invalid references fail
+discover_lights(),name and room,string,Printable up to 48 and 40 characters respectively,Fallbacks Light and Unassigned
+discover_lights(),connected,boolean,True only when the device Zigbee status is connected,False for absent or other link states
+read_light(key),result,object,Boolean on and integer percentage brightness or null,GET /clip/v2/resource/light/<id>
+read_look(key),on and brightness,boolean and integer,Power plus last rounded brightness 1 through 100 even if off,No capture for streaming or unreadable dimming
+read_look(key),kelvin,integer or null,Valid 153 through 500 mirek converted to 2000 through 6500 K,Temperature takes priority over xy
+read_look(key),xy,list or null,Two CIE coordinates when temperature is unavailable and color supported,Both null on a dimmer without color features
+set_look(key),on and brightness,boolean and integer,Explicit power and whole brightness 1 through 100 including off restoration,One PUT /clip/v2/resource/light/<id>
+set_look(key),xy,list or tuple or null,Two numbers each strictly between 0 and 1 with sum at most 1,Optional direct CIE xy color
+set_look(key),kelvin,integer or null,2000 through 6500 K mutually exclusive with xy,Round one million divided by kelvin to nearest mirek
+set_rgb(key),hex_color,string,Leading # and six hexadecimal digits excluding pure black,Linearize then project to Hue gamut C and turn on
+set_rgb(key),brightness,integer,1 through 100 independent of RGB channels,Whole percentage
+set_look and set_rgb,duration,integer,0 through 30000 milliseconds default 0,Bridge dynamics duration
+set_light(key on brightness),body,object,Required boolean on and optional integer brightness 1 through 100 when on,PUT /clip/v2/resource/light/<id>
+activate_scene(key),body,object,recall.action active,PUT /clip/v2/resource/scene/<id>
+read_sensor(key),result,boolean,Enabled contact_report.state no_contact true or contact false,GET /clip/v2/resource/contact/<id>
+transport,timeout,seconds,3 per socket operation,Direct HTTPS with pin checked before each HTTP request
+transport,response,UTF-8 JSON,HTTP 200 application/json bounded to 131072 bytes or 4194304 bytes per setup catalog,Error-free v2 results and matching resource reference required for writes
+errors,configuration,ValueError,Invalid origin pin key or mapping,Reject before network access
+errors,operation,HomeAssistantError,Unexpected peer or invalid action or invalid response or unavailable sensor or transport error,Fixed message without upstream data or credentials

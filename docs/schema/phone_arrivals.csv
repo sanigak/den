@@ -1,0 +1,12 @@
+interface,field,type,constraints,meaning
+GET /control/phone/,setup,HTML,Verified household device only,Own ID until enrolled and device-specific instructions after enrollment
+POST /control/phone/,action and key,form,disconnect and current phone enrollment ID,Remove own listener and disable dependent routines then redirect to controls
+GET /control/phone/android/,attachment,JSON,Current phone only and exact configured origin,Per-enrollment Den Test Home and Away shortcuts
+POST /control/phone/<id>/<report>/,id,integer,Positive current listener primary key matching the verified phone with only presence scope,Old URLs cannot be reused after reenrollment
+POST /control/phone/<id>/<report>/,report,enum,test or home or away,Test leaves phone status and routine history unchanged
+POST /control/phone/<id>/<report>/,body,bytes,Empty or application/json empty object up to 64 bytes with no query,No device identity or location in the payload
+POST /control/phone/<id>/<report>/,headers,HTTP,Matching CSRF cookie and token with valid same origin,Same Django verification and global budget as household controls
+POST /control/phone/<id>/<report>/,response,JSON,200 with ok true and report and changed boolean,Changed is false for test and repeated current status
+Phone routes,errors,HTTP,400 malformed or 403 forbidden or 404 unknown report or 405 wrong method,Shared limits and database contention statuses still apply
+phone_status,display,text,Home or Away or no current report,Only within 86400 seconds of the current controller's most recent report
+phone_setup,live warnings,HTML,Individual or anyone arrival and enabled conditions,Also disclose enabled listener history

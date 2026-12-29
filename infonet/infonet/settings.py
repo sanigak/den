@@ -1,6 +1,7 @@
 """DOC: security#configuration"""
 import json
 import os
+import re
 from pathlib import Path
 import secrets
 from urllib.parse import urlsplit
@@ -59,11 +60,51 @@ if LAN:
     CSRF_TRUSTED_ORIGINS = []
 OPENROUTER_API_KEY = credentials.get('openrouter_api_key', '')
 if DEN_ENV == 'development':
-    OPENROUTER_API_KEY = os.environ.get('OPENROUTER_API_KEY', OPENROUTER_API_KEY)
+    OPENROUTER_API_KEY = os.environ.get('OPENROUTER_API_KEY_infonet', OPENROUTER_API_KEY)
 if not isinstance(OPENROUTER_API_KEY, str):
     raise ImproperlyConfigured('Invalid provider credential configuration.')
 DEN_AI_ENABLED = os.environ.get('DEN_AI_ENABLED', '0') == '1' and bool(OPENROUTER_API_KEY)
 DEN_DEVICE_MAP_FILE = os.environ.get('DEN_DEVICE_MAP_FILE', '')
+DEN_HOME_ADMINS = credentials.get('home_admin_nodes', [])
+DEN_TV_LIBRARY_FILE = credentials.get('tv_library_file', '')
+DEN_HOME_ASSISTANT = credentials.get('home_assistant') if PRODUCTION else None
+DEN_HOME_BLUETOOTH = credentials.get('home_bluetooth') if PRODUCTION else None
+DEN_HUE_BRIDGE = credentials.get('hue_bridge') if PRODUCTION else None
+if (not isinstance(DEN_HOME_ADMINS, list) or len(DEN_HOME_ADMINS) > 64
+        or any(not isinstance(node, str) or not 1 <= len(node) <= 64
+               or not node.isascii() or not node.replace('-', '').replace('_', '').isalnum()
+               for node in DEN_HOME_ADMINS)):
+    raise ImproperlyConfigured('Invalid Home Control administrator list.')
+if not isinstance(DEN_TV_LIBRARY_FILE, str) or (DEN_TV_LIBRARY_FILE and not Path(DEN_TV_LIBRARY_FILE).is_absolute()):
+    raise ImproperlyConfigured('The Den TV library file must use an absolute path.')
+controllers = [DEN_HOME_ASSISTANT, DEN_HOME_BLUETOOTH, DEN_HUE_BRIDGE]
+if sum(controller is not None for controller in controllers) > 1:
+    raise ImproperlyConfigured('Select a single lighting controller.')
+if DEN_HUE_BRIDGE is not None:
+    from myapp.hue_bridge import HueBridge
+    try:
+        HueBridge(DEN_HUE_BRIDGE)
+        if not DEN_HOME_ADMINS:
+            raise ValueError
+    except (ValueError, TypeError):
+        raise ImproperlyConfigured('Invalid Hue Bridge or missing home administrators.') from None
+if DEN_HOME_ASSISTANT is not None:
+    from myapp.home_assistant import HomeAssistant
+    try:
+        HomeAssistant(DEN_HOME_ASSISTANT)
+        if not DEN_HOME_ADMINS:
+            raise ValueError
+    except (ValueError, TypeError):
+        raise ImproperlyConfigured('Invalid home connection or missing home administrators.') from None
+if DEN_HOME_BLUETOOTH is not None:
+    radio = DEN_HOME_BLUETOOTH
+    if (not DEN_HOME_ADMINS or DEN_HOME_ASSISTANT is not None or not isinstance(radio, dict)
+            or set(radio) != {'node', 'lights'} or not isinstance(radio['node'], str)
+            or not re.fullmatch(r'[A-Za-z0-9_-]{1,64}', radio['node'])
+            or not isinstance(radio['lights'], list) or not 1 <= len(radio['lights']) <= 8
+            or any(not isinstance(key, str) or not re.fullmatch(r'[a-z][a-z0-9_-]{0,31}', key)
+                   for key in radio['lights']) or len(set(radio['lights'])) != len(radio['lights'])):
+        raise ImproperlyConfigured('Invalid Bluetooth light connection or conflicting home configuration.')
 if DEN_DEVICE_MAP_FILE and not Path(DEN_DEVICE_MAP_FILE).is_absolute():
     raise ImproperlyConfigured('DEN_DEVICE_MAP_FILE must be absolute.')
 DEN_DISPLAY_TIME_ZONE = os.environ.get('DEN_DISPLAY_TIME_ZONE', 'America/New_York')
@@ -75,6 +116,7 @@ INSTALLED_APPS = ['django.contrib.auth', 'django.contrib.contenttypes', 'django.
                  'django.contrib.messages', 'django.contrib.staticfiles', 'myapp']
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
+    'myapp.home_debug.TraceMiddleware',
     'myapp.security.EnvelopeMiddleware',
     'whitenoise.middleware.WhiteNoiseMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
@@ -96,6 +138,7 @@ WSGI_APPLICATION = 'infonet.wsgi.application'
 if DEN_ENV != 'development' and not Path(os.environ.get('DEN_DATA_DIR', '')).is_absolute():
     raise ImproperlyConfigured('An absolute DEN_DATA_DIR is required.')
 DATA_DIR = Path(os.environ.get('DEN_DATA_DIR', str(BASE_DIR))).resolve()
+DEN_TV_FEED_FILE = DATA_DIR.parent / 'tv' / 'program.json' if PRODUCTION or LAN else None
 DATABASES = {'default': {'ENGINE': 'django.db.backends.sqlite3', 'NAME': DATA_DIR / 'db.sqlite3',
                        'OPTIONS': {'timeout': 5, 'transaction_mode': 'IMMEDIATE'}}}
 if os.environ.get('DEN_TEST_DB') and DEN_ENV == 'development':

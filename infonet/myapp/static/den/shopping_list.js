@@ -1,9 +1,22 @@
 // DOC: security#browser
 
+document.querySelectorAll('.category-edit').forEach(button => {
+    button.addEventListener('click', () => {
+        document.getElementById('categoryForm').action = button.dataset.url;
+        document.getElementById('categoryItem').textContent = button.closest('tr').cells[0].textContent;
+        document.getElementById('categoryMethod').textContent = button.dataset.classification;
+        document.getElementById('correctAisle').value = button.dataset.category;
+        DenModal.open(document.getElementById('categoryModal'), button);
+        document.getElementById('correctAisle').focus();
+    });
+});
+
 document.querySelectorAll('.remove-item-btn').forEach(btn => {
     btn.addEventListener('click', async function() {
         const url = this.dataset.url;
-        const itemDiv = this.closest('.shopping-item');
+        const row = this.closest('tr');
+        const table = row.closest('table');
+        this.disabled = true;
 
         try {
             const response = await fetch(url, {
@@ -11,66 +24,36 @@ document.querySelectorAll('.remove-item-btn').forEach(btn => {
                 headers: { 'X-CSRFToken': getCookie('csrftoken') }
             });
             if (!response.ok) throw new Error('Remove failed');
-            {
-                itemDiv.remove();
-
-                const remaining = document.querySelectorAll('.shopping-item').length;
-                const countSpan = document.querySelector('.item-count');
-                if (countSpan) {
-                    countSpan.textContent = remaining + ' item' + (remaining !== 1 ? 's' : '');
-                }
-
-                if (remaining === 0) {
-                    const cardBody = document.querySelector('.items-card .card-body');
-                    const empty = document.createElement('div');
-                    empty.className = 'empty-state';
-                    const icon = document.createElement('div');
-                    icon.className = 'icon';
-                    icon.textContent = '📝';
-                    const message = document.createElement('p');
-                    message.textContent = 'Your shopping list is empty. Add items above to get started!';
-                    empty.append(icon, message);
-                    cardBody.replaceChildren(empty);
-                    document.querySelectorAll('.list-actions, .list-actions-smart').forEach(el => el.remove());
-                    if (countSpan) countSpan.remove();
-                }
+            row.remove();
+            const remaining = table.tBodies[0].rows.length;
+            if (remaining === 0) {
+                window.location.reload();
+                return;
             }
+            table.dispatchEvent(new CustomEvent('row-removed', {detail: row}));
+            document.querySelector('.item-count').textContent = remaining + (remaining === 1 ? ' item' : ' items');
         } catch (error) {
+            this.disabled = false;
             alert('Could not remove the item. Wait a moment and try again.');
         }
     });
 });
 
 
-const dlClearBtn = document.getElementById('downloadClearBtn');
-if (dlClearBtn) {
-    dlClearBtn.addEventListener('click', async function() {
-        if (!confirm('Download and clear all items?')) return;
+document.querySelectorAll('[data-export-url]').forEach(button => {
+    button.addEventListener('click', async function() {
+        const clear = this.hasAttribute('data-clear-after-export');
+        if (clear && !confirm('Download the PDF and clear all items from your shopping list?')) return;
+        const original = this.textContent;
         this.disabled = true;
+        this.textContent = 'Preparing PDF…';
         try {
-            await postDownload(this.dataset.url, { reloadAfter: true, fallbackName: 'shopping_list.txt' });
+            await postDownload(this.dataset.exportUrl, { reloadAfter: clear, fallbackName: 'shopping_list.pdf' });
         } catch (err) {
-            alert('Download failed. Check the list before retrying.');
-            this.disabled = false;
-        }
-    });
-}
-
-
-const smartBtn = document.getElementById('smartExportBtn');
-if (smartBtn) {
-    smartBtn.addEventListener('click', async function() {
-        const label = this.querySelector('.btn-smart-label');
-        const original = label.textContent;
-        this.disabled = true;
-        label.textContent = 'Organizing your list...';
-        try {
-            await postDownload(this.dataset.url, { fallbackName: 'shopping_list.md' });
-        } catch (err) {
-            alert('Smart export failed - try the plain Download button instead.');
+            alert(clear ? 'Export failed. Refresh the list before retrying.' : 'Export failed. Please try again.');
         } finally {
             this.disabled = false;
-            label.textContent = original;
+            this.textContent = original;
         }
     });
-}
+});

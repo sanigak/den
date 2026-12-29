@@ -1,0 +1,17 @@
+{% for key, label in columns %}
+<th scope="col" data-column="{{ key }}"{% if key == initial_sort %} aria-sort="{{ direction }}"{% endif %}>
+    <div class="column-actions">
+        <button type="button" class="column-sort" aria-label="Sort by {{ label }}">{{ label }}</button>
+        <button type="button" class="column-filter" aria-label="Filter {{ label }}" popovertarget="filter-{{ key }}">&#9662;</button>
+    </div>
+    <form class="column-menu" id="filter-{{ key }}" popover aria-label="Filter {{ label }}">
+        <label class="column-search">Filter {{ label }}<input type="search" placeholder="Search values" aria-label="Search {{ label }} values"></label>
+        <label><input type="checkbox" class="select-all"> Select all</label>
+        <div class="filter-options"></div>
+        <div class="filter-footer">
+            <button type="button" class="btn btn-outline-secondary" popovertarget="filter-{{ key }}" popovertargetaction="hide">Cancel</button>
+            <button type="submit" class="btn btn-primary">Apply</button>
+        </div>
+    </form>
+</th>
+{% endfor %}

@@ -1,0 +1,34 @@
+component,field,type,constraints,meaning
+GET /tv/,tv,HTML,Standalone Den page and local assets only,Shared household web player
+GET /tv/program/?v=2,tv_program,JSON,Same origin and no-store with redirects refused,Read-only current program and time
+GET /tv/library/,tv_library,JSON,Same origin loaded once per page and retried if unavailable,Four shared static decks
+feed,server_time,positive number,Unix seconds at the server,Shared clock reference
+feed,seconds,number,At least one and normally 30,Seconds per slide
+feed,zone,string,IANA household timezone,Clock and date header
+feed,mode and warnings,text and array of text,Show warnings when present,Program source health
+feed,cards,array,Nonempty ordered cards,One household running order
+card,kind,enum,meals project bulletin cat guide scenery trivia,Select rendering method
+rotation,"order(kind, cycle, size)",index array,deterministic shuffle by deck and full pass,Same order on independent displays
+rotation,"pick(kind, turn)",card,minimum three entries per deck,Prevent adjacent cycle repeats
+rotation,"onAir(base, turn, now)",card,exclude expired stories,Choose timed variants or deck material
+rotation,"show(step, now, secondHalf)",DOM,shared or local position,Render current card and next label
+trivia,"trivia(card, slide, reveal)",DOM,first 15 seconds question only then 15 seconds reveal,Pause freezes both phases
+break,"stationBreak(card, slide)",DOM,local photo and credited description,Context for cat and scenery slides
+card,slot and options and fallback,optional key and list and card,Stable slot with lap variants and optional fallback,Preserve local position through lineup updates
+card,expires_at,offset timestamp,Exclusive server-time boundary for stories,Remove expired content even if paused
+card,link,optional URL,Same-origin planner or projects list or numeric project link or HTTPS bulletin source,Open separately with no referrer
+card,photo,optional object,Local TV image with alt and credit and optional HTTPS page,Try another dish variant or keep text only
+card,qr,optional data URL,Inline base64 PNG beside accepted source only,Scan or follow the source
+meals,rows and groceries,three rows and optional integer,Rows have date name ingredients photo choices and prep list,Daily meals with active shopping count
+meals,"mealImage(row, index, lap)",DOM or null,lap plus day index modulo photo count,Try remaining local photos once each on failure
+meals,"forecast(card, lap)",DOM,small date and large dish heading,Saved ingredients displayed in original order
+project,rows and count,list and integer,Up to three open projects with next dates first,Single slide without paging
+project,projectDate(iso),text,month and day with year for other calendar years,Household date label
+project,docket(card),DOM,ordered list with date priority and available details,Linked project titles
+player,clock,monotonic reference,Server time plus half request duration capped at 500 ms,Current live slide and lap
+player,position,ephemeral milliseconds,Live reference or local playback cursor,Only pause and skip move into local mode
+player,progress,number,Fraction from zero up to one,Current segment of the running order
+player,refresh,GET,Initial load and visible return and after live slot boundaries,Replace feed and correct clock
+player,failure,offline fallback,Ten-second timeout and ten-second visible retry or manual retry,Local interludes until the next successful feed
+controls,keyboard,keys,Left right Space L F and Escape in theater view,Local transport and return to Live
+controls,full screen,button,Native full screen if permitted and otherwise theater view,Local presentation only

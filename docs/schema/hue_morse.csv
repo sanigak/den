@@ -1,0 +1,11 @@
+interface,field,type,constraints,meaning
+CLI,message,text,1 to 2048 ASCII letters and spaces with at least one letter,Case insensitive and runs of spaces form one word break
+CLI,--source,label,Private pairing selection required together with room,No live access when both arguments absent
+CLI,--room,text,Exact name of one room matching one to four selected lights,All members must be connected normal and on at full brightness
+CLI,confirmation,interactive text,SEND at private console,Recheck room before playback
+CLI,exit code,integer,0 success / 1 stopped or failed / 2 usage error,No automatic restart
+plan,message,list of level and seconds,At most 12000 nominal seconds,One second units with 1 or 3 per mark and 1 or 3 or 7 per gap
+transmit,light,PUT,85 percent for marks and 100 for gaps and finish,Concurrent selected IDs only with 200 ms transition and one second minimum nominal interval
+verify,light,GET,Read selected levels and mode and power with up to three extra checks for delayed transitions,Stop on unexpected state or missing lamp
+verify_membership,room,GET,Check device and group IDs between commands,Stop on a changed room
+restore,light,PUT,Only selected normal powered lamps near 85 percent,Two passes for individual restoration to 100 percent after interruption

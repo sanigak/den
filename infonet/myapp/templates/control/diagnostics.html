@@ -1,0 +1,29 @@
+{% extends 'control/shell.html' %}
+{% block title %}Diagnostics · Den Admin{% endblock %}
+{% block panel %}
+<header class="hc-row"><h1>Diagnostics</h1><a href="{% url 'control_admin' %}">← Den Admin</a></header>
+<section class="hc-band">
+    <strong>DEBUG · {% if handler %}Private log enabled{% else %}Memory only{% endif %}</strong>
+    {% if handler.failures %}<p role="alert">Disk writes failed {{ handler.failures }} times. Check the service log folder.</p>{% endif %}
+    <p>Newest 150 matching entries from the last 2,000 in memory. Select a trace to follow one request or worker cycle. Event numbers connect separate delivery attempts.</p>
+    <p>Times are UTC. This view omits device names, raw readings and request contents.</p>
+</section>
+<form class="hc-actions" method="get">
+    <label>Stage<select name="group" class="form-select">
+        <option value="">All stages</option>
+        {% for option in groups %}<option value="{{ option }}"{% if group == option %} selected{% endif %}>{{ option|capfirst }}</option>{% endfor %}
+    </select></label>
+    <label>Trace<input class="form-control" name="trace" value="{{ key }}" maxlength="12" size="14"></label>
+    <label>Event<input class="form-control" name="event" value="{{ event }}" inputmode="numeric" maxlength="19" size="9"></label>
+    <button class="btn hc-main">Refresh</button><a href="{% url 'control_diagnostics' %}">Clear filters</a>
+</form>
+<section class="hc-panel">
+    <h2>Recent traces</h2>
+    {% for row, fields in entries %}
+    <article class="hc-line text-break">
+        <div class="hc-row"><strong>{{ row.stage }}</strong><a href="?trace={{ row.trace }}">{{ row.trace }}</a></div>
+        <small>{{ row.at }}{% if fields %} · {{ fields }}{% endif %}</small>
+    </article>
+    {% empty %}<p>No matching entries since startup.</p>{% endfor %}
+</section>
+{% endblock %}

@@ -1,0 +1,35 @@
+{% extends 'control/shell.html' %}
+{% block title %}Device checks · Den Admin{% endblock %}
+{% block panel %}
+<header class="hc-row"><h1>Device checks</h1><a href="{% url 'control_admin' %}">← Den Admin</a></header>
+<div class="hc-band"><strong>Start with Watch only</strong>
+    <p>Check <a href="{% url 'control_admin' %}#routines">routine modes</a> before testing. A real check-in can trigger an enabled routine. Opening this page leaves devices untouched.</p></div>
+<nav class="hc-actions"><a href="{% url 'control_checks' %}">Refresh readings</a><a href="{% url 'control_overview' %}#timeline">Timeline</a><a href="{% url 'control_diagnostics' %}">Diagnostics</a></nav>
+<section class="hc-panel">
+    <h2>1 · Phones</h2>
+    <p>On each phone, open Home Control → Set up phone arrivals → Test connection. Confirm Home while home. Check Away after leaving, then Home again when you return. Refresh here after each step.</p>
+    {% for item in phones %}<div class="hc-row hc-line"><strong>{{ item.name }}</strong><span>{{ item.presence|default:"No recent report" }}{% if item.receipt %} · {{ item.receipt }}{% endif %}</span></div>
+    {% empty %}<p>No phones enrolled.</p>{% endfor %}
+</section>
+<section class="hc-panel">
+    <h2>2 · PC activity</h2>
+    <p>Open <strong>Den PC.cmd</strong> in the project's scripts folder. Preview locally first. To share readings, check <a href="{% url 'control_admin' %}#devices">listener permissions</a> and start sharing. Try locking and unlocking the screen. Review the <a href="{% url 'control_overview' %}#computers">PC readings</a>.</p>
+    {% for item in pcs %}<div class="hc-row hc-line"><strong>{{ item.name }}</strong><span>{% if item.online %}Checked in{% else %}No recent PC report{% endif %}</span></div>{% endfor %}
+</section>
+<section class="hc-panel">
+    <h2>3 · Room sound</h2>
+    <p>On the recording laptop, run <strong>Test Room Sound.cmd</strong>. Stay quiet for 20 seconds, talk for 20, then go quiet again. Watch for a change in <a href="{% url 'control_overview' %}#sensors">Sound &amp; cameras</a>. The two-minute test sends activity labels only. Quiet alone cannot tell you the room is empty.</p>
+    {% for item in pcs %}{% if 'room_activity' in item.scopes %}<div class="hc-row hc-line"><strong>{{ item.name }}</strong><span>{{ item.room.status|capfirst }} {{ item.room.time }}</span></div>{% endif %}{% endfor %}
+</section>
+<section class="hc-panel">
+    <h2>4 · Light &amp; desk calibration</h2>
+    <p>On each PC open <strong>Den Camera.cmd</strong> and choose <strong>Start preview</strong>. Keep the camera still. Pick a steady patch of wall away from screens and windows. Choose <strong>Dark room</strong> in low light and <strong>Bright room</strong> in normal bright light. Allow the reading to settle each time.</p>
+    <p>After moving furniture, compare <strong>Empty chair</strong> and <strong>Seated</strong> at that same PC. Choose <strong>Share with Den</strong> to verify labels, then stop the camera.</p>
+    {% for item in pcs %}{% for field, reading in item.camera.items %}<div class="hc-row hc-line"><strong>{{ item.name }} · {% if field == 'ambient_light' %}Light{% else %}Desk{% endif %}</strong><span>{{ reading.label|default:"No recent reading" }} {{ reading.time }}</span></div>{% endfor %}{% endfor %}
+</section>
+<section class="hc-panel">
+    <h2>5 · Speaker &amp; shared TV</h2>
+    <p>When the household is ready, turn the volume down and run <strong>Den Output.cmd</strong> on the intended PC. Use <a href="{% url 'control_outputs' %}">Sound &amp; TV</a> to test one action at a time. Check the timeline for a receipt.</p>
+    {% for item in pcs %}<div class="hc-row hc-line"><strong>{{ item.name }}</strong><span>{{ item.outputs|join:" · "|default:"No outputs ready" }}</span></div>{% endfor %}
+</section>
+{% endblock %}

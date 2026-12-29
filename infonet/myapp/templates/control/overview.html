@@ -1,0 +1,115 @@
+{% extends 'control/shell.html' %}
+{% load static %}
+{% block title %}Household overview · Den Admin{% endblock %}
+{% block lighting_css %}<link rel="stylesheet" href="{% static 'den/home-overview.css' %}?v=1">{% endblock %}
+{% block lighting_js %}<script defer src="{% static 'den/home-overview.js' %}?v=1"></script>{% endblock %}
+{% block panel %}
+<div class="ho" data-overview-url="{% url 'control_overview_status' %}?date={{ timeline.date }}&amp;category={{ timeline.category }}&amp;page={{ timeline.page }}">
+    <header>
+        <div class="hc-row">
+            <a class="hc-link" href="{% url 'control_admin' %}">← Den Admin</a>
+            <div class="hc-actions"><span id="ho-clock">As of {{ as_of }}</span><a class="hc-link" href="{{ request.get_full_path }}">Refresh</a></div>
+        </div>
+        <h1>Household overview</h1>
+        <nav class="hc-actions hc-tabs" aria-label="Household overview">
+            <a href="#timeline">Timeline</a><a href="#phones">Phones</a><a href="#lights">Lights</a>
+            <a href="#sensors">Sound &amp; cameras</a><a href="#outputs">Speakers &amp; TV</a>
+            <a href="#computers">Computers</a><a href="#checks">Physical checks</a>
+        </nav>
+    </header>
+    {% if demo %}<p class="hc-band">Practice household · Readings and history come from the development database.</p>{% endif %}
+    <noscript><p class="hc-note">This snapshot stays fixed until you refresh the page.</p></noscript>
+    <p class="hc-note error" id="ho-error" role="status" hidden></p>
+    <div id="ho-live">
+        <section class="ho-summary" aria-label="Household estimate">
+            <div>
+                <div class="ho-kicker">
+                    <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M2 10 12 2l10 8-2 0v11h-6v-7h-4v7H4V10Z"/>
+                    </svg>
+                    Household estimate
+                </div>
+                <h2 id="ho-estimate">{{ estimate.label }}</h2>
+                <div id="ho-confidence">{{ estimate.confidence }}</div>
+                <div id="ho-age">{{ estimate.latest }}</div>
+            </div>
+            <div>
+                <h3>What Den sees</h3>
+                <ul id="ho-reasons">{% for reason in estimate.reasons %}<li>{{ reason }}</li>{% endfor %}</ul>
+            </div>
+        </section>
+        <details class="ho-info">
+            <summary>How Den estimates occupancy</summary>
+            <p>Home means at least one person may be here. A phone check-in from the past 12 hours, recent PC input and a likely occupied desk are the strongest clues. Phones show their last report for up to a day.</p>
+            <p>Likely away requires a recent Away from every enrolled phone and no conflicting activity. Sound can cast doubt on an empty room. Lights, playback and screen activity alone cannot establish presence.</p>
+            <p>This estimate cannot identify anyone or trigger a routine. Confidence describes agreement between the signals.</p>
+        </details>
+        <div class="ho-grid">
+            {% for panel in panels %}
+            <section class="hc-panel" id="{{ panel.key }}" data-group="{{ panel.key }}">
+                <div class="hc-row">
+                    <h2>{{ panel.title }}</h2>
+                    {% if panel.key == 'lights' %}<a href="{% url 'control' %}">Controls</a>
+                    {% elif panel.key == 'outputs' %}<a href="{% url 'control_outputs' %}">Test outputs</a>
+                    {% elif panel.key == 'sensors' %}<a href="{% url 'control_checks' %}">Check inputs</a>
+                    {% else %}<a href="{% url 'control_admin' %}#devices">Listeners</a>{% endif %}
+                </div>
+                <ul class="ho-rows">
+                    {% for row in panel.rows %}
+                    <li>
+                        <strong>{{ row.name }}</strong>
+                        <span class="ho-tag" data-tone="{{ row.tone }}">{{ row.value }}</span>
+                        <small>{{ row.note }}</small>
+                        {% if row.facts %}<div class="ho-facts">{% for fact in row.facts %}<span>{{ fact }}</span>{% endfor %}</div>{% endif %}
+                    </li>
+                    {% endfor %}
+                </ul>
+                <p class="ho-empty"{% if panel.rows %} hidden{% endif %}>{{ panel.empty }}</p>
+                {% if panel.key == 'outputs' %}<p class="ho-foot">Available means the PC is accepting requests. Check the actual sound or screen separately.</p>
+                {% elif panel.key == 'computers' %}<p class="ho-foot">Only approved, recent readings appear. Sound, camera and output checks run independently of the PC check-in.</p>
+                {% elif panel.key == 'sensors' %}<p class="ho-foot">Readings expire after 30 seconds. Room and camera history has its own permission. A possible door sound is for observation only.</p>{% endif %}
+            </section>
+            {% endfor %}
+        </div>
+    </div>
+    <section class="hc-panel ho-checks" id="checks">
+        <div class="hc-row"><h2>Physical checks</h2><a class="btn hc-main" href="{% url 'control_checks' %}">Open guided checks →</a></div>
+        <ol>
+            <li><strong>Phone arrival &amp; departure</strong>Compare the last check-in time with each actual trip. Use the phone’s connection test to check access without changing Home or Away.</li>
+            <li><strong>Sound in</strong>With the sender running, speak for a few seconds, then wait in silence. Look for Activity and Quiet.</li>
+            <li><strong>Light &amp; desk</strong>Try a dark and a bright room. Sit at the desk, then step away and check both readings.</li>
+            <li><strong>Sound out &amp; TV</strong>Use <a href="{% url 'control_outputs' %}">Test outputs</a> when the room is ready. Listen for the chime and check the shared screen.</li>
+        </ol>
+    </section>
+    <section class="hc-panel" id="timeline">
+        <div class="hc-row"><h2>Household timeline</h2><small>{{ zone }} · Up to {{ retention }} days</small></div>
+        <form class="ho-filter" action="{% url 'control_overview' %}#timeline" method="get">
+            <label>Day <small>(optional)</small><input class="form-control" type="date" min="1900-01-01" max="2100-12-31" name="date" value="{{ timeline.date }}"></label>
+            <label>Category<select class="form-control" name="category">
+                {% for key, label in categories %}<option value="{{ key }}"{% if key == timeline.category %} selected{% endif %}>{{ label }}</option>{% endfor %}
+            </select></label>
+            <button class="btn hc-main" type="submit">Apply</button>
+            <a class="hc-link" href="{% url 'control_overview' %}#timeline">Reset</a>
+        </form>
+        <p class="ho-foot">Watch only and Simulated send nothing. Sent means a controller accepted a request. Observed shows a reading. Only listeners with timeline sharing enabled record new changes.</p>
+        <div id="ho-history">
+            <ol class="ho-rows">
+                {% for row in timeline.entries %}
+                <li>
+                    <strong>{{ row.name }}</strong>
+                    <span class="ho-tag" data-tone="{{ row.tone }}">{{ row.value }}</span>
+                    <small>{{ row.note }}</small>
+                    <div class="ho-facts"><span>{{ row.facts.0 }}</span></div>
+                </li>
+                {% endfor %}
+            </ol>
+            <p class="ho-empty"{% if timeline.entries %} hidden{% endif %}>No activity here yet. Try a different day or category.</p>
+            <nav class="hc-row ho-pager" aria-label="Timeline pages">
+                <span>{% if timeline.page > 1 %}<a class="hc-link" href="?date={{ timeline.date }}&amp;category={{ timeline.category }}&amp;page={{ timeline.page|add:'-1' }}#timeline">← Newer</a>{% endif %}</span>
+                <small>Page {{ timeline.page }}</small>
+                <span><a class="hc-link" id="ho-older" href="?date={{ timeline.date }}&amp;category={{ timeline.category }}&amp;page={{ timeline.page|add:'1' }}#timeline"{% if not timeline.more %} hidden{% endif %}>Older →</a></span>
+            </nav>
+        </div>
+    </section>
+</div>
+{% endblock %}

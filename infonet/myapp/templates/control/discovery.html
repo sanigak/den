@@ -1,0 +1,48 @@
+{% extends 'control/shell.html' %}
+{% block title %}Hue lights · Den Admin{% endblock %}
+{% block panel %}
+<div class="hc-narrow hc-phone">
+    <a href="{% url 'control_admin' %}#lights">← Den Admin</a>
+    <header class="hc-row">
+        <h1>Hue lights</h1>
+        <a class="btn hc-soft" href="{% url 'control_discovery' %}">Refresh list</a>
+    </header>
+    <p>Adding a light gives your household control of it in Den. Adding and removing lights leaves them as they are.</p>
+    {% if offline %}
+        <p class="hc-note error" role="alert">Couldn’t read the Hue Bridge. Showing saved lights only.</p>
+    {% else %}
+    <section class="hc-panel">
+        <h2>Other lights on the Bridge</h2>
+        {% if active|length >= limit %}<p>Den has room for {{ limit }} lights. Remove one to add another.</p>{% endif %}
+        {% for lamp in available %}
+        <article class="hc-row hc-line">
+            <div><h3>{{ lamp.name }}</h3><p>{{ lamp.room }}</p></div>
+            {% if not lamp.connected %}<small>Unreachable</small>
+            {% elif active|length < limit %}
+                <form method="post">{% csrf_token %}
+                    <input type="hidden" name="key" value="{{ lamp.key }}">
+                    <button class="btn hc-main" name="action" value="add" aria-label="Add {{ lamp.name }} to Den">Add to Den</button>
+                </form>
+            {% endif %}
+        </article>
+        {% empty %}<p>No other lights found. Pair new bulbs in Hue, then refresh this list.</p>{% endfor %}
+    </section>
+    {% endif %}
+    <section class="hc-panel">
+        <div class="hc-row"><h2>In Den</h2><a href="{% url 'control' %}">Home Control →</a></div>
+        {% for lamp in active %}
+        <article class="hc-row hc-line">
+            <div><h3>{{ lamp.name }}</h3><p>{{ lamp.room }}</p>
+                <small>{% if offline %}Status unknown{% elif lamp.connected %}Connected{% elif lamp.connected is None %}Missing from Bridge{% else %}Unreachable{% endif %}</small>
+            </div>
+            {% if lamp.removable %}
+                <form method="post" data-confirm-home="Remove this light from Den? It will stay paired with Hue.">{% csrf_token %}
+                    <input type="hidden" name="key" value="{{ lamp.key }}">
+                    <button class="btn hc-delete" name="action" value="remove" aria-label="Remove {{ lamp.name }} from Den">Remove from Den</button>
+                </form>
+            {% else %}<small>Set up on the server</small>{% endif %}
+        </article>
+        {% empty %}<p>Add your first light above.</p>{% endfor %}
+    </section>
+</div>
+{% endblock %}

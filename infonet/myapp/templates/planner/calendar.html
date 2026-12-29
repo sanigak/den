@@ -17,6 +17,56 @@
             Add to Shopping
         </button>
         {% endif %}
+        <button type="button" class="btn btn-outline-danger" data-toggle="modal" data-target="#clearMealsModal" aria-haspopup="dialog">
+            Clear Meals
+        </button>
+    </div>
+</div>
+
+{% for message in messages %}
+<p class="alert alert-info" role="status">{{ message }}</p>
+{% endfor %}
+
+<!-- DOC: meal_planner#clear-meals -->
+<div class="modal fade" id="clearMealsModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Clear meals</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <form method="post" action="{% url 'meal_clear' %}">
+                {% csrf_token %}
+                {% include 'planner/month_fields.html' %}
+                <div class="modal-body">
+                    <p>Remove planned meals and skip days from the calendar. Their history is saved.</p>
+                    <div class="row">
+                        <div class="form-group col-sm-6">
+                            <label for="clear-start">From</label>
+                            <input type="date" class="form-control" id="clear-start" name="start_date" required
+                                   min="1900-01-01" max="2100-12-31" value="{{ month_start|date:'Y-m-d' }}">
+                        </div>
+                        <div class="form-group col-sm-6">
+                            <label for="clear-end">Through</label>
+                            <input type="date" class="form-control" id="clear-end" name="end_date" required
+                                   min="{{ month_start|date:'Y-m-d' }}" max="2100-12-31" value="{{ month_end|date:'Y-m-d' }}">
+                        </div>
+                    </div>
+                    <button class="btn btn-outline-danger" type="submit" name="scope" value="range">Remove meals in range</button>
+                    <hr>
+                    <button class="btn btn-outline-danger btn-block" type="submit" name="scope" value="future" formnovalidate
+                            data-confirm="Remove all planned meals and skip days from tomorrow onward?">Remove all future meals</button>
+                    <p class="text-muted small mt-1">Starts tomorrow. Today’s meal stays on the calendar.</p>
+                    <button class="btn btn-outline-danger btn-block" type="submit" name="scope" value="all" formnovalidate
+                            data-confirm="Remove every planned meal and skip day, including past dates?">Remove all meals</button>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+                </div>
+            </form>
+        </div>
     </div>
 </div>
 
@@ -29,7 +79,7 @@
         <a href="{% url 'recipe_create' %}" class="btn btn-primary">Add Your First Recipe</a>
     </div>
 </div>
-{% else %}
+{% endif %}
 
 <!-- Calendar Navigation -->
 <div class="calendar-nav">
@@ -39,6 +89,13 @@
 </div>
 
 <!-- Calendar Grid -->
+{% if has_six_weeks %}
+<p class="calendar-window"><a class="btn btn-sm btn-outline-secondary" href="?year={{ year }}&amp;month={{ month }}&amp;weeks={{ other_window }}">Show {{ other_start|date:"M j" }}{% if other_end != other_start %}–{{ other_end|date:"M j" }}{% endif %}</a></p>
+{% endif %}
+<div class="meal-legend" aria-label="Meal colors">
+    {% for key, label in proteins %}<span class="meal-badge protein-{{ key }}">{{ label }}</span>{% endfor %}
+    <span class="meal-badge manual">Overwrite</span><span class="meal-badge skip">Skip</span>
+</div>
 <p class="calendar-help" id="calendar-help">Select a day to read its full meal name. Today and future days can be changed or skipped.</p>
 <div class="month-card">
     <div class="calendar-grid" aria-describedby="calendar-help">
@@ -54,32 +111,28 @@
         <!-- DOC: security#browser -->
         {% for week in weeks %}
             {% for day in week %}
-                {% if day %}
-                <div class="calendar-day {% if day.is_today %}today{% endif %} {% if day.is_past %}past{% endif %}"
+                <div class="calendar-day {% if day.is_today %}today{% endif %} {% if day.is_past %}past{% endif %}{% if day.outside %} outside-month{% endif %}"
                      data-date="{{ day.date|date:'Y-m-d' }}"
-                     {% if not day.is_past %}data-swappable="1"{% endif %} data-recipe-id="{% if day.meal_plan.recipe %}{{ day.meal_plan.recipe.id }}{% endif %}">
+                     data-entry-id="{{ day.meal_plan.pk|default:'' }}" {% if day.editable %}data-swappable="1"{% endif %} data-recipe-id="{{ day.meal_plan.recipe_id|default:'' }}">
                     <button type="button" class="day-open" aria-haspopup="dialog" aria-label="Meal for {{ day.date|date:'F j, Y' }}: {% if day.meal_plan.plan_type == 'skip' %}Skip day{% elif day.meal_plan.recipe %}{{ day.meal_plan.recipe.name }}{% else %}No meal planned{% endif %}"{% if day.is_today %} aria-current="date"{% endif %}>
                     <span class="day-number">{{ day.day }}</span>
                     {% if day.meal_plan %}
                         {% if day.meal_plan.plan_type == 'skip' %}
                         <span class="meal-badge skip">Skip day</span>
                         {% elif day.meal_plan.recipe %}
-                        <span class="meal-badge {{ day.meal_plan.plan_type }}" title="{{ day.meal_plan.recipe.name }}">
+                        <span class="meal-badge protein-{{ day.meal_plan.recipe.protein_type }} {{ day.meal_plan.plan_type }}" title="{{ day.meal_plan.recipe.name }} · {{ day.meal_plan.recipe.get_protein_type_display }}{% if day.meal_plan.plan_type == 'manual' %} · Overwrite{% endif %}">
                             {{ day.meal_plan.recipe.name }}
                         </span>
                         {% endif %}
                     {% endif %}
                     </button>
-                    {% if not day.is_past %}
+                    {% if day.editable %}
                     <div class="day-actions">
-                        <button type="button" class="day-action-btn btn-swap" data-action="swap" title="Swap meal" aria-label="Swap meal for {{ day.date|date:'F j, Y' }}">&#x21C4;</button>
+                        {% if day.meal_plan.recipe_id %}<button type="button" class="day-action-btn btn-swap" data-action="swap" title="Swap with another date" aria-label="Swap meal for {{ day.date|date:'F j, Y' }}">&#x21C4;</button>{% endif %}
                         <button type="button" class="day-action-btn btn-skip" data-action="skip" title="Skip day" aria-label="Skip {{ day.date|date:'F j, Y' }}">&#x23F8;</button>
                     </div>
                     {% endif %}
                 </div>
-                {% else %}
-                <div class="calendar-day empty"></div>
-                {% endif %}
             {% endfor %}
         {% endfor %}
     </div>
@@ -129,10 +182,11 @@
             </div>
             <form method="post" action="{% url 'meal_swap' %}">
                 {% csrf_token %}
+                {% include 'planner/month_fields.html' %}
                 <input type="hidden" name="date" id="swapDate">
                 <div class="modal-body">
                     <p class="current-meal"><strong>Planned meal:</strong> <span id="currentMealDisplay"></span></p>
-                    <p class="text-muted" id="pastMealNotice" hidden>Past meals are shown for reference.</p>
+                    <p class="text-muted" id="pastMealNotice" hidden>This date is read-only.</p>
                     <div id="swapFields">
                     <div class="form-group">
                         <label for="recipe_id">Select recipe</label>
@@ -148,8 +202,17 @@
                 <div class="modal-footer">
                     <button type="button" class="btn btn-outline-secondary" id="skipSelectedDay">Skip day</button>
                     <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
-                    <button type="submit" class="btn btn-primary" id="saveSelectedMeal">Save</button>
+                    <button type="submit" class="btn btn-primary" id="saveSelectedMeal">Overwrite meal</button>
                 </div>
+            </form>
+            <form method="post" action="{% url 'meal_swap' %}" class="exchange-form" id="exchangeForm" hidden>
+                {% csrf_token %}
+                {% include 'planner/month_fields.html' %}
+                <input type="hidden" name="date" id="exchangeDate">
+                <input type="hidden" name="entry_id" id="exchangeEntry">
+                <label for="targetDate">Swap with the meal on</label>
+                <input class="form-control" type="date" name="target_date" id="targetDate" min="{{ today|date:'Y-m-d' }}" max="2100-12-31" required>
+                <button class="btn btn-secondary" type="submit">Swap meals</button>
             </form>
         </div>
     </div>
@@ -190,10 +253,10 @@
 <!-- Skip Day Form (hidden) -->
 <form class="planner-calendar-inline-2" id="skipForm" method="post" action="{% url 'meal_skip' %}">
     {% csrf_token %}
+    {% include 'planner/month_fields.html' %}
     <input type="hidden" name="date" id="skipDate">
 </form>
 
-{% endif %}
 {% endblock %}
 
 {% block extra_js %}

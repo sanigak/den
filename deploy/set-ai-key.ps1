@@ -18,7 +18,7 @@ try {
             [IO.File]::ReadAllBytes($protectedPath),$null,[Security.Cryptography.DataProtectionScope]::CurrentUser)
         $key=[Text.Encoding]::UTF8.GetString($plainBytes)
     } elseif ($FromEnvironment) {
-        $key=[Environment]::GetEnvironmentVariable('OPENROUTER_API_KEY','Process')
+        $key=[Environment]::GetEnvironmentVariable('OPENROUTER_API_KEY_infonet','Process')
     } else {
         $secureKey=Read-Host 'OpenRouter key (hidden)' -AsSecureString
         $pointer=[Runtime.InteropServices.Marshal]::SecureStringToBSTR($secureKey)
@@ -28,7 +28,7 @@ try {
     $secrets=Get-Content -LiteralPath $secretPath -Raw | ConvertFrom-Json
     $secrets.PSObject.Properties.Remove('anthropic_api_key')
     $secrets | Add-Member -NotePropertyName openrouter_api_key -NotePropertyValue $key -Force
-    $secrets | ConvertTo-Json | Set-Content -LiteralPath $temporary -Encoding UTF8
+    $secrets | ConvertTo-Json -Depth 10 | Set-Content -LiteralPath $temporary -Encoding UTF8
     Set-Acl -LiteralPath $temporary -AclObject (Get-Acl -LiteralPath $secretPath)
     [IO.File]::Replace($temporary,$secretPath,[NullString]::Value)
 } finally {
@@ -44,4 +44,4 @@ $config="$runtimeRoot\DenHub.xml"
 ($xml.service.env | Where-Object name -eq 'DEN_AI_ENABLED').value='1'
 $xml.Save($config)
 Restart-Service DenHub
-Write-Output 'OpenRouter key saved in protected storage; Smart Export enabled.'
+Write-Output 'OpenRouter key saved in protected storage; grocery category fallback enabled.'

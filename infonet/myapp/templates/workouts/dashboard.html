@@ -1,0 +1,102 @@
+{% extends 'base.html' %}
+{% load static tz %}
+{% block title %}Fitness · Den{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'den/workouts.css' %}?v=duration">
+<link rel="stylesheet" href="{% static 'den/lift-guide.css' %}?v=table">{% endblock %}
+{% block extra_js %}<script defer src="{% static 'den/workouts.js' %}?v=cards"></script>
+<script defer src="{% static 'den/lift-guide.js' %}?v=table"></script>{% endblock %}
+{% block content %}
+<div class="gym" id="workout-screen">
+    <header class="gym-heading">
+        <h1>Fitness</h1>
+        {% if athlete %}
+            <span>{{ athlete }}</span>
+            <nav aria-label="Training history">
+                <a href="{% url 'workout_history' %}?records=1">PRs</a>
+                <a href="{% url 'workout_history' %}">History &rarr;</a>
+            </nav>
+        {% endif %}
+    </header>
+    {% if not athlete %}
+        <section class="gym-panel">
+            <h2>Open Den through Tailscale</h2>
+            <p>Use Den’s HTTPS address on your enrolled device so your workouts get saved to your own history.</p>
+            <p>If you’re already connected, wait a minute for Den’s device list to refresh and reload this page.</p>
+        </section>
+    {% elif workout %}
+        {% include 'workouts/active.html' %}
+    {% else %}
+        <div class="gym-grid">
+            <div>
+                <section class="gym-hero">
+                    <div class="gym-label">Today's session · Mix {{ mix }}</div>
+                    <svg class="gym-art" viewBox="0 0 164 136" aria-hidden="true" fill="none">
+                        <circle cx="82" cy="68" r="63" fill="#345a50"/>
+                        <circle cx="82" cy="68" r="51" stroke="#548072" stroke-dasharray="3 6" stroke-width="2"/>
+                        <g transform="rotate(-32 82 68)" stroke="#203f38" stroke-width="3">
+                            <rect x="3" y="61" width="158" height="14" rx="5" fill="#fff1ce"/>
+                            <rect x="30" y="29" width="21" height="78" rx="7" fill="#f4a883"/>
+                            <rect x="13" y="40" width="17" height="56" rx="6" fill="#ffd8ad"/>
+                            <rect x="113" y="29" width="21" height="78" rx="7" fill="#f4a883"/>
+                            <rect x="134" y="40" width="17" height="56" rx="6" fill="#ffd8ad"/>
+                            <path d="M39 39V62 M122 39V62" stroke="#ffe4ce" stroke-linecap="round" stroke-width="4"/>
+                        </g>
+                        <path d="M25 14v16 M17 22h16 M140 100v20 M130 110h20" stroke="#f4cf75" stroke-width="4" stroke-linecap="round"/>
+                    </svg>
+                    <h2>{{ title }}</h2>
+                    <div class="gym-muscles">{{ summary }}</div>
+                    <p>{{ timing.minutes }} min · {{ lifts|length }} lifts · {{ total }} sets</p>
+                    <nav class="gym-duration" aria-label="Workout duration in minutes">
+                        {% for minutes in durations %}
+                            <a href="?focus={{ focus }}&amp;mix={{ mix }}&amp;minutes={{ minutes }}"
+                               aria-label="{{ minutes }} minutes"{% if minutes == timing.minutes %} aria-current="true"{% endif %}>{{ minutes }}</a>
+                        {% endfor %}
+                    </nav>
+                    <form action="{% url 'workout_start' %}" method="post">
+                        {% csrf_token %}
+                        <input type="hidden" name="focus" value="{{ focus }}">
+                        <input type="hidden" name="mix" value="{{ mix }}">
+                        <input type="hidden" name="minutes" value="{{ timing.minutes }}">
+                        <input type="hidden" name="last" value="{{ last.pk }}">
+                        <button class="gym-button gym-go" type="submit">Start workout <span aria-hidden="true">&rarr;</span></button>
+                    </form>
+                </section>
+                <nav class="gym-focus" aria-label="Workout focus">
+                    {% for key,label in focuses %}
+                        <a href="?focus={{ key }}&amp;minutes={{ timing.minutes }}"{% if key == focus %} aria-current="true"{% endif %}>{{ label }}</a>
+                    {% endfor %}
+                </nav>
+                <div class="gym-note">
+                    {% if last %}
+                        {% timezone zone %}Last workout · <strong>{{ last.get_focus_display }}</strong> on {{ last.started_at|date:"M j" }}{% endtimezone %}
+                    {% else %}
+                        <strong>First session?</strong> Pick a comfortable starting weight for each lift. Den uses your sets to plan the next one.
+                    {% endif %}
+                </div>
+                <details class="gym-guide">
+                    <summary>How the {{ timing.minutes }} minutes work</summary>
+                    <p>Warm up for {{ timing.warmup }} minutes.
+                        Allow {{ timing.opening_minutes }} minutes {% if timing.opening == 1 %}for the first lift{% else %}each for the first {{ timing.opening }} lifts{% endif %}
+                        and {{ timing.other_minutes }} minutes for each remaining lift, including setup and rest.
+                        That leaves {{ timing.transitions }} minutes for transitions.</p>
+                    <p>Log working sets only. Aim to finish with a few good reps left. You can swap lifts, adjust weights or finish early.</p>
+                </details>
+            </div>
+            <section class="gym-panel gym-plan">
+                <div class="gym-line"><h2>Exercise plan</h2><a href="?focus={{ focus }}&amp;mix={{ alternate }}&amp;minutes={{ timing.minutes }}">New mix &#8635;</a></div>
+                <p class="form-hint">Tap a lift to see its form guide.</p>
+                <ol class="gym-list">
+                    {% for lift in lifts %}
+                        <li>
+                            <span class="gym-index">{{ lift.slot|stringformat:"02d" }}</span>
+                            <a class="gym-name form-plan" data-open-guide href="{% url 'workout_form' lift.key %}?focus={{ focus }}&amp;mix={{ mix }}&amp;minutes={{ timing.minutes }}"><strong>{{ lift.exercise.name }}</strong><small>{{ lift.exercise.equipment }} · {{ lift.exercise.group }}</small></a>
+                            <div class="gym-dose">{{ work_sets }} × {{ lift.reps }}<small>{% if lift.lb != None %}{% if lift.estimated %}Est. {% endif %}{{ lift.lb|floatformat:"-1" }} {{ lift.exercise.unit }}{% else %}Calibrate{% endif %}</small></div>
+                        </li>
+                    {% endfor %}
+                </ol>
+                <p class="gym-muted">Busy station? Swap any unstarted lift during your workout.</p>
+            </section>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

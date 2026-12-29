@@ -1,0 +1,28 @@
+[data-column-table] { position: relative; }
+.column-actions, .filter-footer { display: flex; align-items: center; }
+.column-actions button { min-height: 44px; border: 0; border-radius: 6px; background: transparent; color: inherit; }
+.column-actions button:hover, .column-actions button:focus-visible { background: #e8dbd3; }
+.column-sort { padding: .4rem; font-weight: 800; }
+[aria-sort="descending"] .column-sort::after { content: ' ↓'; }
+[aria-sort="ascending"] .column-sort::after { content: ' ↑'; }
+.column-filter { min-width: 32px; font-size: 1rem; }
+.column-filter.is-filtered { color: white; background: #79513e; }
+.column-filter.is-filtered:is(:hover, :focus-visible) { background: #694331; }
+/* DOC: responsive_layout#table-filters */
+.column-menu { display: none; flex-direction: column; gap: .35rem; position: fixed; inset: auto; margin: 0; width: min(18rem, calc(100vw - 16px)); max-height: calc(100vh - 16px); max-height: calc(100dvh - 16px); overflow: auto; padding: .85rem; border: 1px solid var(--den-border); border-radius: 10px; box-shadow: 0 5px 22px #44302630; background: white; color: var(--den-text); font-size: .95rem; white-space: normal; }
+.column-menu:popover-open { display: flex; }
+.column-menu.is-open { display: flex; z-index: 1030; }
+.column-menu label { display: flex; align-items: center; gap: .55rem; margin: 0; min-height: 2.25rem; font-weight: normal; overflow-wrap: anywhere; }
+.column-menu label[hidden] { display: none; }
+.column-menu input[type="checkbox"] { flex: none; width: 1rem; height: 1rem; }
+.column-menu .column-search { display: grid; font-weight: 700; }
+.column-search input { width: 100%; padding: .4rem .6rem; border: 1px solid var(--den-border); border-radius: 5px; }
+.filter-options { overflow-y: auto; max-height: min(15rem, 36vh); max-height: min(15rem, 36dvh); border-block: 1px solid var(--den-border); }
+.filter-footer { justify-content: flex-end; gap: .5rem; margin-top: .3rem; }
+.table-filters { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin: .85rem 0; }
+.table-search { margin: 0; max-width: 100%; }
+.quick-filter.is-filtered { background: #79513e; color: white; }
+@media (pointer: coarse) {
+    .column-filter { min-width: 44px; }
+    .column-menu label { min-height: 44px; }
+}

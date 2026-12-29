@@ -1,0 +1,1265 @@
+[
+  {
+    "category": "New York",
+    "question": "What sport drew crowds to Forest Hills Stadium long before the rock concerts?",
+    "answer": "Tennis",
+    "detail": "The U.S. Open once called it home. Concert bookings picked up in the 1960s, with acts like Bob Dylan and the Rolling Stones.",
+    "source": "https://foresthillsstadium.com/about/"
+  },
+  {
+    "category": "New York",
+    "question": "Which jazz great played a gold-plated trumpet on the stoop of his home in Corona, Queens?",
+    "answer": "Louis Armstrong",
+    "detail": "A 1970 photograph caught him playing for neighborhood kids. You can visit his house on 107th Street.",
+    "source": "https://www.louisarmstronghouse.org/virtual-exhibits/the-corona-collection-willie-johnson/"
+  },
+  {
+    "category": "New York",
+    "question": "Which giant steel globe in Queens was the centerpiece of the 1964 World’s Fair?",
+    "answer": "The Unisphere",
+    "detail": "The fair’s theme was “Peace Through Understanding.” Look for the globe in Flushing Meadows Corona Park.",
+    "source": "https://s-media.nyc.gov/agencies/lpc/lp/1925.pdf#page=8"
+  },
+  {
+    "category": "New York",
+    "question": "Which is taller on the Queens Museum’s miniature NYC, the Empire State Building or a yardstick?",
+    "answer": "The yardstick",
+    "detail": "The skyscraper measures just 14½ inches. At that scale, a person would look like a grain of sand.",
+    "source": "https://panorama-digital-twin-beta.queensmuseum.org/the-panorama.html"
+  },
+  {
+    "category": "New York",
+    "question": "Which Queens punk band put Joey, Johnny, Dee Dee and Tommy under one shared last name?",
+    "answer": "The Ramones",
+    "detail": "They formed in 1974. Their self-titled first record arrived two years later.",
+    "source": "https://rockhall.com/wp-content/uploads/2024/03/Ramones_2002.pdf#page=2"
+  },
+  {
+    "category": "New York",
+    "question": "In 1978 the US Open left Forest Hills. Which other part of Queens took over?",
+    "answer": "Flushing Meadows",
+    "detail": "The move also changed the bounce. Players went from clay at the old venue to hard courts at the new one.",
+    "source": "https://www.usopen.org/en_US/news/articles/2016-08-29/on_this_day_in_us_open_history_august_29_1978.html"
+  },
+  {
+    "category": "New York",
+    "question": "What was the Jackie Robinson Parkway called before 1997?",
+    "answer": "The Interboro Parkway",
+    "detail": "It got its new name 50 years after Robinson broke Major League Baseball’s modern color barrier.",
+    "source": "https://home4.nyc.gov/html/dot/html/infrastructure/jackie-robinson-parkway.shtml"
+  },
+  {
+    "category": "New York",
+    "question": "Which is thicker, a stack of ten pennies or the Statue of Liberty’s copper skin?",
+    "answer": "Ten pennies",
+    "detail": "The skin is about as thick as just two pennies. The green color developed as the copper weathered.",
+    "source": "https://www.nps.gov/stli/faqs.htm"
+  },
+  {
+    "category": "New York",
+    "question": "Which waterway did the Brooklyn Bridge cross when it opened in 1883?",
+    "answer": "The East River",
+    "detail": "Its stone towers connect Brooklyn and Manhattan. Construction began in 1869.",
+    "source": "https://www.nyc.gov/html/dot/html/infrastructure/brooklyn-bridge.shtml"
+  },
+  {
+    "category": "New York",
+    "question": "What’s unusual about the zodiac on Grand Central’s main ceiling if you know your night sky?",
+    "answer": "It’s painted backward",
+    "detail": "Look for 12 gold-leaf constellations in a sky of about 2,500 stars.",
+    "source": "https://grandcentralterminal.com/what-to-see/"
+  },
+  {
+    "category": "New York",
+    "question": "Where did the first ride on New York City’s subway start in October 1904?",
+    "answer": "City Hall station",
+    "detail": "Rafael Guastavino made the vaulted tile ceilings of the original station.",
+    "source": "https://www.nytransitmuseum.org/program/subwaydaycelebration/"
+  },
+  {
+    "category": "New York",
+    "question": "Which borough can you reach by walking across the George Washington Bridge from New Jersey?",
+    "answer": "Manhattan",
+    "detail": "The bridge spans the Hudson from Fort Lee to Washington Heights."
+  },
+  {
+    "category": "New York",
+    "question": "What color is the 7 train on a New York City subway map?",
+    "answer": "Purple",
+    "detail": "The line runs between Hudson Yards and Flushing. A diamond around the number signals an express."
+  },
+  {
+    "category": "New York",
+    "question": "What two boroughs does the Verrazzano-Narrows Bridge connect?",
+    "answer": "Brooklyn and Staten Island",
+    "detail": "It crosses the entrance to Upper New York Bay between Bay Ridge and Fort Wadsworth."
+  },
+  {
+    "category": "New York",
+    "question": "Which borough is home to both Yankee Stadium and the New York Botanical Garden?",
+    "answer": "The Bronx",
+    "detail": "One is in the South Bronx and the other sits next to the Bronx Zoo."
+  },
+  {
+    "category": "New York",
+    "question": "Which New York landmark has 102 floors and a name borrowed from the state’s nickname?",
+    "answer": "The Empire State Building",
+    "detail": "It stands on Fifth Avenue between West 33rd and West 34th Streets."
+  },
+  {
+    "category": "Space",
+    "question": "Which planet spins so slowly that one full turn takes longer than a year there?",
+    "answer": "Venus",
+    "detail": "One spin takes about 243 Earth days. One trip around the Sun takes only 225.",
+    "source": "https://science.nasa.gov/venus/venus-facts/"
+  },
+  {
+    "category": "Space",
+    "question": "Which planet gives you a birthday every 88 Earth days?",
+    "answer": "Mercury",
+    "detail": "The smallest planet in our solar system races around the Sun more than four times in one Earth year.",
+    "source": "https://science.nasa.gov/mercury/facts/"
+  },
+  {
+    "category": "Space",
+    "question": "Where would you have to travel to climb Olympus Mons, the solar system’s tallest volcano?",
+    "answer": "Mars",
+    "detail": "It rises nearly three times as high as Mount Everest.",
+    "source": "https://science.nasa.gov/earth/earth-observatory/scoria-cones-on-earth-and-mars/"
+  },
+  {
+    "category": "Space",
+    "question": "Which planet manages a full rotation in under ten hours, even though it’s the biggest?",
+    "answer": "Jupiter",
+    "detail": "One spin takes about 9 hours and 55 minutes. One trip around the Sun takes almost 12 Earth years.",
+    "source": "https://science.nasa.gov/jupiter/jupiter-facts/"
+  },
+  {
+    "category": "Space",
+    "question": "Which planet has an average density lower than that of water?",
+    "answer": "Saturn",
+    "detail": "If you could weigh a bucket of water and an equal volume of average Saturn, the water would win.",
+    "source": "https://science.nasa.gov/saturn/facts/"
+  },
+  {
+    "category": "Space",
+    "question": "Which planet rolls around the Sun on its side, with an axial tilt close to 98 degrees?",
+    "answer": "Uranus",
+    "detail": "One pole can spend about a quarter of the planet’s year in continuous sunlight.",
+    "source": "https://science.nasa.gov/uranus/facts/"
+  },
+  {
+    "category": "Space",
+    "question": "Which planet finished its first orbit since its 1846 discovery in 2011?",
+    "answer": "Neptune",
+    "detail": "A single year on this blue world lasts about 165 Earth years.",
+    "source": "https://science.nasa.gov/neptune/neptune-facts/"
+  },
+  {
+    "category": "Space",
+    "question": "Does the Moon spin on its axis, even though we always see roughly the same face?",
+    "answer": "Yes, once per orbit",
+    "detail": "The Moon’s rotation keeps pace with its orbit around Earth. This is called tidal locking.",
+    "source": "https://science.nasa.gov/moon/viewing-tips/"
+  },
+  {
+    "category": "Space",
+    "question": "Which dwarf planet is the largest object in the asteroid belt between Mars and Jupiter?",
+    "answer": "Ceres",
+    "detail": "It has layers inside and even pockets of salt on its surface.",
+    "source": "https://science.nasa.gov/dwarf-planets/ceres/facts/"
+  },
+  {
+    "category": "Space",
+    "question": "What familiar shape did the New Horizons spacecraft spot on Pluto in 2015?",
+    "answer": "A heart",
+    "detail": "The pale region is so large that you can pick it out in a picture of the entire dwarf planet.",
+    "source": "https://science.nasa.gov/image-article/apod-2024-january-28-pluto-in-true-color/"
+  },
+  {
+    "category": "Space",
+    "question": "What element is the Sun turning into helium at its core?",
+    "answer": "Hydrogen",
+    "detail": "The fusion of these tiny atomic nuclei supplies the energy that lights our days.",
+    "source": "https://science.nasa.gov/sun/facts/"
+  },
+  {
+    "category": "Space",
+    "question": "What did both Voyager probes carry with greetings for aliens in 55 languages?",
+    "answer": "A golden record",
+    "detail": "The two discs also carry music and everyday sounds from Earth. Both spacecraft launched in 1977.",
+    "source": "https://science.nasa.gov/mission/voyager/golden-record-contents/greetings/"
+  },
+  {
+    "category": "Wild things",
+    "question": "How many hearts does an octopus have?",
+    "answer": "Three hearts",
+    "detail": "Two pump blood to the gills. The third sends it around the rest of the body.",
+    "source": "https://www.nhm.ac.uk/discover/octopuses-keep-surprising-us-here-are-eight-examples-how.html"
+  },
+  {
+    "category": "Wild things",
+    "question": "What unusual shape does a bare-nosed wombat’s poop take?",
+    "answer": "Cubes",
+    "detail": "The corners form inside the intestine. Researchers earned an Ig Nobel Prize for investigating how it works.",
+    "source": "https://www.hu.gatech.edu/Lee/cubed-poops/"
+  },
+  {
+    "category": "Wild things",
+    "question": "What do a platypus and an echidna do that no other living group of mammals does?",
+    "answer": "Lay eggs",
+    "detail": "These egg-laying mammals are called monotremes. They also feed their young milk.",
+    "source": "https://australian.museum/learn/species-identification/ask-an-expert/what-is-a-monotreme/"
+  },
+  {
+    "category": "Wild things",
+    "question": "What gives flamingos their pink color?",
+    "answer": "Pigments in their food",
+    "detail": "The pigments are carotenoids. The same family of compounds gives carrots their orange color.",
+    "source": "https://nationalzoo.si.edu/animals/news/why-are-flamingos-pink-and-other-flamingo-facts"
+  },
+  {
+    "category": "Wild things",
+    "question": "What is a honeybee telling its hive mates with a waggle dance?",
+    "answer": "Where to find food",
+    "detail": "The angle gives a direction relative to the Sun. The length of the waggle run signals distance.",
+    "source": "https://askabiologist.asu.edu/games-sims/bee-dance-game/introduction.html"
+  },
+  {
+    "category": "Wild things",
+    "question": "Which furry marine mammal helps kelp forests by dining on sea urchins?",
+    "answer": "The sea otter",
+    "detail": "Urchins can eat a kelp forest down to bare rock. Hungry otters help keep their numbers in check.",
+    "source": "https://www.montereybayaquarium.org/animals-the-ocean/animals-a-to-z/sea-otter"
+  },
+  {
+    "category": "Wild things",
+    "question": "What do human fingernails and pangolin scales have in common?",
+    "answer": "They’re made of keratin",
+    "detail": "A pangolin can roll into a tight ball, leaving predators with a mouthful of overlapping armor.",
+    "source": "https://www.worldwildlife.org/our-work/wildlife/wildlife-cafe/meet-the-pangolin-amazing-facts-about-earths-unique-scaley-mammal/"
+  },
+  {
+    "category": "Wild things",
+    "question": "What are the feathery branches sticking out of an axolotl’s head?",
+    "answer": "External gills",
+    "detail": "This salamander usually keeps the gills and lives underwater even as an adult.",
+    "source": "https://animals.sandiegozoo.org/animals/axolotl"
+  },
+  {
+    "category": "Wild things",
+    "question": "What tiny shrimp-like animals make up most of a blue whale’s diet?",
+    "answer": "Krill",
+    "detail": "Blue whales strain them out of seawater with fringed plates called baleen.",
+    "source": "https://www.fisheries.noaa.gov/species/blue-whale"
+  },
+  {
+    "category": "Wild things",
+    "question": "Which part of the green sea turtle actually gave the animal its name?",
+    "answer": "Its greenish fat",
+    "detail": "Its shell can look brown or olive. The namesake color hides underneath.",
+    "source": "https://www.fisheries.noaa.gov/species/green-turtle"
+  },
+  {
+    "category": "Wild things",
+    "question": "Which amphibian can spend an Alaskan winter partly frozen and hop away in spring?",
+    "answer": "The wood frog",
+    "detail": "Its heart can stop beating during a freeze. As the frog thaws, the heartbeat returns.",
+    "source": "https://www.gi.alaska.edu/index.php/alaska-science-forum/time-capsule-looking-few-good-wood-frogs"
+  },
+  {
+    "category": "Wild things",
+    "question": "Which plants serve as both a nursery and a pantry for monarch caterpillars?",
+    "answer": "Milkweeds",
+    "detail": "Adult monarchs take nectar from many flowers, but their young rely on milkweed plants for food.",
+    "source": "https://www.nps.gov/articles/000/monarch-butterfly-featured-creature.htm"
+  },
+  {
+    "category": "Wordplay",
+    "question": "If you rearrange LISTEN, what word describes a room without a sound?",
+    "answer": "Silent",
+    "detail": "Both words use E, I, L, N, S and T exactly once. ENLIST works with the same six letters."
+  },
+  {
+    "category": "Wordplay",
+    "question": "What five-letter word for a line of people still sounds the same if you drop its last four letters?",
+    "answer": "Queue",
+    "detail": "Remove U, E, U and E. The remaining letter Q says the whole word out loud."
+  },
+  {
+    "category": "Wordplay",
+    "question": "What punctuation mark can turn “Let’s eat Grandma” into an invitation to dinner?",
+    "answer": "A comma",
+    "detail": "“Let’s eat, Grandma” calls her to the table. That’s a vocative comma."
+  },
+  {
+    "category": "Wordplay",
+    "question": "What do the words “level,” “kayak” and “racecar” have in common?",
+    "answer": "They’re palindromes",
+    "detail": "Try reading from either end. You get exactly the same letters in the same order."
+  },
+  {
+    "category": "Wordplay",
+    "question": "What word can mean both a dog’s warning and a tree’s protective coat?",
+    "answer": "Bark",
+    "detail": "A dog barks. A tree has bark. Two unrelated meanings can share a spelling and a sound."
+  },
+  {
+    "category": "Wordplay",
+    "question": "What three-letter word links a brewing pot, a cozy and a party?",
+    "answer": "Tea",
+    "detail": "A teapot brews a potful, a tea cozy keeps it warm and a tea party empties it."
+  },
+  {
+    "category": "Wordplay",
+    "question": "What English word means to cut something apart and also to cling tightly to it?",
+    "answer": "Cleave",
+    "detail": "You can cleave a log or cleave to a belief. A word with opposing meanings is called a contronym."
+  },
+  {
+    "category": "Wordplay",
+    "question": "What living thing can you grow in a pot if you take a single letter out of PLANET?",
+    "answer": "Plant",
+    "detail": "Drop the E. Taking out the T instead gives you a PLANE."
+  },
+  {
+    "category": "Wordplay",
+    "question": "What figure of speech is at work in “the kettle is singing”?",
+    "answer": "Personification",
+    "detail": "The writer lends a human action to an object. A whistling kettle does sound like it’s giving a solo."
+  },
+  {
+    "category": "Wordplay",
+    "question": "Which bird is hiding at the end of the word “scowl”?",
+    "answer": "Owl",
+    "detail": "Read the last three letters. The same bird also turns up in a BOWL."
+  },
+  {
+    "category": "Wordplay",
+    "question": "What’s the word beginning with “arch” for a group of islands?",
+    "answer": "Archipelago",
+    "detail": "The word also covers a very large island group. Indonesia has thousands of islands."
+  },
+  {
+    "category": "Wordplay",
+    "question": "What do you call a sentence that uses every letter of the alphabet?",
+    "answer": "A pangram",
+    "detail": "The familiar line about a quick brown fox and a lazy dog fits all 26 English letters."
+  },
+  {
+    "category": "Kitchen",
+    "question": "What’s the green bean inside a classic order of edamame?",
+    "answer": "An immature soybean",
+    "detail": "The beans are harvested while green. Mature soybeans can go on to become tofu or soy milk."
+  },
+  {
+    "category": "Kitchen",
+    "question": "Which nut gives traditional pesto alla genovese its creamy texture?",
+    "answer": "Pine nuts",
+    "detail": "They’re actually seeds from pine cones. Basil, garlic, cheese and olive oil round out the sauce.",
+    "source": "https://www.italia.it/en/liguria/things-to-do/pesto-genovese"
+  },
+  {
+    "category": "Kitchen",
+    "question": "What gives a classic risotto alla Milanese its golden color?",
+    "answer": "Saffron",
+    "detail": "The red threads come from the stigma of a crocus flower and turn the rice yellow.",
+    "source": "https://www.rhs.org.uk/herbs/saffron"
+  },
+  {
+    "category": "Kitchen",
+    "question": "Which part of curds and whey is the liquid?",
+    "answer": "Whey",
+    "detail": "Cheesemakers separate the liquid from the curds. Ricotta can be made by heating whey again."
+  },
+  {
+    "category": "Kitchen",
+    "question": "Which fruit is dried to make a prune?",
+    "answer": "A plum",
+    "detail": "Drying concentrates the sugars that were already inside the fruit."
+  },
+  {
+    "category": "Kitchen",
+    "question": "Which two ingredients give a classic cacio e pepe its name?",
+    "answer": "Cheese and pepper",
+    "detail": "The Roman pasta gets its glossy sauce from grated cheese, black pepper and starchy pasta water.",
+    "source": "https://www.italia.it/it/lazio/cosa-fare/videoricetta-viaggio-italiano-lazio"
+  },
+  {
+    "category": "Kitchen",
+    "question": "In a Korean restaurant, what do you call the little side dishes that come with the meal?",
+    "answer": "Banchan",
+    "detail": "Kimchi is one example. You might also see seasoned spinach, bean sprouts or tiny anchovies.",
+    "source": "https://www.korea.net/koreanet/fileDownload?fileUrl=%2Fcontent%2FPDF%2Fgeneral%2F201401_K-Food.pdf#page=24"
+  },
+  {
+    "category": "Kitchen",
+    "question": "Which grain is traditionally used to make Japanese sake?",
+    "answer": "Rice",
+    "detail": "A mold called koji helps break the rice starch into sugars, which yeast turns into alcohol.",
+    "source": "https://japansake.or.jp/sake/en/wp-content/uploads/2026/01/KojiSakeMaking.pdf#page=2"
+  },
+  {
+    "category": "Kitchen",
+    "question": "What’s the main ingredient in tahini, the rich paste used in hummus?",
+    "answer": "Sesame seeds",
+    "detail": "Grinding the seeds releases their oil. The resulting paste can go into a savory dip or a sweet halva."
+  },
+  {
+    "category": "Kitchen",
+    "question": "Which familiar fruit is hiding inside a bottle of balsamic vinegar from Modena?",
+    "answer": "Grapes",
+    "detail": "Grape must is the crushed fruit juice that gives the vinegar much of its sweetness.",
+    "source": "https://www.consorziobalsamico.it/en/balsamic-vinegar/the-production-process/"
+  },
+  {
+    "category": "Kitchen",
+    "question": "What makes bread dough rise when yeast feeds on sugar?",
+    "answer": "Carbon dioxide",
+    "detail": "Tiny pockets of the gas expand in the dough. Their outlines remain as holes in the bread."
+  },
+  {
+    "category": "Kitchen",
+    "question": "What kind of plant produces a vanilla bean?",
+    "answer": "An orchid",
+    "detail": "The long green fruit is cured to develop the aroma you recognize in vanilla extract.",
+    "source": "https://www.kew.org/plants/vanilla"
+  },
+  {
+    "category": "On the map",
+    "question": "Which is farther west, Reno in Nevada or Los Angeles in California?",
+    "answer": "Reno",
+    "detail": "Reno sits near 120° west, Los Angeles near 118° west. California bends quite a bit as you head south."
+  },
+  {
+    "category": "On the map",
+    "question": "Which river flows through Vienna, Bratislava, Budapest and Belgrade?",
+    "answer": "The Danube",
+    "detail": "Follow it downstream from those four capitals and you’ll eventually reach the Black Sea."
+  },
+  {
+    "category": "On the map",
+    "question": "Which country completely surrounds the tiny kingdom of Lesotho?",
+    "answer": "South Africa",
+    "detail": "A country entirely enclosed by one other country is an enclave. San Marino is another example."
+  },
+  {
+    "category": "On the map",
+    "question": "Which two continents meet in Istanbul?",
+    "answer": "Europe and Asia",
+    "detail": "The Bosporus separates the two sides of the city. A ferry ride can take you from one continent to the other."
+  },
+  {
+    "category": "On the map",
+    "question": "What’s the largest desert on Earth if you count cold deserts too?",
+    "answer": "Antarctica",
+    "detail": "Deserts get very little precipitation. The Sahara takes the title among hot deserts."
+  },
+  {
+    "category": "On the map",
+    "question": "Which ocean would you reach by following the Amazon River all the way downstream?",
+    "answer": "The Atlantic",
+    "detail": "The river runs east across northern South America and empties into the ocean in Brazil."
+  },
+  {
+    "category": "On the map",
+    "question": "What is the only country that borders both Portugal and France by land?",
+    "answer": "Spain",
+    "detail": "The Pyrenees run along much of the border between Spain and France."
+  },
+  {
+    "category": "On the map",
+    "question": "Which island is divided between Haiti and the Dominican Republic?",
+    "answer": "Hispaniola",
+    "detail": "Haiti occupies the western part of the island. The Dominican Republic stretches east from the border."
+  },
+  {
+    "category": "On the map",
+    "question": "Which capital is closer to the equator, Singapore or Bangkok?",
+    "answer": "Singapore",
+    "detail": "Singapore is just over one degree north. Bangkok is almost 14 degrees north."
+  },
+  {
+    "category": "On the map",
+    "question": "Which country has the cities of Fez, Marrakesh and Casablanca?",
+    "answer": "Morocco",
+    "detail": "Its capital is Rabat, on the Atlantic coast."
+  },
+  {
+    "category": "On the map",
+    "question": "Which two oceans are connected by the Panama Canal?",
+    "answer": "The Atlantic and Pacific",
+    "detail": "Ships at the Atlantic end enter from the Caribbean Sea, near the city of Colón."
+  },
+  {
+    "category": "On the map",
+    "question": "Which African country shares its name with a major river and has Niamey as its capital?",
+    "answer": "Niger",
+    "detail": "The river makes a huge bend across West Africa and eventually empties into the Gulf of Guinea in Nigeria."
+  },
+  {
+    "category": "Table games",
+    "question": "A chessboard has 64 small squares. How many are dark?",
+    "answer": "32",
+    "detail": "Each of the eight rows contains four dark squares and four light ones."
+  },
+  {
+    "category": "Table games",
+    "question": "Which chess piece can jump over a full row of pawns on the opening move?",
+    "answer": "A knight",
+    "detail": "Trace its L-shaped route from the back row. Each knight has two legal landing spots at the start."
+  },
+  {
+    "category": "Table games",
+    "question": "In a standard deck with no jokers, how many cards are face cards?",
+    "answer": "12",
+    "detail": "Each of the four suits has a jack, queen and king. Aces sit out this count."
+  },
+  {
+    "category": "Table games",
+    "question": "What’s the strongest possible five-card hand in standard high poker?",
+    "answer": "A royal flush",
+    "detail": "It takes a ten, jack, queen, king and ace, all from the same suit."
+  },
+  {
+    "category": "Table games",
+    "question": "On a standard die, what number is directly opposite the five?",
+    "answer": "Two",
+    "detail": "Opposite faces add up to seven. The other pairs are one and six, and three and four."
+  },
+  {
+    "category": "Table games",
+    "question": "In Scrabble’s standard English set, which two letters are worth ten points each?",
+    "answer": "Q and Z",
+    "detail": "A four-letter word like QUIZ already earns 22 points before any board bonuses."
+  },
+  {
+    "category": "Table games",
+    "question": "Which two properties form the dark blue pair on a classic U.S. Monopoly board?",
+    "answer": "Park Place and Boardwalk",
+    "detail": "Boardwalk is the last property you pass before returning to GO."
+  },
+  {
+    "category": "Table games",
+    "question": "How many tiles are in a standard double-six set of dominoes?",
+    "answer": "28",
+    "detail": "There are seven doubles and 21 ways to put two different numbers together, counting blanks as zero."
+  },
+  {
+    "category": "Table games",
+    "question": "Which game has players call out coordinates like B-7 to find a hidden fleet?",
+    "answer": "Battleship",
+    "detail": "A hit narrows the search. The ship can stretch along a row or a column."
+  },
+  {
+    "category": "Table games",
+    "question": "How many checkers does each player start with in backgammon?",
+    "answer": "15",
+    "detail": "The two players race in opposite directions around a board with 24 narrow triangles called points."
+  },
+  {
+    "category": "Table games",
+    "question": "In standard chess, what special move lets the king and a rook move on the same turn?",
+    "answer": "Castling",
+    "detail": "The king moves two squares toward the rook, and the rook lands on the square the king crossed."
+  },
+  {
+    "category": "Table games",
+    "question": "What’s the only way to score a Yahtzee on a single roll?",
+    "answer": "Roll five of a kind",
+    "detail": "Pick any number for the first die. The next four must all match, for a chance of 1 in 1,296."
+  },
+  {
+    "category": "The arts",
+    "question": "Which painter gave the clocks in The Persistence of Memory the consistency of melted cheese?",
+    "answer": "Salvador Dalí",
+    "detail": "One of the drooping watches hangs over a bare branch. The painting is in the collection of New York’s MoMA.",
+    "source": "https://www.moma.org/momaorg/shared/flattened_pages/moma_learning/salvador-dali-the-persistence-of-memory-1931/"
+  },
+  {
+    "category": "The arts",
+    "question": "Who painted the swirling night sky above a village in The Starry Night?",
+    "answer": "Vincent van Gogh",
+    "detail": "A dark cypress in the foreground climbs almost to the top of the canvas.",
+    "source": "https://www.moma.org/momaorg/shared/flattened_pages/moma_learning/vincent-van-gogh-the-starry-night-1889/"
+  },
+  {
+    "category": "The arts",
+    "question": "Which artist made a series of paintings of water lilies at his home in Giverny?",
+    "answer": "Claude Monet",
+    "detail": "He cultivated the pond himself. A Japanese-style footbridge appears in several of the paintings.",
+    "source": "https://resources.metmuseum.org/resources/metpublications/pdf/Monets_Years_at_Giverny_Beyond_Impressionism.pdf#page=83"
+  },
+  {
+    "category": "The arts",
+    "question": "In which city could you see both Michelangelo’s David at the Accademia and Botticelli’s Birth of Venus?",
+    "answer": "Florence",
+    "detail": "The two Renaissance works are a walk apart. Botticelli’s painting hangs in the Uffizi."
+  },
+  {
+    "category": "The arts",
+    "question": "What kind of bird hangs from the thorn necklace in Frida Kahlo’s 1940 self-portrait?",
+    "answer": "A hummingbird",
+    "detail": "Look over her shoulders for two more creatures. A black cat and a monkey flank the artist.",
+    "source": "https://www.hrc.utexas.edu/frida-kahlo-self-portrait/"
+  },
+  {
+    "category": "The arts",
+    "question": "What kind of vessel did Hokusai put beneath the crest of his famous Great Wave?",
+    "answer": "Boats",
+    "detail": "Three long boats ride the water. Look between the waves for the little white peak of Mount Fuji.",
+    "source": "https://www.metmuseum.org/art/collection/search/56353"
+  },
+  {
+    "category": "The arts",
+    "question": "Which architect designed the white spiral of the Guggenheim Museum on Fifth Avenue?",
+    "answer": "Frank Lloyd Wright",
+    "detail": "A long ramp winds around a central opening. A skylight caps the space.",
+    "source": "https://www.guggenheim.org/about-us/architecture/frank-lloyd-wright-and-the-guggenheim"
+  },
+  {
+    "category": "The arts",
+    "question": "What are the three primary colors of light used by a typical color screen?",
+    "answer": "Red, green and blue",
+    "detail": "Light from all three at full intensity makes white. A close look reveals tiny colored subpixels."
+  },
+  {
+    "category": "The arts",
+    "question": "What’s the art of arranging tiny pieces of glass, stone or tile into a picture called?",
+    "answer": "Mosaic",
+    "detail": "Each little piece is called a tessera. Look for them on the walls of New York subway stations.",
+    "source": "https://www.getty.edu/research/vocabularies/aat/300010730"
+  },
+  {
+    "category": "The arts",
+    "question": "What’s the name for an artwork made of three panels meant to be seen together?",
+    "answer": "A triptych",
+    "detail": "The two outer panels of some old altarpieces fold shut like doors."
+  },
+  {
+    "category": "The arts",
+    "question": "On a museum label, what does “oil on canvas” tell you?",
+    "answer": "The paint and the surface",
+    "detail": "Oil is the binder in the paint. Canvas is the fabric the artist painted on."
+  },
+  {
+    "category": "The arts",
+    "question": "Which of these is a woodwind, a saxophone or a trumpet?",
+    "answer": "The saxophone",
+    "detail": "Its brass body can fool you. The vibrating reed in the mouthpiece gives away its family."
+  },
+  {
+    "category": "Books",
+    "question": "Which novel opens with a narrator asking you to call him Ishmael?",
+    "answer": "Moby-Dick",
+    "detail": "Ishmael signs aboard the Pequod, where Captain Ahab is hunting a white whale."
+  },
+  {
+    "category": "Books",
+    "question": "Which author dreamed up both Elizabeth Bennet and Emma Woodhouse?",
+    "answer": "Jane Austen",
+    "detail": "Elizabeth is the heroine of Pride and Prejudice. Emma gets her own name on the cover."
+  },
+  {
+    "category": "Books",
+    "question": "Who wrote Frankenstein as a young woman after a ghost-story challenge near Lake Geneva?",
+    "answer": "Mary Shelley",
+    "detail": "The title belongs to Victor Frankenstein, the student who brings the creature to life."
+  },
+  {
+    "category": "Books",
+    "question": "What kind of animal is the title character in Charlotte’s Web?",
+    "answer": "A spider",
+    "detail": "Charlotte spins words into her web to save a pig named Wilbur."
+  },
+  {
+    "category": "Books",
+    "question": "Which Shakespeare play sends two young lovers to a secret wedding in Verona?",
+    "answer": "Romeo and Juliet",
+    "detail": "Friar Laurence hopes their marriage will end the feud between the Montagues and Capulets."
+  },
+  {
+    "category": "Books",
+    "question": "In The Great Gatsby, what color is the light across the water at the end of Daisy’s dock?",
+    "answer": "Green",
+    "detail": "Gatsby reaches toward it from West Egg. Daisy’s home lies across the bay in East Egg."
+  },
+  {
+    "category": "Books",
+    "question": "What do you call a novel told through letters, diary entries or similar documents?",
+    "answer": "An epistolary novel",
+    "detail": "Bram Stoker’s Dracula mixes letters and journals with newspaper clippings and telegrams."
+  },
+  {
+    "category": "Books",
+    "question": "Who wrote the Sherlock Holmes stories?",
+    "answer": "Arthur Conan Doyle",
+    "detail": "Dr. Watson narrates most of the cases and shares lodgings with Holmes at 221B Baker Street."
+  },
+  {
+    "category": "Books",
+    "question": "Who mistakes windmills for giants and charges at them with a lance?",
+    "answer": "Don Quixote",
+    "detail": "His companion Sancho Panza tries to set him straight before the attack."
+  },
+  {
+    "category": "Books",
+    "question": "Who are Vladimir and Estragon waiting for in Samuel Beckett’s play?",
+    "answer": "Godot",
+    "detail": "The play opens on a country road with a tree. Two acts go by, and their expected visitor never shows up."
+  },
+  {
+    "category": "Books",
+    "question": "Which invented language in George Orwell’s 1984 gets smaller as its dictionary sheds words?",
+    "answer": "Newspeak",
+    "detail": "Its designers hope limiting the available words will limit the ideas people can express."
+  },
+  {
+    "category": "Books",
+    "question": "What’s the first name of the girl who follows a white rabbit down a rabbit hole?",
+    "answer": "Alice",
+    "detail": "A pocket watch and a very late rabbit set off her trip to Wonderland."
+  },
+  {
+    "category": "Quick puzzles",
+    "question": "It’s exactly 3:15. How many degrees separate the hands of an analog clock?",
+    "answer": "7.5 degrees",
+    "detail": "The minute hand points at 3. The hour hand has already traveled a quarter of the 30 degrees toward 4."
+  },
+  {
+    "category": "Quick puzzles",
+    "question": "You pass the runner in second place. Where are you now?",
+    "answer": "Second place",
+    "detail": "You took that runner’s spot. The person in first place is still up ahead."
+  },
+  {
+    "category": "Quick puzzles",
+    "question": "A notebook and pen cost $11 together. The notebook costs $10 more. How much is the pen?",
+    "answer": "50 cents",
+    "detail": "The notebook costs $10.50. Add the pen’s 50 cents and you get exactly $11."
+  },
+  {
+    "category": "Quick puzzles",
+    "question": "Eight guests each shake hands once with everyone else. How many handshakes happen?",
+    "answer": "28 handshakes",
+    "detail": "Eight people each count seven greetings, but both people count the same handshake. Divide 56 by two."
+  },
+  {
+    "category": "Quick puzzles",
+    "question": "How many months have at least 28 days in a leap year?",
+    "answer": "All twelve",
+    "detail": "The word “at least” does the work. Even in a regular year, every month qualifies."
+  },
+  {
+    "category": "Quick puzzles",
+    "question": "There are four red socks and four blue socks in a dark drawer. How many grabs guarantee a matching pair?",
+    "answer": "Three socks",
+    "detail": "The first two might be different. The third has to match one of them."
+  },
+  {
+    "category": "Quick puzzles",
+    "question": "A farm pen has ten animals and 28 legs. If every animal is a chicken or a goat, how many goats are there?",
+    "answer": "Four goats",
+    "detail": "Ten chickens would have 20 legs. Each goat you swap in adds two more."
+  },
+  {
+    "category": "Quick puzzles",
+    "question": "If you fold a sheet of paper in half six times, how many layers do you have?",
+    "answer": "64 layers",
+    "detail": "Each fold doubles the stack. The first three give you two, four and eight layers."
+  },
+  {
+    "category": "Quick puzzles",
+    "question": "Which gives you more pizza of the same thickness, one 12-inch pie or two 8-inch pies?",
+    "answer": "One 12-inch pie",
+    "detail": "Area depends on radius squared. The big pie has 36π square inches, and the two little ones together have 32π."
+  },
+  {
+    "category": "Quick puzzles",
+    "question": "A lily patch doubles daily and fills a pond on day 30. When was it half full?",
+    "answer": "Day 29",
+    "detail": "Go backward by one doubling. Two days before the pond filled, the patch covered only a quarter of it."
+  },
+  {
+    "category": "Quick puzzles",
+    "question": "With two fair six-sided dice, which sum is most likely?",
+    "answer": "Seven",
+    "detail": "Six ordered pairs add to seven, from 1 and 6 through 6 and 1. Only one pair makes twelve."
+  },
+  {
+    "category": "Quick puzzles",
+    "question": "A train travels 90 miles in an hour and a half. What was its average speed?",
+    "answer": "60 miles per hour",
+    "detail": "At that pace you travel exactly one mile per minute."
+  },
+  {
+    "category": "Game day",
+    "question": "In baseball, how many outs does a team get in its half of an inning?",
+    "answer": "Three outs",
+    "detail": "A complete inning gives both teams a turn at bat, for six outs in all."
+  },
+  {
+    "category": "Game day",
+    "question": "What color jersey does the overall leader wear at the Tour de France?",
+    "answer": "Yellow",
+    "detail": "The rider with the lowest cumulative time wears it. The winner of a single stage can be someone else."
+  },
+  {
+    "category": "Game day",
+    "question": "What does a golfer call a score of two strokes under par on one hole?",
+    "answer": "An eagle",
+    "detail": "Finishing a par five in three strokes does it. One under par is a birdie."
+  },
+  {
+    "category": "Game day",
+    "question": "Which country do the All Blacks represent in rugby union?",
+    "answer": "New Zealand",
+    "detail": "The team performs a haka before international matches."
+  },
+  {
+    "category": "Game day",
+    "question": "What word means a score of zero in tennis?",
+    "answer": "Love",
+    "detail": "At 40–love, one player has won three points in the game and the other has won none."
+  },
+  {
+    "category": "Game day",
+    "question": "In basketball, what’s the name of a shot worth exactly one point?",
+    "answer": "A free throw",
+    "detail": "A successful dunk gets you two points. A basket from beyond the arc earns three."
+  },
+  {
+    "category": "Game day",
+    "question": "Which Olympic swimming stroke goes first in an individual medley?",
+    "answer": "Butterfly",
+    "detail": "Backstroke, breaststroke and freestyle follow. In a medley relay, backstroke goes first."
+  },
+  {
+    "category": "Game day",
+    "question": "What sport uses a small rubber disk and a face-off to start play?",
+    "answer": "Ice hockey",
+    "detail": "An official drops the puck between two opponents, who try to win possession."
+  },
+  {
+    "category": "Game day",
+    "question": "How many points does a touchdown earn before the extra attempt in American football?",
+    "answer": "Six",
+    "detail": "A team can then try a kick for one more point or a play from scrimmage for two."
+  },
+  {
+    "category": "Game day",
+    "question": "In ten-pin bowling, how many strikes does a perfect 300 game require?",
+    "answer": "Twelve",
+    "detail": "The first nine frames take one strike each. The last frame needs three more."
+  },
+  {
+    "category": "Game day",
+    "question": "Which of the four tennis Grand Slams is played on grass?",
+    "answer": "Wimbledon",
+    "detail": "The French Open uses clay. The Australian Open and US Open use hard courts."
+  },
+  {
+    "category": "Game day",
+    "question": "In soccer, how far is the penalty mark from the goal line in yards?",
+    "answer": "Twelve yards",
+    "detail": "That puts the kicker about 11 meters from the middle of the goal.",
+    "source": "https://www.theifab.com/laws/latest/the-field-of-play/"
+  },
+  {
+    "category": "Digital life",
+    "question": "What do the letters in a QR code stand for?",
+    "answer": "Quick Response",
+    "detail": "A scanner reads the pattern in two dimensions. The big squares in three corners help it find the orientation.",
+    "source": "https://www.qrcode.com/en/about/featurePage/featurePage5.html"
+  },
+  {
+    "category": "Digital life",
+    "question": "Which two digits can appear in a binary number?",
+    "answer": "Zero and one",
+    "detail": "Each position doubles in value from right to left. The number 101 in binary means five."
+  },
+  {
+    "category": "Digital life",
+    "question": "What does the “S” in USB stand for?",
+    "answer": "Serial",
+    "detail": "The full name is Universal Serial Bus. Serial communication sends bits in sequence."
+  },
+  {
+    "category": "Digital life",
+    "question": "Which six letters start the top letter row of a standard U.S. keyboard?",
+    "answer": "QWERTY",
+    "detail": "That row gave the layout its name. Look down at a French AZERTY keyboard and you’ll spot a few swaps."
+  },
+  {
+    "category": "Digital life",
+    "question": "What does the “P” in GPS stand for?",
+    "answer": "Positioning",
+    "detail": "The Global Positioning System uses timed signals from satellites to help a receiver work out its location.",
+    "source": "https://www.gps.gov/gps"
+  },
+  {
+    "category": "Digital life",
+    "question": "On a spreadsheet with lettered columns, which column comes after Z?",
+    "answer": "AA",
+    "detail": "AA is column 27. AZ is 52, and BA comes next."
+  },
+  {
+    "category": "Digital life",
+    "question": "In a web address, what’s the name for the three letters WWW?",
+    "answer": "World Wide Web",
+    "detail": "Tim Berners-Lee proposed the Web at CERN in 1989.",
+    "source": "https://home.cern/science/computing/the-birth-of-the-web/"
+  },
+  {
+    "category": "Digital life",
+    "question": "How many possible values fit in one eight-bit byte?",
+    "answer": "256",
+    "detail": "Each bit has two choices. Eight twos multiplied together give 256 possible values, from 0 through 255."
+  },
+  {
+    "category": "Digital life",
+    "question": "What do you call a tiny dot in the grid that makes up a digital picture?",
+    "answer": "A pixel",
+    "detail": "The name is short for picture element. A 1920 by 1080 screen has more than two million of them."
+  },
+  {
+    "category": "Digital life",
+    "question": "What does the letter “U” in CPU stand for?",
+    "answer": "Unit",
+    "detail": "A central processing unit carries out instructions. A GPU is a graphics processing unit."
+  },
+  {
+    "category": "Digital life",
+    "question": "Which everyday computer accessory measures movement along two axes and usually has a scroll wheel?",
+    "answer": "A mouse",
+    "detail": "An optical mouse compares tiny snapshots of the surface beneath it to measure motion."
+  },
+  {
+    "category": "Digital life",
+    "question": "Which file type takes its name from the phrase Portable Document Format?",
+    "answer": "PDF",
+    "detail": "It keeps a page’s layout together when a document moves between computers."
+  },
+  {
+    "category": "Music",
+    "question": "How many keys does a standard modern concert piano have?",
+    "answer": "88 keys",
+    "detail": "Count 52 white keys and 36 black ones. The black keys repeat in groups of two and three."
+  },
+  {
+    "category": "Music",
+    "question": "Which instrument do you play by sliding a long tube back and forth to change pitch?",
+    "answer": "The slide trombone",
+    "detail": "Pulling the slide outward lengthens the air column and lowers the pitch for a given harmonic."
+  },
+  {
+    "category": "Music",
+    "question": "Which band walked single file across a London street on the cover of Abbey Road?",
+    "answer": "The Beatles",
+    "detail": "Paul McCartney is the barefoot one. John Lennon leads the way in a white suit."
+  },
+  {
+    "category": "Music",
+    "question": "What musical term tells a performer to get gradually louder?",
+    "answer": "Crescendo",
+    "detail": "On the page, the symbol can look like a long wedge opening toward the right."
+  },
+  {
+    "category": "Music",
+    "question": "Which composer wrote the music for both Swan Lake and The Nutcracker?",
+    "answer": "Pyotr Ilyich Tchaikovsky",
+    "detail": "He also wrote a third ballet based on the fairy tale of Sleeping Beauty.",
+    "source": "https://www.classicfm.com/composers/tchaikovsky/guides/tchaikovsky-facts/"
+  },
+  {
+    "category": "Music",
+    "question": "Which jazz musician earned the nickname Lady Day?",
+    "answer": "Billie Holiday",
+    "detail": "Her friend Lester Young gave her the nickname. She called him Pres.",
+    "source": "https://www.smithsonianmag.com/smithsonian-institution/happy-birthday-billie-177424660/"
+  },
+  {
+    "category": "Music",
+    "question": "How many strings does a standard violin have?",
+    "answer": "Four strings",
+    "detail": "From low to high the open strings sound G, D, A and E. A viola’s lowest string is C."
+  },
+  {
+    "category": "Music",
+    "question": "Which composer turned four violin concertos into The Four Seasons?",
+    "answer": "Antonio Vivaldi",
+    "detail": "The concertos go from spring to winter. Listen for chirping birds in the opening movement of Spring."
+  },
+  {
+    "category": "Music",
+    "question": "A note vibrates 220 times a second. How often does the note one octave above it vibrate?",
+    "answer": "440 times a second",
+    "detail": "Every jump of an octave doubles the frequency. Another octave up gets you to 880 hertz."
+  },
+  {
+    "category": "Music",
+    "question": "Which band recorded the albums The Dark Side of the Moon and The Wall?",
+    "answer": "Pink Floyd",
+    "detail": "A prism splitting light into a rainbow appears on the cover of The Dark Side of the Moon."
+  },
+  {
+    "category": "Music",
+    "question": "What does a musician mean by “a cappella”?",
+    "answer": "Singing without instruments",
+    "detail": "A vocal group can supply its own bass line and even its own percussion by beatboxing."
+  },
+  {
+    "category": "Music",
+    "question": "Which singer released the album Purple Rain with his band the Revolution?",
+    "answer": "Prince",
+    "detail": "The album doubled as the soundtrack to the 1984 film of the same name.",
+    "source": "https://discography.prince.com/albums/purple-rain"
+  },
+  {
+    "category": "Everyday science",
+    "question": "Why does the metal handle of a pan feel colder than a wooden spoon at the same room temperature?",
+    "answer": "Metal conducts heat faster",
+    "detail": "Heat flows from your warm hand into the cooler handle. Wood slows that flow."
+  },
+  {
+    "category": "Everyday science",
+    "question": "What gas makes up about 78% of the dry air around you?",
+    "answer": "Nitrogen",
+    "detail": "Oxygen accounts for about 21%. Argon and other gases fill out most of the last percent."
+  },
+  {
+    "category": "Everyday science",
+    "question": "What causes the beads of water on the outside of an ice-cold glass?",
+    "answer": "Condensation",
+    "detail": "The glass cools the nearby air. Water vapor from that air turns into liquid droplets on the outside."
+  },
+  {
+    "category": "Everyday science",
+    "question": "If you weigh 120 pounds on Earth, about how much would you weigh on the Moon?",
+    "answer": "About 20 pounds",
+    "detail": "Your mass stays the same. The Moon’s surface gravity is roughly one-sixth as strong as Earth’s.",
+    "source": "https://science.nasa.gov/moon/top-moon-questions/"
+  },
+  {
+    "category": "Everyday science",
+    "question": "What kind of wave lets you hear someone clapping in the next room?",
+    "answer": "A sound wave",
+    "detail": "In air, alternating regions of compression and expansion carry the vibration to your ears."
+  },
+  {
+    "category": "Everyday science",
+    "question": "What do you call the bending of light that makes a straw in water look broken?",
+    "answer": "Refraction",
+    "detail": "Light changes speed as it crosses between water and air. At an angle, it changes direction too."
+  },
+  {
+    "category": "Everyday science",
+    "question": "What do you call the change from solid straight to gas that happens with dry ice?",
+    "answer": "Sublimation",
+    "detail": "Solid carbon dioxide becomes an invisible gas. The fog you see is tiny droplets of water."
+  },
+  {
+    "category": "Everyday science",
+    "question": "At the top of a mountain, does pure water boil above or below 100°C in an open pot?",
+    "answer": "Below 100°C",
+    "detail": "Lower air pressure means water boils at a lower temperature. Pasta can take longer to cook."
+  },
+  {
+    "category": "Everyday science",
+    "question": "Which chemical element has the symbol K?",
+    "answer": "Potassium",
+    "detail": "K comes from the name kalium. A familiar source of potassium is the banana.",
+    "source": "https://periodic-table.rsc.org/element/19/"
+  },
+  {
+    "category": "Everyday science",
+    "question": "What happens to a light bulb in a simple circuit if you break the wire anywhere along the loop?",
+    "answer": "The light goes out",
+    "detail": "Current needs a complete path. Opening a switch creates the same kind of gap."
+  },
+  {
+    "category": "Everyday science",
+    "question": "What kind of energy does a stretched rubber band store?",
+    "answer": "Elastic potential energy",
+    "detail": "Let go and some of that stored energy becomes the motion of the snapping band."
+  },
+  {
+    "category": "Everyday science",
+    "question": "Which reaches you first in a lightning storm, the flash or the thunder?",
+    "answer": "The flash",
+    "detail": "Light travels much faster than sound. The two arrive farther apart when the strike is more distant."
+  },
+  {
+    "category": "At the movies",
+    "question": "Which film won Best Picture in 2020 with a story about the Kim and Park families in Seoul?",
+    "answer": "Parasite",
+    "detail": "Bong Joon Ho’s film became the first winner of the award in a language other than English.",
+    "source": "https://www.oscars.org/oscars/ceremonies/2020"
+  },
+  {
+    "category": "At the movies",
+    "question": "Which black-and-white film ends with a friendship beginning on a foggy airport runway in Morocco?",
+    "answer": "Casablanca",
+    "detail": "Rick and Captain Renault walk away together after the plane takes off."
+  },
+  {
+    "category": "At the movies",
+    "question": "Who composed the two-note shark theme from Jaws?",
+    "answer": "John Williams",
+    "detail": "The two alternating notes speed up as the danger gets closer. You can hear the threat before you see a fin."
+  },
+  {
+    "category": "At the movies",
+    "question": "Which movie has a weather reporter living through February 2 over and over?",
+    "answer": "Groundhog Day",
+    "detail": "Bill Murray plays Phil Connors. The groundhog he’s sent to cover also answers to Phil."
+  },
+  {
+    "category": "At the movies",
+    "question": "In The Wizard of Oz, what color are Dorothy’s slippers on screen?",
+    "answer": "Ruby red",
+    "detail": "In L. Frank Baum’s original book the shoes were silver.",
+    "source": "https://americanhistory.si.edu/collections/object/nmah_670130"
+  },
+  {
+    "category": "At the movies",
+    "question": "What civic duty brings the twelve men in 12 Angry Men into one room?",
+    "answer": "Jury duty",
+    "detail": "They have to reach a verdict in a murder trial. Most of the action happens in a single room."
+  },
+  {
+    "category": "At the movies",
+    "question": "Which director made both Rear Window and Vertigo?",
+    "answer": "Alfred Hitchcock",
+    "detail": "James Stewart stars in both, first as a photographer and then as a former detective."
+  },
+  {
+    "category": "At the movies",
+    "question": "Which 1997 movie puts a fictional love story aboard a real ocean liner’s maiden voyage?",
+    "answer": "Titanic",
+    "detail": "James Cameron directed it. The ship’s first Atlantic crossing began in Southampton in 1912."
+  },
+  {
+    "category": "At the movies",
+    "question": "Which 2001 French film follows a shy Montmartre waitress who secretly helps strangers?",
+    "answer": "Amélie",
+    "detail": "Audrey Tautou plays the waitress. A traveling garden gnome gets some of the best vacation photos."
+  },
+  {
+    "category": "At the movies",
+    "question": "Which musical moves the feud from Romeo and Juliet’s Verona to New York City in the 1950s?",
+    "answer": "West Side Story",
+    "detail": "The Jets and the Sharks drive the feud. Tony and Maria are the young couple caught between them."
+  },
+  {
+    "category": "At the movies",
+    "question": "Which silent-film star gets caught inside a factory’s gears in Modern Times?",
+    "answer": "Charlie Chaplin",
+    "detail": "He also wrote and directed the 1936 film. The famous sequence turns an assembly line into a giant obstacle course.",
+    "source": "https://www.charliechaplin.com/en/films/6-modern-"
+  },
+  {
+    "category": "At the movies",
+    "question": "Which holiday brings the couple in Sleepless in Seattle to the Empire State Building?",
+    "answer": "Valentine’s Day",
+    "detail": "Their meeting spot echoes another movie romance, An Affair to Remember."
+  },
+  {
+    "category": "Around the table",
+    "question": "Which Korean dish invites you to mix vegetables, rice and sauce together just before eating?",
+    "answer": "Bibimbap",
+    "detail": "In Jeonju you might find yellow mung bean jelly among the toppings.",
+    "source": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=231469"
+  },
+  {
+    "category": "Around the table",
+    "question": "What gives a classic serving of tteokbokki its chewy bite?",
+    "answer": "Rice cakes",
+    "detail": "The cylinders soak up a spicy, slightly sweet red sauce. Fish cakes often join them in the pan.",
+    "source": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=184669"
+  },
+  {
+    "category": "Around the table",
+    "question": "What do Italian cooks mean when they say pasta should be “al dente”?",
+    "answer": "Firm to the bite",
+    "detail": "The Italian phrase literally means “to the tooth.” Try a noodle just before the timer rings."
+  },
+  {
+    "category": "Around the table",
+    "question": "Which Greek dip combines thick yogurt, cucumber and garlic?",
+    "answer": "Tzatziki",
+    "detail": "Draining the grated cucumber before you add it helps keep the dip thick."
+  },
+  {
+    "category": "Around the table",
+    "question": "Which chilled Andalusian tomato soup usually includes cucumber, peppers and vinegar?",
+    "answer": "Gazpacho",
+    "detail": "Tomatoes, cucumber and peppers go into the blender with olive oil. A small glass makes a refreshing summer drink."
+  },
+  {
+    "category": "Around the table",
+    "question": "Which country gave us the noodle soup called phở?",
+    "answer": "Vietnam",
+    "detail": "Wide or narrow, the flat noodles are made of rice. The broth can be made with beef or chicken."
+  },
+  {
+    "category": "Around the table",
+    "question": "Which small, round legume is the star of chana masala?",
+    "answer": "Chickpeas",
+    "detail": "You might also see them labeled garbanzo beans. They simmer in a spiced sauce."
+  },
+  {
+    "category": "Around the table",
+    "question": "Which Jamaican cooking style is closely associated with allspice and Scotch bonnet peppers?",
+    "answer": "Jerk",
+    "detail": "The spicy seasoning works as a wet marinade or a dry rub. Chicken and pork are popular choices."
+  },
+  {
+    "category": "Around the table",
+    "question": "What are you squeezing if you add a little yuzu juice to a sauce?",
+    "answer": "A citrus fruit",
+    "detail": "The fragrant peel also finds its way into dressings, desserts and hot drinks."
+  },
+  {
+    "category": "Around the table",
+    "question": "In an espresso macchiato, what leaves the little white mark on the coffee?",
+    "answer": "Milk foam",
+    "detail": "Macchiato means “marked” or “stained.” A traditional cup starts with espresso and a small spoonful of foamed milk."
+  },
+  {
+    "category": "Around the table",
+    "question": "What Mexican dip starts with mashed avocado and often includes lime, chile and cilantro?",
+    "answer": "Guacamole",
+    "detail": "You can mash it to a smooth paste or leave pieces of avocado. A stone mortar called a molcajete works for both."
+  },
+  {
+    "category": "Around the table",
+    "question": "What is the miso in a bowl of miso soup?",
+    "answer": "Fermented soybean paste",
+    "detail": "The paste dissolves in hot broth. Seaweed, tofu and sliced scallions often float on top."
+  },
+  {
+    "category": "Around the table",
+    "question": "What kind of pastry forms the crisp layers of a classic baklava?",
+    "answer": "Phyllo, also spelled filo",
+    "detail": "Thin sheets alternate with chopped nuts, and syrup soaks into the layers after baking."
+  },
+  {
+    "category": "Around the table",
+    "question": "Which dairy ingredient gives an Indian mango lassi its characteristic tang?",
+    "answer": "Yogurt",
+    "detail": "Blend it with ripe mango. A little cardamom can add a floral note."
+  },
+  {
+    "category": "Around the table",
+    "question": "Which cheese typically forms the creamy filling in a classic tiramisu?",
+    "answer": "Mascarpone",
+    "detail": "Coffee-soaked ladyfingers support the layers of cream. A dusting of cocoa finishes the top."
+  },
+  {
+    "category": "Around the table",
+    "question": "Which bread gets its pocket when steam separates the dough into two layers in a very hot oven?",
+    "answer": "Pita bread",
+    "detail": "The loaf balloons while it bakes. After it cools and flattens you can still open the pocket."
+  }
+]

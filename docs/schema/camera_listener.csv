@@ -1,0 +1,31 @@
+interface,field,type,constraints,meaning
+launcher,Den Camera.cmd,Windows command,Python 3.14 with Tk and NumPy,Launches a local window without opening a camera
+launcher,Den Camera.lnk,Optional Windows shortcut,Current user Start menu Programs folder only,Manual launcher targeting the local command file
+main,--check,text,Exact unique camera name or omit for window,Run one timed camera check without saved examples
+main,--test-den,switch,Requires --check and both scopes,Send two labels only after closing the camera
+main,result,exit code,0 normal or interrupted and 1 setup or delivery failure and 2 invalid arguments,No automatic retry
+check,name and send,text and bool,12 second budget and four fresh frames minimum,Default regions and no calibration or persistence
+private_origin,result,string,Private deploy/live-url.txt with Tailscale HTTPS address,ValueError for missing or invalid origin
+profile_path,name,string,Local camera name hashed to 24 hexadecimal characters,Camera profile JSON in local Windows user directory
+Profile.load,name,string,Invalid missing or oversized data uses defaults,Returns profile and optional warning string
+Profile.save,name,string,Atomic local replacement after first frame,On failure retain changes only in memory
+Profile,version,integer,1,Per-camera settings schema
+Profile,wall and desk,rectangle,Each a sequence of four normalized coordinates in x0 y0 x1 y1 order,Bounds relative to full camera image
+rectangle,bounds,list or tuple,Each dimension spans at least 12 percent inside unit square,Validated tuple or ValueError
+Profile,sensor,dict,Validated Sensor.export values,Aggregate references only
+Profile,shape,int pair,Height and width each 1 through 8192,Resolution change resets learned examples
+Profile.size,shape,pair,Matches current grayscale image dimensions,True if examples were discarded
+Profile.set_region,key and bounds,text and rectangle,wall resets both and desk resets desk only,Clear affected calibration on region edit
+DEFAULTS,Desktop,rectangles,Wall .70 .32 .95 .71 and desk .24 .57 .66 .99,Default for other camera names
+DEFAULTS,Laptop,rectangles,Wall .05 .30 .31 .64 and desk .27 .37 .65 .98,Default when name contains integrated
+Lesson,kind,string,clear waits 7s and occupied 3s and dark or bright 2s,Explicit countdown with cancel
+Lesson.add,stamp and gray and profile,monotonic seconds and uint8 image and Profile,Eight distinct frames and reset after gap over 1.6s,True when stable references learned or ValueError on bad example
+Sender,origin and fields,string and sequence,Validated origin and one or both camera fields,Created only for explicit sharing
+Sender.offer,stamp and reading,monotonic seconds and Sensor result,Single worker with 5s transition limit or 10s heartbeat,Drop stale or repeated samples and never queue
+Sender.close,enabled,event,False on stop or settings edit,Cancel before POST where possible
+is_fresh,stamp,monotonic seconds,Age at least zero and below two seconds,Check before issuing a new form
+Window,session,choice,2 minutes or 15 minutes default or 1 hour or until stopped,Esc or close or stop releases device
+Window,delivery,manual switch,Off on launch and after changing fields or teaching,Latest labels expire in Den after 30 seconds
+Window,preview,grayscale local image,No audio or recording and clear on stop,Separate camera and delivery controls
+Window,failure,message,Camera error or stale stream or timeout stops capture,Connection failure does not replay stale readings
+verification,check_camera_window.py,manual check,Mock source and sender plus temporary profiles,Tests UI without live sensors

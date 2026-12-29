@@ -1,0 +1,392 @@
+"""DOC: workouts#form-guides"""
+from typing import NamedTuple
+
+
+class Guide(NamedTuple):
+    setup: str
+    move: str
+    check: str
+    source: str
+    url: str
+
+
+GUIDES = {
+    'squat': Guide(
+        "Set rack safeties just below your squat depth. Rest the bar on your upper traps, grip evenly and step back with feet about shoulder width apart.",
+        "Brace and bend knees and hips together. Descend as far as you can control with heels down, then push through the whole foot to stand.",
+        "Keep the bar over midfoot. Let the knees follow the toes.",
+        'StrengthLog', 'https://www.strengthlog.com/squat/',
+    ),
+    'front_squat': Guide(
+        "Set the safeties. Rest the bar across the front of both shoulders with fingertips underneath and elbows lifted.",
+        "Sit down between your feet while keeping the elbows high. Drive the floor away and bring hips and shoulders up together.",
+        "Carry the bar on your shoulders. If your elbows drop, reduce the load or depth.",
+        'StrengthLog', 'https://www.strengthlog.com/front-squat/',
+    ),
+    'goblet': Guide(
+        "Cup one end of a dumbbell in both hands at chest height. Plant both feet with toes turned slightly out.",
+        "Lower your hips between your thighs while keeping the weight close. Pause in a stable position and stand through both feet.",
+        "Keep your heels planted and your elbows inside your knees.",
+        'StrengthLog', 'https://www.strengthlog.com/goblet-squat/',
+    ),
+    'hack': Guide(
+        "Place your shoulders under the pads and your back against the sled. Plant both feet on the platform and check the stops before unlocking.",
+        "Bend both knees to slide down the rails. Reverse before the pelvis rolls off the pad and press the platform away.",
+        "Keep the heels down and hips against the pad. Re-engage the safeties before stepping out.",
+        'StrengthLog', 'https://www.strengthlog.com/hack-squat-machine/',
+    ),
+    'leg_press': Guide(
+        "Set the stops and sit with your hips and back supported. Place both feet evenly on the platform and take the weight before releasing the catches.",
+        "Lower the platform toward you until just before your pelvis starts to tuck. Press evenly to nearly straight legs.",
+        "Keep the knees tracking with your feet and avoid snapping them straight. Reset the catches before leaving.",
+        'StrengthLog', 'https://www.strengthlog.com/leg-press/',
+    ),
+    'extension': Guide(
+        "Line the machine pivot up with your knee. Place the roller on your lower shins just above your ankles and sit back.",
+        "Straighten both knees smoothly, pause near the top and lower the roller under control.",
+        "Keep the hips on the seat and avoid kicking the pad.",
+        'StrengthLog', 'https://www.strengthlog.com/leg-extension/',
+    ),
+    'lunge': Guide(
+        "Stand tall with a dumbbell hanging at each side. Leave space behind you for a full step.",
+        "Step one foot back onto its toes. Lower the rear knee toward the floor, then drive through the front foot to return. Repeat on the other side.",
+        "Keep a little width between the feet for balance. Keep the front heel down.",
+        'StrengthLog', 'https://www.strengthlog.com/reverse-dumbbell-lunge/',
+    ),
+    'split': Guide(
+        "Stand in a staggered stance with the back heel lifted. Hold a dumbbell at each side and keep the feet about hip width apart.",
+        "Bend both knees and lower the rear knee toward the floor. Press back up with the front foot. Keep the stance fixed until you change sides.",
+        "Stay balanced over the front foot without letting the knee drift inward.",
+        'Muscle & Strength', 'https://www.muscleandstrength.com/exercises/dumbbell-split-squat',
+    ),
+    'deadlift': Guide(
+        "Stand with the bar over midfoot. Hinge and bend the knees to grip just outside your legs. Brace and take the slack out of the bar.",
+        "Push the floor away with the bar close to your shins. Stand tall. Send the hips back first, then bend the knees as the bar passes them. Reset on the floor.",
+        "Keep your back steady and let shoulders and hips rise together. Finish upright without leaning back.",
+        'StrengthLog', 'https://www.strengthlog.com/deadlift/',
+    ),
+    'rdl': Guide(
+        "Start standing with the bar against your thighs. Grip just outside the hips, soften the knees and brace.",
+        "Push your hips back, sliding the bar close along the legs. Stop when you feel hamstring tension and before your back rounds. Drive your hips forward to stand.",
+        "Keep the knee bend nearly constant. You do not need to reach the floor.",
+        'StrengthLog', 'https://www.strengthlog.com/romanian-deadlift/',
+    ),
+    'db_rdl': Guide(
+        "Hold two dumbbells in front of your thighs with soft knees and shoulders set.",
+        "Hinge back, keeping the weights close to your legs. Reverse when your hamstrings limit the hinge and stand tall.",
+        "Keep both weights level and your spine steady throughout.",
+        'StrengthLog', 'https://www.strengthlog.com/dumbbell-romanian-deadlift/',
+    ),
+    'thrust': Guide(
+        "Brace a stable bench behind your shoulder blades. Center a padded bar in the hip crease and plant your feet flat.",
+        "Drive through the feet to raise your hips until shoulders, hips and knees line up. Lower the hips under control.",
+        "Aim for nearly vertical shins at the top. Keep ribs down and avoid arching your lower back.",
+        'StrengthLog', 'https://www.strengthlog.com/hip-thrust/',
+    ),
+    'glute': Guide(
+        "Set your upper back against the support, feet flat on the platform and the belt or pad across your hip crease. Check the release.",
+        "Press through both feet to lift the hips in line with your torso. Pause and lower against the resistance.",
+        "Keep pressure on both feet and finish with your glutes. Secure the machine before getting out.",
+        'StrengthLog', 'https://www.strengthlog.com/hip-thrust-machine/',
+    ),
+    'pull_through': Guide(
+        "Face away from a low pulley. Hold a rope between the legs and walk forward until the cable stays taut.",
+        "With soft knees, reach back between the thighs by sending the hips behind you. Drive the hips forward and stand upright.",
+        "Keep the arms long. The hip hinge moves the rope.",
+        'StrengthLog', 'https://www.strengthlog.com/cable-pull-through/',
+    ),
+    'abduction': Guide(
+        "Sit against the backrest with the pads outside your knees. Set a comfortable starting width and support your feet.",
+        "Press your knees apart smoothly. Pause, then resist the pads as they come back together.",
+        "Keep both sides of the pelvis on the seat without rocking.",
+        'StrengthLog', 'https://www.strengthlog.com/hip-abduction-machine/',
+    ),
+    'curl_leg': Guide(
+        "Align the knee with the machine pivot. Place the roller behind the lower calves and secure the thigh pad.",
+        "Bend your knees to bring your heels under the seat. Slowly return toward straight legs.",
+        "Keep your thighs under the pad and avoid lifting the hips.",
+        'StrengthLog', 'https://www.strengthlog.com/seated-leg-curl/',
+    ),
+    'lying_curl': Guide(
+        "Lie face down with knees aligned to the pivot and the roller above your heels. Hold the handles.",
+        "Curl both heels toward your seat, then slowly lengthen the legs again.",
+        "Stop before your hips lift off the bench or your lower back arches.",
+        'StrengthLog', 'https://www.strengthlog.com/lying-leg-curl/',
+    ),
+    'calf': Guide(
+        "Rest your shoulders under the pads. Place the balls of your feet on the step with heels free and hands on the supports.",
+        "Rise onto the balls of your feet. Pause, then lower your heels to a comfortable stretch.",
+        "Keep the knees softly extended and ankles tracking straight. Avoid bouncing at the bottom.",
+        'StrengthLog', 'https://www.strengthlog.com/standing-calf-raise/',
+    ),
+    'seated_calf': Guide(
+        "Sit with the knee pad resting on the lower thighs. Set the balls of both feet on the step and release the stop.",
+        "Lift the heels together, squeeze at the top and lower slowly through a comfortable range.",
+        "Keep the front of each foot planted and avoid rolling onto the outer toes.",
+        'StrengthLog', 'https://www.strengthlog.com/seated-calf-raise/',
+    ),
+    'bench': Guide(
+        "Set the rack safeties or use a spotter. Plant both feet, draw your shoulder blades back and grip the bar just outside shoulder width with thumbs wrapped.",
+        "Start over the shoulders. Lower to the lower half of the chest with wrists over elbows. Press up and slightly back over the shoulders.",
+        "Keep your hips on the bench and avoid bouncing the bar off your chest.",
+        'StrengthLog', 'https://www.strengthlog.com/bench-press/',
+    ),
+    'db_bench': Guide(
+        "Sit with the dumbbells on your thighs, lie back and guide them above your chest. Set your feet firmly and draw the shoulder blades back.",
+        "Lower the weights to either side of your chest with elbows angled slightly toward your hips. Press them up over the shoulders.",
+        "Keep wrists above elbows. Finish evenly without clashing the weights.",
+        'StrengthLog', 'https://www.strengthlog.com/dumbbell-chest-press/',
+    ),
+    'incline': Guide(
+        "Set a low incline and plant your feet. Support your head and back and hold the weights above your shoulders.",
+        "Lower the dumbbells beside your upper chest. Press upward, bringing them slightly toward each other at the top.",
+        "Keep the shoulder blades on the pad and both forearms nearly vertical.",
+        'StrengthLog', 'https://www.strengthlog.com/dumbbell-incline-press/',
+    ),
+    'incline_bar': Guide(
+        "Use a low incline bench inside a rack with safeties or a spotter. Set your feet, grip evenly and unrack above your shoulders.",
+        "Lower toward the upper chest with control, keeping wrists stacked over elbows. Press back up over the shoulders.",
+        "Keep the bar clear of the throat and both shoulders against the pad.",
+        'StrengthLog', 'https://www.strengthlog.com/incline-bench-press/',
+    ),
+    'decline': Guide(
+        "Secure your legs in the decline bench supports. Use a spotter for the handoff and set the safeties. Take an even, closed grip.",
+        "Lower the bar toward the lower chest. Pause lightly and press up until the bar balances over your shoulders.",
+        "Keep your head supported and your hips on the bench. Confirm both hooks catch the bar before releasing it.",
+        'StrengthLog', 'https://www.strengthlog.com/decline-bench-press/',
+    ),
+    'chest': Guide(
+        "Set the seat so the handles are around mid-chest. Plant your feet and keep the shoulder blades against the pad.",
+        "Press both handles forward together. Return slowly until the handles approach your chest or your comfortable limit.",
+        "Keep the wrists straight and the shoulders back as the handles return.",
+        'StrengthLog', 'https://www.strengthlog.com/machine-chest-press/',
+    ),
+    'fly': Guide(
+        "Set the seat so the handles line up with the middle of your chest. Start with a slight bend at the elbows.",
+        "Sweep both arms together in front of the chest. Slowly open until the upper arms are roughly in line with the torso.",
+        "Keep the bend in your elbows steady. Stop before the shoulders roll forward.",
+        'StrengthLog', 'https://www.strengthlog.com/machine-chest-fly/',
+    ),
+    'row': Guide(
+        "Sit with feet braced, knees slightly bent and a close-grip handle in both hands. Sit tall with arms long.",
+        "Pull the handle toward your abdomen with elbows close to the ribs. Reach forward again with control.",
+        "Keep your torso quiet and avoid leaning back to finish.",
+        'StrengthLog', 'https://www.strengthlog.com/cable-close-grip-seated-row/',
+    ),
+    'bar_row': Guide(
+        "Grip the bar just outside your knees. Hinge back with knees soft, arms hanging and your spine steady.",
+        "Pull the bar toward your lower ribs, driving the elbows behind you. Lower to straight arms without changing your torso angle.",
+        "Keep the bar close and avoid using a hip thrust to start the pull.",
+        'StrengthLog', 'https://www.strengthlog.com/barbell-row/',
+    ),
+    'db_row': Guide(
+        "Lie chest down on an incline bench. Plant both feet and let the dumbbells hang under the shoulders.",
+        "Draw your elbows up and back toward your ribs. Pause and lower both weights slowly.",
+        "Keep the chest on the pad and shoulders away from your ears.",
+        'StrengthLog', 'https://www.strengthlog.com/chest-supported-dumbbell-row/',
+    ),
+    'machine_row': Guide(
+        "Adjust the seat and chest pad so the handles are within reach with your arms long. Brace both feet.",
+        "Pull the handles toward your ribs. Pause, then straighten the arms with control.",
+        "Keep your chest against the pad. Let the shoulder blades move without shrugging.",
+        'StrengthLog', 'https://www.strengthlog.com/seated-machine-row/',
+    ),
+    'pulldown': Guide(
+        "Secure the thigh pad and take an overhand grip a little wider than the shoulders. Sit tall with a slight backward lean.",
+        "Drive your elbows down toward your sides, bringing the bar in front of you toward the upper chest. Reach up slowly.",
+        "Keep the torso angle steady and the bar in front of your head.",
+        'StrengthLog', 'https://www.strengthlog.com/lat-pulldown-with-pronated-grip/',
+    ),
+    'neutral': Guide(
+        "Use parallel handles with palms facing each other. Secure the thighs, sit tall and extend both arms overhead.",
+        "Bring the handles toward your upper chest by drawing the elbows down near the ribs. Control the return overhead.",
+        "Avoid rocking or pulling the handles down past your comfortable range.",
+        'StrengthLog', 'https://www.strengthlog.com/lat-pulldown-with-neutral-grip/',
+    ),
+    'ohp': Guide(
+        "Stand with feet firmly planted, ribs over pelvis and the bar across your front shoulders. Grip just outside shoulder width.",
+        "Move your chin back slightly and press the bar close past your face. Bring your head through once clear. Lower along the same path.",
+        "Keep your legs still and stand tall under the bar without leaning back.",
+        'StrengthLog', 'https://www.strengthlog.com/overhead-press/',
+    ),
+    'db_press': Guide(
+        "Sit with the backrest nearly upright. Start with the dumbbells beside your shoulders and elbows slightly forward.",
+        "Press both weights overhead in a smooth arc. Lower until the dumbbells are beside your shoulders again.",
+        "Keep the ribs down, wrists above elbows and both feet planted.",
+        'StrengthLog', 'https://www.strengthlog.com/seated-dumbbell-shoulder-press/',
+    ),
+    'machine_press': Guide(
+        "Set the seat so the handles start around shoulder height. Sit back and plant your feet.",
+        "Press the handles up along the machine path. Pause near straight arms and lower with control.",
+        "Keep your back against the support and avoid forcing the shoulders into a deep stretch.",
+        'StrengthLog', 'https://www.strengthlog.com/machine-shoulder-press/',
+    ),
+    'lateral': Guide(
+        "Stand with one dumbbell on each side and elbows slightly bent. Bring the arms a little forward of your sides.",
+        "Lead with the elbows as you lift out toward shoulder height. Lower slowly to your sides.",
+        "Keep the hands level with or just below the elbows. Avoid swinging or tipping the thumbs down.",
+        'StrengthLog', 'https://www.strengthlog.com/dumbbell-lateral-raise/',
+    ),
+    'rear': Guide(
+        "Face the pad with handles at shoulder height. Rest the chest on the support and soften the elbows.",
+        "Open both arms out and back until they line up with the torso. Return slowly to the front.",
+        "Keep the chest on the pad and the elbow angle steady.",
+        'StrengthLog', 'https://www.strengthlog.com/reverse-machine-fly/',
+    ),
+    'face': Guide(
+        "Attach a rope at about eye level. Step back with arms long and take a stable stance.",
+        "Pull toward the face, separating the rope ends so the hands finish near your temples. Reach back out under control.",
+        "Keep your head still and shoulders relaxed. Use a load that lets you separate the rope smoothly.",
+        'StrengthLog', 'https://www.strengthlog.com/face-pull/',
+    ),
+    'pushdown': Guide(
+        "Face a high pulley holding a rope with palms inward. Keep upper arms beside your ribs and forearms bent.",
+        "Straighten the elbows and let the rope ends separate beside your thighs. Bend the elbows slowly to return.",
+        "Keep the upper arms still and avoid driving the rope with your body weight.",
+        'StrengthLog', 'https://www.strengthlog.com/tricep-pushdown-with-rope/',
+    ),
+    'overhead': Guide(
+        "Face away from a low pulley with a rope behind your head. Use a staggered stance and point your elbows upward.",
+        "Straighten the elbows to lift the rope overhead. Lower the hands behind the head within a comfortable range.",
+        "Keep the ribs stacked over the hips and the upper arms steady.",
+        'StrengthLog', 'https://www.strengthlog.com/overhead-cable-triceps-extension/',
+    ),
+    'hammer': Guide(
+        "Stand tall holding dumbbells with palms facing your thighs. Keep elbows close to your sides.",
+        "Curl the weights toward the shoulders with thumbs up. Lower them slowly until the arms are long.",
+        "Keep the palms facing each other throughout. Avoid rocking the torso.",
+        'StrengthLog', 'https://www.strengthlog.com/hammer-curl/',
+    ),
+    'curl': Guide(
+        "Stand with one dumbbell in each hand, arms down and palms forward. Keep your shoulders relaxed.",
+        "Bend the elbows, bringing both weights toward the shoulders. Lower to long arms with control.",
+        "Keep the wrists straight and the upper arms close to the body.",
+        'StrengthLog', 'https://www.strengthlog.com/dumbbell-curl/',
+    ),
+    'cable_curl': Guide(
+        "Attach a short bar to a low pulley. Face the stack and take an underhand grip, elbows at your sides.",
+        "Curl the bar toward the shoulders. Lower smoothly without letting the stack slam down.",
+        "Keep the elbows near the ribs and avoid leaning back as you curl.",
+        'StrengthLog', 'https://www.strengthlog.com/cable-curl-with-bar/',
+    ),
+    'arnold': Guide(
+        "Sit with your back supported and dumbbells in front of the shoulders, palms facing you and elbows forward.",
+        "Open the elbows as you press, rotating the palms forward on the way up. Reverse the rotation slowly as you lower.",
+        "Use a comfortable shoulder range and keep the rotation smooth and your wrists straight.",
+        'Muscle & Strength', 'https://www.muscleandstrength.com/exercises/seated-arnold-press.html',
+    ),
+    'high_fly': Guide(
+        "Stand just ahead of a low pulley with the handle in the near hand. Set a staggered stance with a soft bend at the elbow.",
+        "Sweep the handle forward and up toward the opposite collarbone. Control the return out and down. Switch sides.",
+        "Keep the torso square and the elbow angle steady. Avoid turning the fly into a curl.",
+        'Muscle & Strength', 'https://cdn.muscleandstrength.com/exercises/cable-lower-chest-raise.html',
+    ),
+    'low_fly': Guide(
+        "Set the pulley above shoulder height. Step forward holding one handle with the arm open and elbow slightly bent.",
+        "Bring the handle down and across toward the opposite front pocket. Return along the same arc and switch sides.",
+        "Keep the ribs steady and use a controlled stretch as the arm opens.",
+        'Muscle & Strength', 'https://www.muscleandstrength.com/exercises/cable-crossovers-bent-over.html',
+    ),
+    'close_bench': Guide(
+        "Use a spotter or set rack safeties. Lie back with feet planted and take a closed grip around shoulder width.",
+        "Lower the bar toward your lower chest with elbows close to your sides. Press up and slightly back over the shoulders.",
+        "Stack wrists over elbows. A very narrow grip can make that harder.",
+        'StrengthLog', 'https://www.strengthlog.com/close-grip-bench-press/',
+    ),
+    'dip': Guide(
+        "Sit against the pad, feet supported and hands on the handles beside your ribs. Secure the restraint if fitted.",
+        "Push the handles down by straightening your elbows. Return slowly to a comfortable bend.",
+        "Keep shoulders down and hips on the seat. Limit the return if your shoulders tip forward.",
+        'Crunch Fitness', 'https://www.youtube.com/watch?v=x4DC4b2dPHI',
+    ),
+    'bar_pushdown': Guide(
+        "Face a high pulley and take an overhand grip on the bar. Set your elbows by your sides.",
+        "Press the bar down toward your thighs until your arms are straight. Slowly bend your elbows to return.",
+        "Keep wrists straight and avoid moving the elbows forward and back.",
+        'StrengthLog', 'https://www.strengthlog.com/tricep-pushdown-with-bar/',
+    ),
+    'lying_triceps': Guide(
+        "Lie on a flat bench with feet planted and a dumbbell in each hand. Face the palms inward and hold the weights above your shoulders.",
+        "Bend the elbows to bring the dumbbells beside your head. Extend the elbows to bring the weights back up.",
+        "Keep the upper arms steady and the dumbbells clear of your face.",
+        'StrengthLog', 'https://www.strengthlog.com/dumbbell-lying-triceps-extension/',
+    ),
+    'single_row': Guide(
+        "Support one hand on a bench, set your feet apart and hinge with a dumbbell hanging from the free hand.",
+        "Pull the weight toward your hip with the elbow close to your side. Lower it under the shoulder and change sides after the set.",
+        "Keep your hips and shoulders square to the floor.",
+        'StrengthLog', 'https://www.strengthlog.com/dumbbell-row/',
+    ),
+    'straight_pull': Guide(
+        "Face a high pulley and grip the bar with both hands. Step back and hinge slightly with the arms reaching forward and up.",
+        "Sweep the bar down in an arc toward the thighs. Control the return overhead without changing your torso angle.",
+        "Hold a small bend at the elbows throughout the sweep.",
+        'StrengthLog', 'https://www.strengthlog.com/straight-arm-lat-pulldown/',
+    ),
+    'reverse_fly': Guide(
+        "Stand with soft knees and hinge at the hips. Hold the dumbbells below your shoulders, palms facing inward.",
+        "Open the arms out to the sides with elbows slightly bent. Pause near shoulder level and lower slowly.",
+        "Keep your neck in line with your back and avoid swinging the weights.",
+        'StrengthLog', 'https://www.strengthlog.com/reverse-dumbbell-flyes/',
+    ),
+    'cable_rear': Guide(
+        "Set a pulley around shoulder height. Stand side on and reach across your chest with the hand farther from the pulley.",
+        "Sweep that arm out to the side with the elbow slightly bent. Control the return across the body and change sides.",
+        "Keep the torso still and stop as the arm lines up with the shoulders.",
+        'StrengthLog', 'https://www.strengthlog.com/reverse-cable-fly/',
+    ),
+    'shrug': Guide(
+        "Stand tall with dumbbells beside your thighs, arms long and chin level.",
+        "Raise the shoulders straight toward your ears, pause and lower them slowly.",
+        "Keep the elbows straight and avoid rolling the shoulders in circles.",
+        'StrengthLog', 'https://www.strengthlog.com/dumbbell-shrug/',
+    ),
+    'bar_shrug': Guide(
+        "Stand with a closed overhand grip just outside the hips and the bar in front of your thighs.",
+        "Lift both shoulders toward your ears. Hold briefly, then lower them smoothly.",
+        "Keep the bar close and arms long. Avoid using the knees for momentum.",
+        'StrengthLog', 'https://www.strengthlog.com/barbell-shrug/',
+    ),
+    'cable_shrug': Guide(
+        "Face a low cable with a straight bar. Step back just enough to keep tension with your arms long.",
+        "Raise the shoulders toward your ears, pause and let them return under control.",
+        "Remain upright without rocking away from the stack or bending the elbows.",
+        'Muscle & Strength', 'https://www.muscleandstrength.com/exercises/cable-shrug.html',
+    ),
+    'incline_curl': Guide(
+        "Sit against an incline backrest and let both arms hang vertically. Hold the dumbbells with palms forward.",
+        "Curl both weights up, keeping the upper arms still. Slowly return to a comfortable stretch.",
+        "Keep shoulders against the backrest and avoid letting the elbows drift forward.",
+        'StrengthLog', 'https://www.strengthlog.com/incline-dumbbell-curl/',
+    ),
+    'preacher': Guide(
+        "Set the seat so your upper arms rest on the sloping pad and elbows line up with the pivot. Grip the handles palms up.",
+        "Curl the handles toward you, then slowly open the elbows to a comfortable extension.",
+        "Keep the backs of your upper arms on the pad and avoid bouncing out of the bottom.",
+        'StrengthLog', 'https://www.strengthlog.com/machine-bicep-curl/',
+    ),
+    'rope_curl': Guide(
+        "Face a low pulley and grip both ends of a rope with palms facing inward. Stand with elbows beside the ribs.",
+        "Bend the elbows to bring the ends of the rope toward your shoulders. Lower the hands slowly.",
+        "Keep your thumbs up and wrists firm without leaning back.",
+        'StrengthLog', 'https://www.strengthlog.com/cable-curl-with-rope/',
+    ),
+    'crunch': Guide(
+        "Kneel facing a high pulley. Hold the ends of a rope beside your head, set the hips over the knees and brace.",
+        "Bring the lower ribs toward the pelvis by curling your trunk. Uncurl slowly while keeping tension.",
+        "Keep the hips nearly still. Avoid pulling down with the arms or tugging on your neck.",
+        'StrengthLog', 'https://www.strengthlog.com/cable-crunch/',
+    ),
+    'abs': Guide(
+        "Set the machine seat and pads to fit your torso. Anchor the feet and hold the handles lightly.",
+        "Curl the rib cage toward the pelvis against the resistance. Slowly return to an upright position.",
+        "Let your trunk move the pad and avoid pulling with your arms.",
+        'StrengthLog', 'https://www.strengthlog.com/machine-crunch/',
+    ),
+    'pallof': Guide(
+        "Stand side on to a chest-high cable, feet apart and hands together at the sternum. Step away until the cable pulls sideways.",
+        "Press both hands straight ahead, pause, then bring them back to the chest. Turn around to work the other side.",
+        "Keep both shoulders and hips facing forward while the cable tries to turn you.",
+        'StrengthLog', 'https://www.strengthlog.com/pallof-press/',
+    ),
+}

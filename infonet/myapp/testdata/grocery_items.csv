@@ -1,0 +1,1063 @@
+item,variant_type,canonical_item
+kitchen gloves,provided_example,kitchen gloves
+sesame seed,provided_example,sesame seed
+sesame oil,provided_example,sesame oil
+Sour cream,provided_example,Sour cream
+Tortilla,provided_example,Tortilla
+Bulgogi,provided_example,Bulgogi
+Bacon,provided_example,Bacon
+BBQ Sauce,provided_example,BBQ Sauce
+Mexican Rice,provided_example,Mexican Rice
+Sour Cream,provided_example,Sour Cream
+Brown Sugar,provided_example,Brown Sugar
+onion,provided_example,onion
+Kidney Beans,provided_example,Kidney Beans
+chili pepper,provided_example,chili pepper
+Beans,provided_example,Beans
+Sour Cream,provided_example,Sour Cream
+Stew pork,provided_example,Stew pork
+Lettuce,provided_example,Lettuce
+Shreddy Cheese,provided_example,Shreddy Cheese
+Boneless chicken thighs,provided_example,Boneless chicken thighs
+green onion,provided_example,green onion
+Boneless chicken thigh,provided_example,Boneless chicken thigh
+Beef Chuck Roast,provided_example,Beef Chuck Roast
+green onion,provided_example,green onion
+Green Onions,provided_example,Green Onions
+Ground Beef,provided_example,Ground Beef
+chilli pepper,provided_example,chilli pepper
+Ground Beef,provided_example,Ground Beef
+Shredded Cheese,provided_example,Shredded Cheese
+Mushies,provided_example,Mushies
+Salsa/Hot Sauce,provided_example,Salsa/Hot Sauce
+Rice,provided_example,Rice
+carrots,provided_example,carrots
+Mexican Cheese (or any shredded cheese),provided_example,Mexican Cheese (or any shredded cheese)
+Crushed Tomatoes,provided_example,Crushed Tomatoes
+Beans,provided_example,Beans
+Taco Packet,provided_example,Taco Packet
+Buns/Toast bread,provided_example,Buns/Toast bread
+Refried Beans,provided_example,Refried Beans
+Green Bell Peppers,provided_example,Green Bell Peppers
+Salsa,provided_example,Salsa
+Rice,provided_example,Rice
+Chicken Thighs,provided_example,Chicken Thighs
+Carrots,provided_example,Carrots
+Frozen Chicken Tenders,provided_example,Frozen Chicken Tenders
+Marinara Sauce,provided_example,Marinara Sauce
+Mozzy or Provy Cheese (mostly any cheese),provided_example,Mozzy or Provy Cheese (mostly any cheese)
+Optional Green Beans,provided_example,Optional Green Beans
+Pasta,provided_example,Pasta
+Potatoes,provided_example,Potatoes
+Rack of Ribs,provided_example,Rack of Ribs
+Stew Meat,provided_example,Stew Meat
+Stock (beef or chicken or veggie?),provided_example,Stock (beef or chicken or veggie?)
+fish cake,provided_example,fish cake
+green onion,provided_example,green onion
+some stock,provided_example,some stock
+BBQ Sauce,provided_example,BBQ Sauce
+Buns/Sandwich Bread,provided_example,Buns/Sandwich Bread
+Pasta,provided_example,Pasta
+Pasta Sauce,provided_example,Pasta Sauce
+Pork Shoulder,provided_example,Pork Shoulder
+Shrimp Tent,provided_example,Shrimp Tent
+Apples,canonical,Apples
+Aples,misspelling,Apples
+Aplpes,misspelling,Apples
+1 package of Apples,quantity_or_packaging,Apples
+apples,case_variant,Apples
+Limes,canonical,Limes
+Lims,misspelling,Limes
+Lmies,misspelling,Limes
+1 bottle of Limes,quantity_or_packaging,Limes
+limes,case_variant,Limes
+Raspberries,canonical,Raspberries
+Rasberries,misspelling,Raspberries
+Rsapberries,misspelling,Raspberries
+2 cans of Raspberries,quantity_or_packaging,Raspberries
+raspberries,case_variant,Raspberries
+Cantaloupe,canonical,Cantaloupe
+Cantelope,misspelling,Cantaloupe
+Cnataloupe,misspelling,Cantaloupe
+1 bag of Cantaloupe,quantity_or_packaging,Cantaloupe
+cantaloupe,case_variant,Cantaloupe
+Pears,canonical,Pears
+Pers,misspelling,Pears
+Paers,misspelling,Pears
+2 packs of Pears,quantity_or_packaging,Pears
+pears,case_variant,Pears
+Tomatoes,canonical,Tomatoes
+Tomatos,misspelling,Tomatoes
+Tmoatoes,misspelling,Tomatoes
+1 package of Tomatoes,quantity_or_packaging,Tomatoes
+tomatoes,case_variant,Tomatoes
+Russet Potatoes,canonical,Russet Potatoes
+Russet Potatos,misspelling,Russet Potatoes
+Russet Ptoatoes,misspelling,Russet Potatoes
+1 bottle of Russet Potatoes,quantity_or_packaging,Russet Potatoes
+russet potatoes,case_variant,Russet Potatoes
+Yellow Onions,canonical,Yellow Onions
+Yelow Onions,misspelling,Yellow Onions
+Ylelow Onions,misspelling,Yellow Onions
+2 cans of Yellow Onions,quantity_or_packaging,Yellow Onions
+yellow onions,case_variant,Yellow Onions
+Shallots,canonical,Shallots
+Shalots,misspelling,Shallots
+Sahllots,misspelling,Shallots
+1 bag of Shallots,quantity_or_packaging,Shallots
+shallots,case_variant,Shallots
+Broccoli,canonical,Broccoli
+Brocolli,misspelling,Broccoli
+Borccoli,misspelling,Broccoli
+2 packs of Broccoli,quantity_or_packaging,Broccoli
+broccoli,case_variant,Broccoli
+Red Cabbage,canonical,Red Cabbage
+Red Cabage,misspelling,Red Cabbage
+Red Cbabage,misspelling,Red Cabbage
+1 package of Red Cabbage,quantity_or_packaging,Red Cabbage
+red cabbage,case_variant,Red Cabbage
+Kale,canonical,Kale
+Kales,misspelling,Kale
+Kle,misspelling,Kale
+1 bottle of Kale,quantity_or_packaging,Kale
+kale,case_variant,Kale
+Yellow Squash,canonical,Yellow Squash
+Yelow Squash,misspelling,Yellow Squash
+Ylelow Squash,misspelling,Yellow Squash
+2 cans of Yellow Squash,quantity_or_packaging,Yellow Squash
+yellow squash,case_variant,Yellow Squash
+Jalapenos,canonical,Jalapenos
+Jalepenos,misspelling,Jalapenos
+Jlaapenos,misspelling,Jalapenos
+2 cans of Jalapenos,quantity_or_packaging,Jalapenos
+JALAPENOS,case_variant,Jalapenos
+Cilantro,canonical,Cilantro
+Cilantra,misspelling,Cilantro
+Cliantro,misspelling,Cilantro
+1 bag of Cilantro,quantity_or_packaging,Cilantro
+CILANTRO,case_variant,Cilantro
+Green Beans,canonical,Green Beans
+Gren Beans,misspelling,Green Beans
+Geren Beans,misspelling,Green Beans
+2 packs of Green Beans,quantity_or_packaging,Green Beans
+GREEN BEANS,case_variant,Green Beans
+Beets,canonical,Beets
+Bets,misspelling,Beets
+Betes,misspelling,Beets
+1 package of Beets,quantity_or_packaging,Beets
+BEETS,case_variant,Beets
+Butternut Squash,canonical,Butternut Squash
+Buternut Squash,misspelling,Butternut Squash
+Btuternut Squash,misspelling,Butternut Squash
+1 bottle of Butternut Squash,quantity_or_packaging,Butternut Squash
+BUTTERNUT SQUASH,case_variant,Butternut Squash
+Okra,canonical,Okra
+Okras,misspelling,Okra
+Ora,misspelling,Okra
+2 cans of Okra,quantity_or_packaging,Okra
+OKRA,case_variant,Okra
+Watercress,canonical,Watercress
+Watercres,misspelling,Watercress
+Wtaercress,misspelling,Watercress
+1 bag of Watercress,quantity_or_packaging,Watercress
+WATERCRESS,case_variant,Watercress
+Bean Sprouts,canonical,Bean Sprouts
+Bean Spruts,misspelling,Bean Sprouts
+Bean Srpouts,misspelling,Bean Sprouts
+2 packs of Bean Sprouts,quantity_or_packaging,Bean Sprouts
+BEAN SPROUTS,case_variant,Bean Sprouts
+Edamame,canonical,Edamame
+Edamme,misspelling,Edamame
+Eadmame,misspelling,Edamame
+1 package of Edamame,quantity_or_packaging,Edamame
+EDAMAME,case_variant,Edamame
+Boneless Chicken Thighs,canonical,Boneless Chicken Thighs
+Boneles Chicken Thighs,misspelling,Boneless Chicken Thighs
+Bnoeless Chicken Thighs,misspelling,Boneless Chicken Thighs
+1 bottle of Boneless Chicken Thighs,quantity_or_packaging,Boneless Chicken Thighs
+BONELESS CHICKEN THIGHS,case_variant,Boneless Chicken Thighs
+Whole Chicken,canonical,Whole Chicken
+Whole Chickn,misspelling,Whole Chicken
+Whole Cihcken,misspelling,Whole Chicken
+2 cans of Whole Chicken,quantity_or_packaging,Whole Chicken
+WHOLE CHICKEN,case_variant,Whole Chicken
+Turkey Sausage,canonical,Turkey Sausage
+Turkey Sasuage,misspelling,Turkey Sausage
+Turkey Suasage,misspelling,Turkey Sausage
+1 bag of Turkey Sausage,quantity_or_packaging,Turkey Sausage
+TURKEY SAUSAGE,case_variant,Turkey Sausage
+Ribeye Steak,canonical,Ribeye Steak
+Rbeye Steak,misspelling,Ribeye Steak
+Rbieye Steak,misspelling,Ribeye Steak
+1 bag of Ribeye Steak,quantity_or_packaging,Ribeye Steak
+ribeye steak,case_variant,Ribeye Steak
+Beef Short Ribs,canonical,Beef Short Ribs
+Beef Shrt Ribs,misspelling,Beef Short Ribs
+Beef Sohrt Ribs,misspelling,Beef Short Ribs
+2 packs of Beef Short Ribs,quantity_or_packaging,Beef Short Ribs
+beef short ribs,case_variant,Beef Short Ribs
+Ground Pork,canonical,Ground Pork
+Grond Pork,misspelling,Ground Pork
+Gorund Pork,misspelling,Ground Pork
+1 package of Ground Pork,quantity_or_packaging,Ground Pork
+ground pork,case_variant,Ground Pork
+Italian Sausage,canonical,Italian Sausage
+Itlian Sausage,misspelling,Italian Sausage
+Iatlian Sausage,misspelling,Italian Sausage
+1 bottle of Italian Sausage,quantity_or_packaging,Italian Sausage
+italian sausage,case_variant,Italian Sausage
+Deli Ham,canonical,Deli Ham
+Deli Hams,misspelling,Deli Ham
+Dli Ham,misspelling,Deli Ham
+2 cans of Deli Ham,quantity_or_packaging,Deli Ham
+deli ham,case_variant,Deli Ham
+Lamb Chops,canonical,Lamb Chops
+Lamb Chps,misspelling,Lamb Chops
+Lamb Cohps,misspelling,Lamb Chops
+1 bag of Lamb Chops,quantity_or_packaging,Lamb Chops
+lamb chops,case_variant,Lamb Chops
+Cod Fillets,canonical,Cod Fillets
+Cod Filets,misspelling,Cod Fillets
+Cod Flilets,misspelling,Cod Fillets
+2 packs of Cod Fillets,quantity_or_packaging,Cod Fillets
+cod fillets,case_variant,Cod Fillets
+Shrimp,canonical,Shrimp
+Shrmp,misspelling,Shrimp
+Srhimp,misspelling,Shrimp
+1 package of Shrimp,quantity_or_packaging,Shrimp
+shrimp,case_variant,Shrimp
+Fish Sticks,canonical,Fish Sticks
+Fish Stcks,misspelling,Fish Sticks
+Fish Sitcks,misspelling,Fish Sticks
+1 bottle of Fish Sticks,quantity_or_packaging,Fish Sticks
+fish sticks,case_variant,Fish Sticks
+Mussels,canonical,Mussels
+Musels,misspelling,Mussels
+Msusels,misspelling,Mussels
+2 cans of Mussels,quantity_or_packaging,Mussels
+mussels,case_variant,Mussels
+Pepperoni,canonical,Pepperoni
+Peperoni,misspelling,Pepperoni
+Ppeperoni,misspelling,Pepperoni
+1 bag of Pepperoni,quantity_or_packaging,Pepperoni
+pepperoni,case_variant,Pepperoni
+Chicken Broth,canonical,Chicken Broth
+Chickn Broth,misspelling,Chicken Broth
+Cihcken Broth,misspelling,Chicken Broth
+2 packs of Chicken Broth,quantity_or_packaging,Chicken Broth
+chicken broth,case_variant,Chicken Broth
+Whole Milk,canonical,Whole Milk
+Whle Milk,misspelling,Whole Milk
+Wohle Milk,misspelling,Whole Milk
+1 package of Whole Milk,quantity_or_packaging,Whole Milk
+whole milk,case_variant,Whole Milk
+Heavy Cream,canonical,Heavy Cream
+Hevy Cream,misspelling,Heavy Cream
+Haevy Cream,misspelling,Heavy Cream
+1 package of Heavy Cream,quantity_or_packaging,Heavy Cream
+HEAVY CREAM,case_variant,Heavy Cream
+Cottage Cheese,canonical,Cottage Cheese
+Cotage Cheese,misspelling,Cottage Cheese
+Ctotage Cheese,misspelling,Cottage Cheese
+1 bottle of Cottage Cheese,quantity_or_packaging,Cottage Cheese
+COTTAGE CHEESE,case_variant,Cottage Cheese
+Cheddar Cheese,canonical,Cheddar Cheese
+Chedder Cheese,misspelling,Cheddar Cheese
+Cehddar Cheese,misspelling,Cheddar Cheese
+2 cans of Cheddar Cheese,quantity_or_packaging,Cheddar Cheese
+CHEDDAR CHEESE,case_variant,Cheddar Cheese
+Parmesan Cheese,canonical,Parmesan Cheese
+Parmasan Cheese,misspelling,Parmesan Cheese
+Pramesan Cheese,misspelling,Parmesan Cheese
+1 bag of Parmesan Cheese,quantity_or_packaging,Parmesan Cheese
+PARMESAN CHEESE,case_variant,Parmesan Cheese
+American Cheese,canonical,American Cheese
+Amrican Cheese,misspelling,American Cheese
+Aemrican Cheese,misspelling,American Cheese
+2 packs of American Cheese,quantity_or_packaging,American Cheese
+AMERICAN CHEESE,case_variant,American Cheese
+Unsalted Butter,canonical,Unsalted Butter
+Unsaltd Butter,misspelling,Unsalted Butter
+Usnalted Butter,misspelling,Unsalted Butter
+1 package of Unsalted Butter,quantity_or_packaging,Unsalted Butter
+UNSALTED BUTTER,case_variant,Unsalted Butter
+Plain Yogurt,canonical,Plain Yogurt
+Plain Yougurt,misspelling,Plain Yogurt
+Plain Ygourt,misspelling,Plain Yogurt
+1 bottle of Plain Yogurt,quantity_or_packaging,Plain Yogurt
+PLAIN YOGURT,case_variant,Plain Yogurt
+Whipped Cream,canonical,Whipped Cream
+Whiped Cream,misspelling,Whipped Cream
+Wihpped Cream,misspelling,Whipped Cream
+2 cans of Whipped Cream,quantity_or_packaging,Whipped Cream
+WHIPPED CREAM,case_variant,Whipped Cream
+Mascarpone,canonical,Mascarpone
+Mascrpone,misspelling,Mascarpone
+Msacarpone,misspelling,Mascarpone
+1 bag of Mascarpone,quantity_or_packaging,Mascarpone
+MASCARPONE,case_variant,Mascarpone
+Chocolate Milk,canonical,Chocolate Milk
+Choclate Milk,misspelling,Chocolate Milk
+Cohcolate Milk,misspelling,Chocolate Milk
+2 packs of Chocolate Milk,quantity_or_packaging,Chocolate Milk
+CHOCOLATE MILK,case_variant,Chocolate Milk
+Seitan,canonical,Seitan
+Sitan,misspelling,Seitan
+Sietan,misspelling,Seitan
+1 package of Seitan,quantity_or_packaging,Seitan
+SEITAN,case_variant,Seitan
+Sourdough Bread,canonical,Sourdough Bread
+Sourdogh Bread,misspelling,Sourdough Bread
+Suordough Bread,misspelling,Sourdough Bread
+1 bottle of Sourdough Bread,quantity_or_packaging,Sourdough Bread
+SOURDOUGH BREAD,case_variant,Sourdough Bread
+Dinner Rolls,canonical,Dinner Rolls
+Diner Rolls,misspelling,Dinner Rolls
+Dniner Rolls,misspelling,Dinner Rolls
+1 bottle of Dinner Rolls,quantity_or_packaging,Dinner Rolls
+dinner rolls,case_variant,Dinner Rolls
+Croissants,canonical,Croissants
+Croisants,misspelling,Croissants
+Corissants,misspelling,Croissants
+2 cans of Croissants,quantity_or_packaging,Croissants
+croissants,case_variant,Croissants
+Pita Bread,canonical,Pita Bread
+Pita Brad,misspelling,Pita Bread
+Pita Berad,misspelling,Pita Bread
+1 bag of Pita Bread,quantity_or_packaging,Pita Bread
+pita bread,case_variant,Pita Bread
+Puff Pastry,canonical,Puff Pastry
+Puff Pstry,misspelling,Puff Pastry
+Puff Psatry,misspelling,Puff Pastry
+2 packs of Puff Pastry,quantity_or_packaging,Puff Pastry
+puff pastry,case_variant,Puff Pastry
+Pasta,canonical,Pasta
+Psta,misspelling,Pasta
+Psata,misspelling,Pasta
+1 package of Pasta,quantity_or_packaging,Pasta
+pasta,case_variant,Pasta
+Macaroni,canonical,Macaroni
+Macoroni,misspelling,Macaroni
+Mcaaroni,misspelling,Macaroni
+1 bottle of Macaroni,quantity_or_packaging,Macaroni
+macaroni,case_variant,Macaroni
+Ramen Noodles,canonical,Ramen Noodles
+Ramen Nodles,misspelling,Ramen Noodles
+Ramen Nodoles,misspelling,Ramen Noodles
+2 cans of Ramen Noodles,quantity_or_packaging,Ramen Noodles
+ramen noodles,case_variant,Ramen Noodles
+Basmati Rice,canonical,Basmati Rice
+Bsmati Rice,misspelling,Basmati Rice
+Bsamati Rice,misspelling,Basmati Rice
+1 bag of Basmati Rice,quantity_or_packaging,Basmati Rice
+basmati rice,case_variant,Basmati Rice
+Steel Cut Oats,canonical,Steel Cut Oats
+Stel Cut Oats,misspelling,Steel Cut Oats
+Setel Cut Oats,misspelling,Steel Cut Oats
+2 packs of Steel Cut Oats,quantity_or_packaging,Steel Cut Oats
+steel cut oats,case_variant,Steel Cut Oats
+Breadcrumbs,canonical,Breadcrumbs
+Breadcrmbs,misspelling,Breadcrumbs
+Beradcrumbs,misspelling,Breadcrumbs
+1 package of Breadcrumbs,quantity_or_packaging,Breadcrumbs
+breadcrumbs,case_variant,Breadcrumbs
+Kidney Beans,canonical,Kidney Beans
+Kdney Beans,misspelling,Kidney Beans
+Kdiney Beans,misspelling,Kidney Beans
+1 bottle of Kidney Beans,quantity_or_packaging,Kidney Beans
+kidney beans,case_variant,Kidney Beans
+Split Peas,canonical,Split Peas
+Splt Peas,misspelling,Split Peas
+Slpit Peas,misspelling,Split Peas
+2 cans of Split Peas,quantity_or_packaging,Split Peas
+split peas,case_variant,Split Peas
+Canned Green Beans,canonical,Canned Green Beans
+Caned Green Beans,misspelling,Canned Green Beans
+Cnaned Green Beans,misspelling,Canned Green Beans
+1 bag of Canned Green Beans,quantity_or_packaging,Canned Green Beans
+canned green beans,case_variant,Canned Green Beans
+Tomato Paste,canonical,Tomato Paste
+Tmato Paste,misspelling,Tomato Paste
+Tmoato Paste,misspelling,Tomato Paste
+1 bag of Tomato Paste,quantity_or_packaging,Tomato Paste
+TOMATO PASTE,case_variant,Tomato Paste
+Alfredo Sauce,canonical,Alfredo Sauce
+Alfrdo Sauce,misspelling,Alfredo Sauce
+Aflredo Sauce,misspelling,Alfredo Sauce
+2 packs of Alfredo Sauce,quantity_or_packaging,Alfredo Sauce
+ALFREDO SAUCE,case_variant,Alfredo Sauce
+BBQ Sauce,canonical,BBQ Sauce
+BBQ Sace,misspelling,BBQ Sauce
+BBQ Suace,misspelling,BBQ Sauce
+1 package of BBQ Sauce,quantity_or_packaging,BBQ Sauce
+BBQ SAUCE,case_variant,BBQ Sauce
+Worcestershire Sauce,canonical,Worcestershire Sauce
+Wrcestershire Sauce,misspelling,Worcestershire Sauce
+Wrocestershire Sauce,misspelling,Worcestershire Sauce
+1 bottle of Worcestershire Sauce,quantity_or_packaging,Worcestershire Sauce
+WORCESTERSHIRE SAUCE,case_variant,Worcestershire Sauce
+Dijon Mustard,canonical,Dijon Mustard
+Dijon Mustrd,misspelling,Dijon Mustard
+Dijon Msutard,misspelling,Dijon Mustard
+2 cans of Dijon Mustard,quantity_or_packaging,Dijon Mustard
+DIJON MUSTARD,case_variant,Dijon Mustard
+Caesar Dressing,canonical,Caesar Dressing
+Caesar Dresing,misspelling,Caesar Dressing
+Caesar Derssing,misspelling,Caesar Dressing
+1 bag of Caesar Dressing,quantity_or_packaging,Caesar Dressing
+CAESAR DRESSING,case_variant,Caesar Dressing
+Olive Oil,canonical,Olive Oil
+Olve Oil,misspelling,Olive Oil
+Oilve Oil,misspelling,Olive Oil
+2 packs of Olive Oil,quantity_or_packaging,Olive Oil
+OLIVE OIL,case_variant,Olive Oil
+Sesame Seeds,canonical,Sesame Seeds
+Ssame Seeds,misspelling,Sesame Seeds
+Sseame Seeds,misspelling,Sesame Seeds
+1 package of Sesame Seeds,quantity_or_packaging,Sesame Seeds
+SESAME SEEDS,case_variant,Sesame Seeds
+Maple Syrup,canonical,Maple Syrup
+Mple Syrup,misspelling,Maple Syrup
+Mpale Syrup,misspelling,Maple Syrup
+1 bottle of Maple Syrup,quantity_or_packaging,Maple Syrup
+MAPLE SYRUP,case_variant,Maple Syrup
+Powdered Sugar,canonical,Powdered Sugar
+Powderd Sugar,misspelling,Powdered Sugar
+Pwodered Sugar,misspelling,Powdered Sugar
+2 cans of Powdered Sugar,quantity_or_packaging,Powdered Sugar
+POWDERED SUGAR,case_variant,Powdered Sugar
+Cocoa Powder,canonical,Cocoa Powder
+Cocoa Pwder,misspelling,Cocoa Powder
+Cocoa Pwoder,misspelling,Cocoa Powder
+1 bag of Cocoa Powder,quantity_or_packaging,Cocoa Powder
+COCOA POWDER,case_variant,Cocoa Powder
+Tahini,canonical,Tahini
+Thini,misspelling,Tahini
+Thaini,misspelling,Tahini
+2 packs of Tahini,quantity_or_packaging,Tahini
+TAHINI,case_variant,Tahini
+Dill Pickles,canonical,Dill Pickles
+Dill Pckles,misspelling,Dill Pickles
+Dill Pcikles,misspelling,Dill Pickles
+2 packs of Dill Pickles,quantity_or_packaging,Dill Pickles
+dill pickles,case_variant,Dill Pickles
+Beef Stock,canonical,Beef Stock
+Beef Stck,misspelling,Beef Stock
+Beef Sotck,misspelling,Beef Stock
+1 package of Beef Stock,quantity_or_packaging,Beef Stock
+beef stock,case_variant,Beef Stock
+Chili Powder,canonical,Chili Powder
+Chili Pwder,misspelling,Chili Powder
+Chili Pwoder,misspelling,Chili Powder
+1 bottle of Chili Powder,quantity_or_packaging,Chili Powder
+chili powder,case_variant,Chili Powder
+Ground Cinnamon,canonical,Ground Cinnamon
+Ground Cinamon,misspelling,Ground Cinnamon
+Ground Cninamon,misspelling,Ground Cinnamon
+2 cans of Ground Cinnamon,quantity_or_packaging,Ground Cinnamon
+ground cinnamon,case_variant,Ground Cinnamon
+Sea Salt,canonical,Sea Salt
+Sea Salts,misspelling,Sea Salt
+Sa Salt,misspelling,Sea Salt
+1 bag of Sea Salt,quantity_or_packaging,Sea Salt
+sea salt,case_variant,Sea Salt
+Dried Basil,canonical,Dried Basil
+Drid Basil,misspelling,Dried Basil
+Dired Basil,misspelling,Dried Basil
+2 packs of Dried Basil,quantity_or_packaging,Dried Basil
+dried basil,case_variant,Dried Basil
+Italian Seasoning,canonical,Italian Seasoning
+Italian Sesoning,misspelling,Italian Seasoning
+Italian Saesoning,misspelling,Italian Seasoning
+1 package of Italian Seasoning,quantity_or_packaging,Italian Seasoning
+italian seasoning,case_variant,Italian Seasoning
+Dried Cranberries,canonical,Dried Cranberries
+Dried Cranberies,misspelling,Dried Cranberries
+Dried Carnberries,misspelling,Dried Cranberries
+1 bottle of Dried Cranberries,quantity_or_packaging,Dried Cranberries
+dried cranberries,case_variant,Dried Cranberries
+Chia Seeds,canonical,Chia Seeds
+Chia Seds,misspelling,Chia Seeds
+Chia Sedes,misspelling,Chia Seeds
+2 cans of Chia Seeds,quantity_or_packaging,Chia Seeds
+chia seeds,case_variant,Chia Seeds
+Walnuts,canonical,Walnuts
+Walnts,misspelling,Walnuts
+Wlanuts,misspelling,Walnuts
+1 bag of Walnuts,quantity_or_packaging,Walnuts
+walnuts,case_variant,Walnuts
+Peanuts,canonical,Peanuts
+Penuts,misspelling,Peanuts
+Paenuts,misspelling,Peanuts
+2 packs of Peanuts,quantity_or_packaging,Peanuts
+peanuts,case_variant,Peanuts
+Corn Flakes,canonical,Corn Flakes
+Corn Flaks,misspelling,Corn Flakes
+Corn Falkes,misspelling,Corn Flakes
+1 package of Corn Flakes,quantity_or_packaging,Corn Flakes
+corn flakes,case_variant,Corn Flakes
+Tortilla Chips,canonical,Tortilla Chips
+Tortila Chips,misspelling,Tortilla Chips
+Trotilla Chips,misspelling,Tortilla Chips
+1 bottle of Tortilla Chips,quantity_or_packaging,Tortilla Chips
+tortilla chips,case_variant,Tortilla Chips
+Protein Bars,canonical,Protein Bars
+Prtein Bars,misspelling,Protein Bars
+Portein Bars,misspelling,Protein Bars
+1 bottle of Protein Bars,quantity_or_packaging,Protein Bars
+PROTEIN BARS,case_variant,Protein Bars
+Gummy Candy,canonical,Gummy Candy
+Gumy Candy,misspelling,Gummy Candy
+Gmumy Candy,misspelling,Gummy Candy
+2 cans of Gummy Candy,quantity_or_packaging,Gummy Candy
+GUMMY CANDY,case_variant,Gummy Candy
+Cake Mix,canonical,Cake Mix
+Cake Mixs,misspelling,Cake Mix
+Cke Mix,misspelling,Cake Mix
+1 bag of Cake Mix,quantity_or_packaging,Cake Mix
+CAKE MIX,case_variant,Cake Mix
+Vanilla Ice Cream,canonical,Vanilla Ice Cream
+Vanila Ice Cream,misspelling,Vanilla Ice Cream
+Vnailla Ice Cream,misspelling,Vanilla Ice Cream
+2 packs of Vanilla Ice Cream,quantity_or_packaging,Vanilla Ice Cream
+VANILLA ICE CREAM,case_variant,Vanilla Ice Cream
+Frozen Broccoli,canonical,Frozen Broccoli
+Frozen Brocolli,misspelling,Frozen Broccoli
+Frozen Borccoli,misspelling,Frozen Broccoli
+1 package of Frozen Broccoli,quantity_or_packaging,Frozen Broccoli
+FROZEN BROCCOLI,case_variant,Frozen Broccoli
+Frozen Pancakes,canonical,Frozen Pancakes
+Frozen Pncakes,misspelling,Frozen Pancakes
+Frozen Pnacakes,misspelling,Frozen Pancakes
+1 bottle of Frozen Pancakes,quantity_or_packaging,Frozen Pancakes
+FROZEN PANCAKES,case_variant,Frozen Pancakes
+Frozen Burritos,canonical,Frozen Burritos
+Frozen Buritos,misspelling,Frozen Burritos
+Frozen Bruritos,misspelling,Frozen Burritos
+2 cans of Frozen Burritos,quantity_or_packaging,Frozen Burritos
+FROZEN BURRITOS,case_variant,Frozen Burritos
+Frozen Edamame,canonical,Frozen Edamame
+Frozen Edmame,misspelling,Frozen Edamame
+Frozen Eadmame,misspelling,Frozen Edamame
+1 bag of Frozen Edamame,quantity_or_packaging,Frozen Edamame
+FROZEN EDAMAME,case_variant,Frozen Edamame
+Cranberry Juice,canonical,Cranberry Juice
+Cranbery Juice,misspelling,Cranberry Juice
+Carnberry Juice,misspelling,Cranberry Juice
+2 packs of Cranberry Juice,quantity_or_packaging,Cranberry Juice
+CRANBERRY JUICE,case_variant,Cranberry Juice
+Black Tea,canonical,Black Tea
+Blck Tea,misspelling,Black Tea
+Balck Tea,misspelling,Black Tea
+1 package of Black Tea,quantity_or_packaging,Black Tea
+BLACK TEA,case_variant,Black Tea
+Hot Chocolate Mix,canonical,Hot Chocolate Mix
+Hot Choclate Mix,misspelling,Hot Chocolate Mix
+Hot Cohcolate Mix,misspelling,Hot Chocolate Mix
+1 bottle of Hot Chocolate Mix,quantity_or_packaging,Hot Chocolate Mix
+HOT CHOCOLATE MIX,case_variant,Hot Chocolate Mix
+Root Beer,canonical,Root Beer
+Root Beers,misspelling,Root Beer
+Rot Beer,misspelling,Root Beer
+2 cans of Root Beer,quantity_or_packaging,Root Beer
+ROOT BEER,case_variant,Root Beer
+Chicken Salad,canonical,Chicken Salad
+Chickn Salad,misspelling,Chicken Salad
+Cihcken Salad,misspelling,Chicken Salad
+2 cans of Chicken Salad,quantity_or_packaging,Chicken Salad
+chicken salad,case_variant,Chicken Salad
+Pico De Gallo,canonical,Pico De Gallo
+Pico De Galo,misspelling,Pico De Gallo
+Pico De Glalo,misspelling,Pico De Gallo
+1 bag of Pico De Gallo,quantity_or_packaging,Pico De Gallo
+pico de gallo,case_variant,Pico De Gallo
+Sushi Rice,canonical,Sushi Rice
+Sshi Rice,misspelling,Sushi Rice
+Ssuhi Rice,misspelling,Sushi Rice
+2 packs of Sushi Rice,quantity_or_packaging,Sushi Rice
+sushi rice,case_variant,Sushi Rice
+Gochujang,canonical,Gochujang
+Gchujang,misspelling,Gochujang
+Gcohujang,misspelling,Gochujang
+1 package of Gochujang,quantity_or_packaging,Gochujang
+gochujang,case_variant,Gochujang
+Canned Coconut Milk,canonical,Canned Coconut Milk
+Canned Cocnut Milk,misspelling,Canned Coconut Milk
+Canned Ccoonut Milk,misspelling,Canned Coconut Milk
+1 bottle of Canned Coconut Milk,quantity_or_packaging,Canned Coconut Milk
+canned coconut milk,case_variant,Canned Coconut Milk
+Canned Salmon,canonical,Canned Salmon
+Caned Salmon,misspelling,Canned Salmon
+Cnaned Salmon,misspelling,Canned Salmon
+2 cans of Canned Salmon,quantity_or_packaging,Canned Salmon
+canned salmon,case_variant,Canned Salmon
+Tomato Soup,canonical,Tomato Soup
+Tomto Soup,misspelling,Tomato Soup
+Tmoato Soup,misspelling,Tomato Soup
+1 bag of Tomato Soup,quantity_or_packaging,Tomato Soup
+tomato soup,case_variant,Tomato Soup
+Stuffing Mix,canonical,Stuffing Mix
+Stufing Mix,misspelling,Stuffing Mix
+Sutffing Mix,misspelling,Stuffing Mix
+2 packs of Stuffing Mix,quantity_or_packaging,Stuffing Mix
+stuffing mix,case_variant,Stuffing Mix
+Taco Seasoning Packet,canonical,Taco Seasoning Packet
+Taco Sesoning Packet,misspelling,Taco Seasoning Packet
+Taco Saesoning Packet,misspelling,Taco Seasoning Packet
+1 package of Taco Seasoning Packet,quantity_or_packaging,Taco Seasoning Packet
+taco seasoning packet,case_variant,Taco Seasoning Packet
+Cornstarch,canonical,Cornstarch
+Crnstarch,misspelling,Cornstarch
+Cronstarch,misspelling,Cornstarch
+1 bottle of Cornstarch,quantity_or_packaging,Cornstarch
+cornstarch,case_variant,Cornstarch
+Molasses,canonical,Molasses
+Molases,misspelling,Molasses
+Mloasses,misspelling,Molasses
+2 cans of Molasses,quantity_or_packaging,Molasses
+molasses,case_variant,Molasses
+Cardamom,canonical,Cardamom
+Cardamm,misspelling,Cardamom
+Cradamom,misspelling,Cardamom
+1 bag of Cardamom,quantity_or_packaging,Cardamom
+cardamom,case_variant,Cardamom
+Lemongrass,canonical,Lemongrass
+Lemongras,misspelling,Lemongrass
+Lmeongrass,misspelling,Lemongrass
+1 bag of Lemongrass,quantity_or_packaging,Lemongrass
+LEMONGRASS,case_variant,Lemongrass
+Poblano Peppers,canonical,Poblano Peppers
+Poblno Peppers,misspelling,Poblano Peppers
+Pbolano Peppers,misspelling,Poblano Peppers
+2 packs of Poblano Peppers,quantity_or_packaging,Poblano Peppers
+POBLANO PEPPERS,case_variant,Poblano Peppers
+Water Chestnuts,canonical,Water Chestnuts
+Water Chestnts,misspelling,Water Chestnuts
+Water Cehstnuts,misspelling,Water Chestnuts
+1 package of Water Chestnuts,quantity_or_packaging,Water Chestnuts
+WATER CHESTNUTS,case_variant,Water Chestnuts
+Pear Halves,canonical,Pear Halves
+Pear Halvs,misspelling,Pear Halves
+Pear Hlaves,misspelling,Pear Halves
+1 bottle of Pear Halves,quantity_or_packaging,Pear Halves
+PEAR HALVES,case_variant,Pear Halves
+Pomegranate,canonical,Pomegranate
+Pomegranite,misspelling,Pomegranate
+Pmoegranate,misspelling,Pomegranate
+2 cans of Pomegranate,quantity_or_packaging,Pomegranate
+POMEGRANATE,case_variant,Pomegranate
+Nectarines,canonical,Nectarines
+Nectarnes,misspelling,Nectarines
+Ncetarines,misspelling,Nectarines
+1 bag of Nectarines,quantity_or_packaging,Nectarines
+NECTARINES,case_variant,Nectarines
+Yukon Gold Potatoes,canonical,Yukon Gold Potatoes
+Yukon Gold Potatos,misspelling,Yukon Gold Potatoes
+Yukon Gold Ptoatoes,misspelling,Yukon Gold Potatoes
+2 packs of Yukon Gold Potatoes,quantity_or_packaging,Yukon Gold Potatoes
+YUKON GOLD POTATOES,case_variant,Yukon Gold Potatoes
+Radicchio,canonical,Radicchio
+Radichio,misspelling,Radicchio
+Rdaicchio,misspelling,Radicchio
+1 package of Radicchio,quantity_or_packaging,Radicchio
+RADICCHIO,case_variant,Radicchio
+Sunflower Oil,canonical,Sunflower Oil
+Sunflwer Oil,misspelling,Sunflower Oil
+Snuflower Oil,misspelling,Sunflower Oil
+1 bottle of Sunflower Oil,quantity_or_packaging,Sunflower Oil
+SUNFLOWER OIL,case_variant,Sunflower Oil
+Sriracha,canonical,Sriracha
+Srracha,misspelling,Sriracha
+Sirracha,misspelling,Sriracha
+2 cans of Sriracha,quantity_or_packaging,Sriracha
+SRIRACHA,case_variant,Sriracha
+Cornbread,canonical,Cornbread
+Crnbread,misspelling,Cornbread
+Cronbread,misspelling,Cornbread
+1 bag of Cornbread,quantity_or_packaging,Cornbread
+CORNBREAD,case_variant,Cornbread
+Hot Dog Rolls,canonical,Hot Dog Rolls
+Hot Dog Rols,misspelling,Hot Dog Rolls
+Hot Dog Rlols,misspelling,Hot Dog Rolls
+2 packs of Hot Dog Rolls,quantity_or_packaging,Hot Dog Rolls
+HOT DOG ROLLS,case_variant,Hot Dog Rolls
+Cinnamon Rolls,canonical,Cinnamon Rolls
+Cinamon Rolls,misspelling,Cinnamon Rolls
+Cninamon Rolls,misspelling,Cinnamon Rolls
+1 package of Cinnamon Rolls,quantity_or_packaging,Cinnamon Rolls
+CINNAMON ROLLS,case_variant,Cinnamon Rolls
+Pita Pockets,canonical,Pita Pockets
+Pita Pckets,misspelling,Pita Pockets
+Pita Pcokets,misspelling,Pita Pockets
+1 package of Pita Pockets,quantity_or_packaging,Pita Pockets
+pita pockets,case_variant,Pita Pockets
+Animal Crackers,canonical,Animal Crackers
+Animal Crackrs,misspelling,Animal Crackers
+Animal Carckers,misspelling,Animal Crackers
+1 bottle of Animal Crackers,quantity_or_packaging,Animal Crackers
+animal crackers,case_variant,Animal Crackers
+Pork Rinds,canonical,Pork Rinds
+Pork Rnds,misspelling,Pork Rinds
+Pork Rnids,misspelling,Pork Rinds
+2 cans of Pork Rinds,quantity_or_packaging,Pork Rinds
+pork rinds,case_variant,Pork Rinds
+Mixed Nuts,canonical,Mixed Nuts
+Mxed Nuts,misspelling,Mixed Nuts
+Mxied Nuts,misspelling,Mixed Nuts
+1 bag of Mixed Nuts,quantity_or_packaging,Mixed Nuts
+mixed nuts,case_variant,Mixed Nuts
+Pine Nuts,canonical,Pine Nuts
+Pine Nutss,misspelling,Pine Nuts
+Pne Nuts,misspelling,Pine Nuts
+2 packs of Pine Nuts,quantity_or_packaging,Pine Nuts
+pine nuts,case_variant,Pine Nuts
+Caramel Sauce,canonical,Caramel Sauce
+Carmel Sauce,misspelling,Caramel Sauce
+Craamel Sauce,misspelling,Caramel Sauce
+1 package of Caramel Sauce,quantity_or_packaging,Caramel Sauce
+caramel sauce,case_variant,Caramel Sauce
+Sorbet,canonical,Sorbet
+Srbet,misspelling,Sorbet
+Srobet,misspelling,Sorbet
+1 bottle of Sorbet,quantity_or_packaging,Sorbet
+sorbet,case_variant,Sorbet
+Frozen Onion Rings,canonical,Frozen Onion Rings
+Frzen Onion Rings,misspelling,Frozen Onion Rings
+Forzen Onion Rings,misspelling,Frozen Onion Rings
+2 cans of Frozen Onion Rings,quantity_or_packaging,Frozen Onion Rings
+frozen onion rings,case_variant,Frozen Onion Rings
+Frozen Shrimp,canonical,Frozen Shrimp
+Frozn Shrimp,misspelling,Frozen Shrimp
+Forzen Shrimp,misspelling,Frozen Shrimp
+1 bag of Frozen Shrimp,quantity_or_packaging,Frozen Shrimp
+frozen shrimp,case_variant,Frozen Shrimp
+Frozen Lasagna,canonical,Frozen Lasagna
+Frozen Lasanga,misspelling,Frozen Lasagna
+Frozen Lsaagna,misspelling,Frozen Lasagna
+2 packs of Frozen Lasagna,quantity_or_packaging,Frozen Lasagna
+frozen lasagna,case_variant,Frozen Lasagna
+Lime Juice,canonical,Lime Juice
+Lime Jice,misspelling,Lime Juice
+Lime Jiuce,misspelling,Lime Juice
+1 package of Lime Juice,quantity_or_packaging,Lime Juice
+lime juice,case_variant,Lime Juice
+Pineapple Juice,canonical,Pineapple Juice
+Pineaple Juice,misspelling,Pineapple Juice
+Pnieapple Juice,misspelling,Pineapple Juice
+1 bottle of Pineapple Juice,quantity_or_packaging,Pineapple Juice
+pineapple juice,case_variant,Pineapple Juice
+Decaf Coffee,canonical,Decaf Coffee
+Decaf Cofee,misspelling,Decaf Coffee
+Decaf Cfofee,misspelling,Decaf Coffee
+1 bottle of Decaf Coffee,quantity_or_packaging,Decaf Coffee
+DECAF COFFEE,case_variant,Decaf Coffee
+Coconut Flour,canonical,Coconut Flour
+Cocnut Flour,misspelling,Coconut Flour
+Ccoonut Flour,misspelling,Coconut Flour
+2 cans of Coconut Flour,quantity_or_packaging,Coconut Flour
+COCONUT FLOUR,case_variant,Coconut Flour
+Tapioca Flour,canonical,Tapioca Flour
+Tapoca Flour,misspelling,Tapioca Flour
+Tpaioca Flour,misspelling,Tapioca Flour
+1 bag of Tapioca Flour,quantity_or_packaging,Tapioca Flour
+TAPIOCA FLOUR,case_variant,Tapioca Flour
+Ramen Broth,canonical,Ramen Broth
+Ramn Broth,misspelling,Ramen Broth
+Rmaen Broth,misspelling,Ramen Broth
+2 packs of Ramen Broth,quantity_or_packaging,Ramen Broth
+RAMEN BROTH,case_variant,Ramen Broth
+Nacho Cheese,canonical,Nacho Cheese
+Nacho Chese,misspelling,Nacho Cheese
+Nacho Cehese,misspelling,Nacho Cheese
+1 package of Nacho Cheese,quantity_or_packaging,Nacho Cheese
+NACHO CHEESE,case_variant,Nacho Cheese
+Sweet Pickle Relish,canonical,Sweet Pickle Relish
+Sweet Pckle Relish,misspelling,Sweet Pickle Relish
+Sweet Pcikle Relish,misspelling,Sweet Pickle Relish
+1 bottle of Sweet Pickle Relish,quantity_or_packaging,Sweet Pickle Relish
+SWEET PICKLE RELISH,case_variant,Sweet Pickle Relish
+Buffalo Sauce,canonical,Buffalo Sauce
+Bufalo Sauce,misspelling,Buffalo Sauce
+Bfufalo Sauce,misspelling,Buffalo Sauce
+2 cans of Buffalo Sauce,quantity_or_packaging,Buffalo Sauce
+BUFFALO SAUCE,case_variant,Buffalo Sauce
+Canned Refried Beans,canonical,Canned Refried Beans
+Canned Refrid Beans,misspelling,Canned Refried Beans
+Canned Rferied Beans,misspelling,Canned Refried Beans
+1 bag of Canned Refried Beans,quantity_or_packaging,Canned Refried Beans
+CANNED REFRIED BEANS,case_variant,Canned Refried Beans
+Canned Beets,canonical,Canned Beets
+Caned Beets,misspelling,Canned Beets
+Cnaned Beets,misspelling,Canned Beets
+2 packs of Canned Beets,quantity_or_packaging,Canned Beets
+CANNED BEETS,case_variant,Canned Beets
+Canned Chili,canonical,Canned Chili
+Caned Chili,misspelling,Canned Chili
+Cnaned Chili,misspelling,Canned Chili
+1 package of Canned Chili,quantity_or_packaging,Canned Chili
+CANNED CHILI,case_variant,Canned Chili
+Corned Beef Hash,canonical,Corned Beef Hash
+Crned Beef Hash,misspelling,Corned Beef Hash
+Croned Beef Hash,misspelling,Corned Beef Hash
+1 bottle of Corned Beef Hash,quantity_or_packaging,Corned Beef Hash
+CORNED BEEF HASH,case_variant,Corned Beef Hash
+Shredded Parmesan,canonical,Shredded Parmesan
+Shreded Parmesan,misspelling,Shredded Parmesan
+Srhedded Parmesan,misspelling,Shredded Parmesan
+2 cans of Shredded Parmesan,quantity_or_packaging,Shredded Parmesan
+SHREDDED PARMESAN,case_variant,Shredded Parmesan
+Sliced Turkey,canonical,Sliced Turkey
+Slicd Turkey,misspelling,Sliced Turkey
+Silced Turkey,misspelling,Sliced Turkey
+1 bag of Sliced Turkey,quantity_or_packaging,Sliced Turkey
+SLICED TURKEY,case_variant,Sliced Turkey
+Andouille Sausage,canonical,Andouille Sausage
+Andouile Sausage,misspelling,Andouille Sausage
+Adnouille Sausage,misspelling,Andouille Sausage
+1 bag of Andouille Sausage,quantity_or_packaging,Andouille Sausage
+andouille sausage,case_variant,Andouille Sausage
+Beef Hot Dogs,canonical,Beef Hot Dogs
+Beef Hot Dogss,misspelling,Beef Hot Dogs
+Bef Hot Dogs,misspelling,Beef Hot Dogs
+2 packs of Beef Hot Dogs,quantity_or_packaging,Beef Hot Dogs
+beef hot dogs,case_variant,Beef Hot Dogs
+Black Bean Burgers,canonical,Black Bean Burgers
+Black Bean Brgers,misspelling,Black Bean Burgers
+Black Bean Brugers,misspelling,Black Bean Burgers
+1 package of Black Bean Burgers,quantity_or_packaging,Black Bean Burgers
+black bean burgers,case_variant,Black Bean Burgers
+Imitation Crab,canonical,Imitation Crab
+Imitaton Crab,misspelling,Imitation Crab
+Iimtation Crab,misspelling,Imitation Crab
+1 bottle of Imitation Crab,quantity_or_packaging,Imitation Crab
+imitation crab,case_variant,Imitation Crab
+Pollock Fillets,canonical,Pollock Fillets
+Polock Fillets,misspelling,Pollock Fillets
+Plolock Fillets,misspelling,Pollock Fillets
+2 cans of Pollock Fillets,quantity_or_packaging,Pollock Fillets
+pollock fillets,case_variant,Pollock Fillets
+Frozen Fish Sticks,canonical,Frozen Fish Sticks
+Frzen Fish Sticks,misspelling,Frozen Fish Sticks
+Forzen Fish Sticks,misspelling,Frozen Fish Sticks
+1 bag of Frozen Fish Sticks,quantity_or_packaging,Frozen Fish Sticks
+frozen fish sticks,case_variant,Frozen Fish Sticks
+Mint Chutney,canonical,Mint Chutney
+Mint Chtney,misspelling,Mint Chutney
+Mint Cuhtney,misspelling,Mint Chutney
+2 packs of Mint Chutney,quantity_or_packaging,Mint Chutney
+mint chutney,case_variant,Mint Chutney
+Adobo Seasoning,canonical,Adobo Seasoning
+Adobo Seasonng,misspelling,Adobo Seasoning
+Adobo Saesoning,misspelling,Adobo Seasoning
+1 package of Adobo Seasoning,quantity_or_packaging,Adobo Seasoning
+adobo seasoning,case_variant,Adobo Seasoning
+Powdered Milk,canonical,Powdered Milk
+Powdred Milk,misspelling,Powdered Milk
+Pwodered Milk,misspelling,Powdered Milk
+1 bottle of Powdered Milk,quantity_or_packaging,Powdered Milk
+powdered milk,case_variant,Powdered Milk
+Ricotta Salata,canonical,Ricotta Salata
+Ricota Salata,misspelling,Ricotta Salata
+Rciotta Salata,misspelling,Ricotta Salata
+2 cans of Ricotta Salata,quantity_or_packaging,Ricotta Salata
+ricotta salata,case_variant,Ricotta Salata
+Pepperoni Sticks,canonical,Pepperoni Sticks
+Peperoni Sticks,misspelling,Pepperoni Sticks
+Ppeperoni Sticks,misspelling,Pepperoni Sticks
+1 bag of Pepperoni Sticks,quantity_or_packaging,Pepperoni Sticks
+pepperoni sticks,case_variant,Pepperoni Sticks
+French Fried Onions,canonical,French Fried Onions
+Frnch Fried Onions,misspelling,French Fried Onions
+Fernch Fried Onions,misspelling,French Fried Onions
+2 packs of French Fried Onions,quantity_or_packaging,French Fried Onions
+french fried onions,case_variant,French Fried Onions
+Coleslaw Mix,canonical,Coleslaw Mix
+Cleslaw Mix,misspelling,Coleslaw Mix
+Cloeslaw Mix,misspelling,Coleslaw Mix
+2 packs of Coleslaw Mix,quantity_or_packaging,Coleslaw Mix
+COLESLAW MIX,case_variant,Coleslaw Mix
+Prepared Polenta,canonical,Prepared Polenta
+Prepred Polenta,misspelling,Prepared Polenta
+Perpared Polenta,misspelling,Prepared Polenta
+1 package of Prepared Polenta,quantity_or_packaging,Prepared Polenta
+PREPARED POLENTA,case_variant,Prepared Polenta
+Stuffed Shells,canonical,Stuffed Shells
+Stufed Shells,misspelling,Stuffed Shells
+Sutffed Shells,misspelling,Stuffed Shells
+1 bottle of Stuffed Shells,quantity_or_packaging,Stuffed Shells
+STUFFED SHELLS,case_variant,Stuffed Shells
+Phyllo Dough,canonical,Phyllo Dough
+Phylo Dough,misspelling,Phyllo Dough
+Pyhllo Dough,misspelling,Phyllo Dough
+2 cans of Phyllo Dough,quantity_or_packaging,Phyllo Dough
+PHYLLO DOUGH,case_variant,Phyllo Dough
+Pork Dumplings,canonical,Pork Dumplings
+Pork Dmplings,misspelling,Pork Dumplings
+Pork Dmuplings,misspelling,Pork Dumplings
+1 bag of Pork Dumplings,quantity_or_packaging,Pork Dumplings
+PORK DUMPLINGS,case_variant,Pork Dumplings
+Frozen Potstickers,canonical,Frozen Potstickers
+Frozen Ptstickers,misspelling,Frozen Potstickers
+Frozen Ptostickers,misspelling,Frozen Potstickers
+2 packs of Frozen Potstickers,quantity_or_packaging,Frozen Potstickers
+FROZEN POTSTICKERS,case_variant,Frozen Potstickers
+Frozen Chicken Tenders,canonical,Frozen Chicken Tenders
+Frozen Chcken Tenders,misspelling,Frozen Chicken Tenders
+Frozen Cihcken Tenders,misspelling,Frozen Chicken Tenders
+1 package of Frozen Chicken Tenders,quantity_or_packaging,Frozen Chicken Tenders
+FROZEN CHICKEN TENDERS,case_variant,Frozen Chicken Tenders
+Frozen Herbs,canonical,Frozen Herbs
+Frzen Herbs,misspelling,Frozen Herbs
+Forzen Herbs,misspelling,Frozen Herbs
+1 bottle of Frozen Herbs,quantity_or_packaging,Frozen Herbs
+FROZEN HERBS,case_variant,Frozen Herbs
+Frozen Acai,canonical,Frozen Acai
+Frozn Acai,misspelling,Frozen Acai
+Forzen Acai,misspelling,Frozen Acai
+2 cans of Frozen Acai,quantity_or_packaging,Frozen Acai
+FROZEN ACAI,case_variant,Frozen Acai
+Jello Cups,canonical,Jello Cups
+Jelo Cups,misspelling,Jello Cups
+Jlelo Cups,misspelling,Jello Cups
+1 bag of Jello Cups,quantity_or_packaging,Jello Cups
+JELLO CUPS,case_variant,Jello Cups
+French Onion Dip,canonical,French Onion Dip
+Frnch Onion Dip,misspelling,French Onion Dip
+Fernch Onion Dip,misspelling,French Onion Dip
+2 packs of French Onion Dip,quantity_or_packaging,French Onion Dip
+FRENCH ONION DIP,case_variant,French Onion Dip
+Medium Salsa,canonical,Medium Salsa
+Mdium Salsa,misspelling,Medium Salsa
+Mdeium Salsa,misspelling,Medium Salsa
+1 package of Medium Salsa,quantity_or_packaging,Medium Salsa
+MEDIUM SALSA,case_variant,Medium Salsa
+Pineapple Salsa,canonical,Pineapple Salsa
+Pineaple Salsa,misspelling,Pineapple Salsa
+Pnieapple Salsa,misspelling,Pineapple Salsa
+1 bottle of Pineapple Salsa,quantity_or_packaging,Pineapple Salsa
+PINEAPPLE SALSA,case_variant,Pineapple Salsa
+Enchilada Seasoning,canonical,Enchilada Seasoning
+Enchilda Seasoning,misspelling,Enchilada Seasoning
+Ecnhilada Seasoning,misspelling,Enchilada Seasoning
+1 bottle of Enchilada Seasoning,quantity_or_packaging,Enchilada Seasoning
+enchilada seasoning,case_variant,Enchilada Seasoning
+Taco Bell Fire Sauce,canonical,Taco Bell Fire Sauce
+Taco Bell Fire Suce,misspelling,Taco Bell Fire Sauce
+Taco Bell Fire Suace,misspelling,Taco Bell Fire Sauce
+2 cans of Taco Bell Fire Sauce,quantity_or_packaging,Taco Bell Fire Sauce
+taco bell fire sauce,case_variant,Taco Bell Fire Sauce
+Pork Rub,canonical,Pork Rub
+Pork Rubs,misspelling,Pork Rub
+Prk Rub,misspelling,Pork Rub
+1 bag of Pork Rub,quantity_or_packaging,Pork Rub
+pork rub,case_variant,Pork Rub
+Old Bay Seasoning,canonical,Old Bay Seasoning
+Old Bay Sesoning,misspelling,Old Bay Seasoning
+Old Bay Saesoning,misspelling,Old Bay Seasoning
+2 packs of Old Bay Seasoning,quantity_or_packaging,Old Bay Seasoning
+old bay seasoning,case_variant,Old Bay Seasoning
+Cajun Spice,canonical,Cajun Spice
+Cajn Spice,misspelling,Cajun Spice
+Cjaun Spice,misspelling,Cajun Spice
+1 package of Cajun Spice,quantity_or_packaging,Cajun Spice
+cajun spice,case_variant,Cajun Spice
+Mild Curry Sauce,canonical,Mild Curry Sauce
+Mild Cury Sauce,misspelling,Mild Curry Sauce
+Mild Crury Sauce,misspelling,Mild Curry Sauce
+1 bottle of Mild Curry Sauce,quantity_or_packaging,Mild Curry Sauce
+mild curry sauce,case_variant,Mild Curry Sauce
+Canned Corned Beef,canonical,Canned Corned Beef
+Caned Corned Beef,misspelling,Canned Corned Beef
+Cnaned Corned Beef,misspelling,Canned Corned Beef
+2 cans of Canned Corned Beef,quantity_or_packaging,Canned Corned Beef
+canned corned beef,case_variant,Canned Corned Beef
+Canned Vegetable Broth,canonical,Canned Vegetable Broth
+Canned Vegitible Broth,misspelling,Canned Vegetable Broth
+Canned Vgeetable Broth,misspelling,Canned Vegetable Broth
+1 bag of Canned Vegetable Broth,quantity_or_packaging,Canned Vegetable Broth
+canned vegetable broth,case_variant,Canned Vegetable Broth
+Jarred Pesto,canonical,Jarred Pesto
+Jared Pesto,misspelling,Jarred Pesto
+Jrared Pesto,misspelling,Jarred Pesto
+2 packs of Jarred Pesto,quantity_or_packaging,Jarred Pesto
+jarred pesto,case_variant,Jarred Pesto
+Jarred Peppers,canonical,Jarred Peppers
+Jarred Pepers,misspelling,Jarred Peppers
+Jarred Ppepers,misspelling,Jarred Peppers
+1 package of Jarred Peppers,quantity_or_packaging,Jarred Peppers
+jarred peppers,case_variant,Jarred Peppers
+Pickled Okra,canonical,Pickled Okra
+Pckled Okra,misspelling,Pickled Okra
+Pcikled Okra,misspelling,Pickled Okra
+1 bottle of Pickled Okra,quantity_or_packaging,Pickled Okra
+pickled okra,case_variant,Pickled Okra
+Stuffed Olives,canonical,Stuffed Olives
+Stufed Olives,misspelling,Stuffed Olives
+Sutffed Olives,misspelling,Stuffed Olives
+2 cans of Stuffed Olives,quantity_or_packaging,Stuffed Olives
+stuffed olives,case_variant,Stuffed Olives
+Roasted Garlic,canonical,Roasted Garlic
+Roastd Garlic,misspelling,Roasted Garlic
+Raosted Garlic,misspelling,Roasted Garlic
+2 cans of Roasted Garlic,quantity_or_packaging,Roasted Garlic
+ROASTED GARLIC,case_variant,Roasted Garlic
+Lemon Zest,canonical,Lemon Zest
+Lmon Zest,misspelling,Lemon Zest
+Lmeon Zest,misspelling,Lemon Zest
+1 bag of Lemon Zest,quantity_or_packaging,Lemon Zest
+LEMON ZEST,case_variant,Lemon Zest
+Peach Preserves,canonical,Peach Preserves
+Peach Prserves,misspelling,Peach Preserves
+Peach Perserves,misspelling,Peach Preserves
+2 packs of Peach Preserves,quantity_or_packaging,Peach Preserves
+PEACH PRESERVES,case_variant,Peach Preserves
+Chia Jam,canonical,Chia Jam
+Chia Jams,misspelling,Chia Jam
+Cia Jam,misspelling,Chia Jam
+1 package of Chia Jam,quantity_or_packaging,Chia Jam
+CHIA JAM,case_variant,Chia Jam
+Pecan Butter,canonical,Pecan Butter
+Pecan Buter,misspelling,Pecan Butter
+Pecan Btuter,misspelling,Pecan Butter
+1 bottle of Pecan Butter,quantity_or_packaging,Pecan Butter
+PECAN BUTTER,case_variant,Pecan Butter
+Marshmallow Fluff,canonical,Marshmallow Fluff
+Marshmalow Fluff,misspelling,Marshmallow Fluff
+Mrashmallow Fluff,misspelling,Marshmallow Fluff
+2 cans of Marshmallow Fluff,quantity_or_packaging,Marshmallow Fluff
+MARSHMALLOW FLUFF,case_variant,Marshmallow Fluff
+Orange Extract,canonical,Orange Extract
+Orange Extrct,misspelling,Orange Extract
+Orange Etxract,misspelling,Orange Extract
+1 bag of Orange Extract,quantity_or_packaging,Orange Extract
+ORANGE EXTRACT,case_variant,Orange Extract
+Orange Blossom Water,canonical,Orange Blossom Water
+Orange Blosom Water,misspelling,Orange Blossom Water
+Orange Bolssom Water,misspelling,Orange Blossom Water
+2 packs of Orange Blossom Water,quantity_or_packaging,Orange Blossom Water
+ORANGE BLOSSOM WATER,case_variant,Orange Blossom Water
+White Vinegar,canonical,White Vinegar
+White Vinager,misspelling,White Vinegar
+White Vniegar,misspelling,White Vinegar
+1 package of White Vinegar,quantity_or_packaging,White Vinegar
+WHITE VINEGAR,case_variant,White Vinegar
+Champagne Vinegar,canonical,Champagne Vinegar
+Champgne Vinegar,misspelling,Champagne Vinegar
+Cahmpagne Vinegar,misspelling,Champagne Vinegar
+1 bottle of Champagne Vinegar,quantity_or_packaging,Champagne Vinegar
+CHAMPAGNE VINEGAR,case_variant,Champagne Vinegar
+Sake,canonical,Sake
+Sakes,misspelling,Sake
+Ske,misspelling,Sake
+2 cans of Sake,quantity_or_packaging,Sake
+SAKE,case_variant,Sake
+Pork Marinade,canonical,Pork Marinade
+Pork Marnade,misspelling,Pork Marinade
+Pork Mrainade,misspelling,Pork Marinade
+1 bag of Pork Marinade,quantity_or_packaging,Pork Marinade
+PORK MARINADE,case_variant,Pork Marinade
+Frozen Lemonade Concentrate,canonical,Frozen Lemonade Concentrate
+Frozen Lemonade Cncentrate,misspelling,Frozen Lemonade Concentrate
+Frozen Lemonade Cnocentrate,misspelling,Frozen Lemonade Concentrate
+1 bag of Frozen Lemonade Concentrate,quantity_or_packaging,Frozen Lemonade Concentrate
+frozen lemonade concentrate,case_variant,Frozen Lemonade Concentrate

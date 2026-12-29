@@ -1,8 +1,12 @@
 # Security
 
-Den is a private, single-household application. It has no built-in login or
-per-record permissions. All people admitted through its network boundary can
-read, edit, export, and delete household data.
+Den is a private, single-household application. It has no built-in login.
+People admitted through its network boundary can read, edit, export and
+delete shared household lists. Fitness and Home Control require verified
+Tailscale identity. [Den Admin](docs/home_control.md#access) also checks
+a protected administrator device list. Keep pairing files and credentials
+outside the repository. Only connect lighting scenes that you trust every
+verified household member to operate.
 
 Use the documented loopback/Tailscale setup for a household deployment. Do not
 publish the origin port, enable Funnel for household data, or use the development

@@ -1,0 +1,67 @@
+// DOC: phone_ios#check-in
+const origin = "{{ origin }}"
+const phone = "{{ phone.pk }}"
+const challenge = origin + "/control/listener/"
+const manual = config.runsInApp && args.shortcutParameter == null
+const texts = args.plainTexts ?? []
+const input = args.shortcutParameter ?? texts
+const value = Array.isArray(input) && input.length === 1 ? input[0] : input
+const valid = !config.runsInActionExtension && Array.isArray(texts) &&
+  (texts.length === 0 || (!manual && texts.length === 1 && texts[0] === value))
+const report = valid ? (manual ? "test" : value) : null
+
+function validSetup() {
+  const local = /^http:\/\/127\.0\.0\.1:([1-9][0-9]{3,4})$/.exec(origin)
+  const host = /^https:\/\/([a-z0-9-]+)\.([a-z0-9-]+)\.ts\.net$/.exec(origin)
+  const validHost = host && host.slice(1).every(label =>
+    label.length <= 63 && !label.startsWith("-") && !label.endsWith("-"))
+  const preview = local && Number(local[1]) >= 1024 && Number(local[1]) <= 65535
+  return (validHost || preview) && /^[1-9][0-9]{0,18}$/.test(phone)
+}
+
+async function request(url, headers) {
+  const req = new Request(url)
+  let redirected = false
+  req.onRedirect = () => { redirected = true; return null }
+  req.timeoutInterval = 5
+  req.headers = { Accept: "application/json", ...headers }
+  if (headers) {
+    req.method = "POST"
+    req.body = ""
+  }
+  const raw = await req.loadString()
+  const res = req.response
+  if (redirected || res.url !== url || res.statusCode !== 200) throw new Error()
+  const key = Object.keys(res.headers).find(k => k.toLowerCase() === "content-type")
+  if (!/^application\/json(?:\s*;|$)/i.test(res.headers[key]) || raw.length > 4096) throw new Error()
+  return { data: JSON.parse(raw), cookies: res.cookies }
+}
+
+if (!validSetup()) throw new Error("Copy a new script from Den on this phone.")
+if (!["home", "away", "test"].includes(report)) {
+  throw new Error("Set the shortcut parameter to home, away or test.")
+}
+
+let message
+try {
+  const { data, cookies } = await request(challenge)
+  const chosen = cookies.filter(item => item.name === "csrftoken")
+  if (chosen.length !== 1 || typeof chosen[0].value !== "string" ||
+      !/^[a-zA-Z0-9]{32}$/.test(chosen[0].value) || typeof data.csrfToken !== "string" ||
+      !/^[a-zA-Z0-9]{64}$/.test(data.csrfToken)) throw new Error()
+  const path = "/control/phone/" + phone + "/" + report + "/"
+  const { data: result } = await request(origin + path, {
+    Origin: origin, Referer: challenge,
+    "Content-Type": "application/x-www-form-urlencoded",
+    "X-CSRFToken": data.csrfToken, Cookie: "csrftoken=" + chosen[0].value
+  })
+  if (result.ok !== true || result.report !== report || typeof result.changed !== "boolean" ||
+      (report === "test" && result.changed)) throw new Error()
+  message = report === "test" ? "Connected to Den. Your status is unchanged." :
+    result.changed ? "Den received your new status." : "Den already had this status."
+} catch {
+  throw new Error("Den could not confirm this check-in. Check Tailscale and this phone’s enrollment.")
+}
+if (manual) await QuickLook.present(message)
+else Script.setShortcutOutput(message)
+Script.complete()

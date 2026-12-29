@@ -8,9 +8,12 @@ include a short description of the problem, resulting behavior, and verification
 ## Checks
 
 Run `python scripts/check.py` using the project's virtual environment. It runs
-Django system checks, migration drift checks, all application tests, and the
-deployment source/vendor audit. A temporary file-backed database exercises real
-SQLite locking; tests and AI mocks are isolated from household data and services.
+Django system checks, migration drift checks, all application tests,
+standalone agent and pairing tests, and the deployment source/vendor audit.
+The optional [Home Control browser check](docs/home_control.md#verification)
+uses synthetic data on a temporary loopback server. A temporary file-backed
+database exercises real SQLite locking. Tests and AI mocks are isolated from
+household data and services.
 
 Run `python scripts/repository_check.py` before committing. It checks the actual
 Git candidate file set, obvious credential patterns, and forbidden private files.

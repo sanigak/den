@@ -1,8 +1,8 @@
 # DOC: deployment#secrets
 $ErrorActionPreference='Stop'
 Add-Type -AssemblyName System.Security
-$key=[Environment]::GetEnvironmentVariable('OPENROUTER_API_KEY','Process')
-if ($key -notmatch '^sk-or-[a-zA-Z0-9_-]{20,}$') { throw 'OPENROUTER_API_KEY is missing or invalid.' }
+$key=[Environment]::GetEnvironmentVariable('OPENROUTER_API_KEY_infonet','Process')
+if ($key -notmatch '^sk-or-[a-zA-Z0-9_-]{20,}$') { throw 'OPENROUTER_API_KEY_infonet is missing or invalid.' }
 $handoff=Join-Path (Split-Path $PSScriptRoot -Parent) '.hardening\openrouter-key.dpapi'
 $plainBytes=[Text.Encoding]::UTF8.GetBytes($key)
 try {

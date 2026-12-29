@@ -1,0 +1,35 @@
+{% extends 'control/shell.html' %}
+{% block title %}Sound &amp; TV · Den Admin{% endblock %}
+{% block panel %}
+<header class="hc-row"><h1>Sound &amp; TV</h1><a href="{% url 'control_admin' %}">← Den Admin</a></header>
+<section class="hc-band">
+    <strong>{% if demo %}Practice only{% else %}Manual tests use real devices{% endif %}</strong>
+    <p>Enable an output under <a href="{% url 'control_admin' %}#devices">Listener permissions</a>, then open <strong>Den Output.cmd</strong> on that PC and choose what to allow. Refresh this page to see it. Close the helper to stop.</p>
+    <p>Check your volume before playing a chime. Manual tests can run even when routines are paused.</p>
+</section>
+<nav class="hc-actions"><a href="{% url 'control_outputs' %}">Refresh</a><a href="{% url 'control_overview' %}#timeline">View results in the timeline</a></nav>
+{% for device in devices %}
+<section class="hc-panel">
+    <h2>{{ device.name }}</h2>
+    <form method="post" class="hc-row hc-line" data-confirm-home="Play one audible chime on this PC now?">{% csrf_token %}
+        <input type="hidden" name="key" value="{{ device.pk }}">
+        <div><strong>Speaker</strong>
+            <p>{% if 'speaker' not in device.scopes %}Permission off{% elif 'speaker' in device.live %}Ready{% else %}Waiting for the helper{% endif %}</p>
+        </div>
+        {% if 'speaker' in device.scopes %}
+        <div class="hc-actions"><label>Chime<select class="form-select" name="cue">{% for key, label in chimes %}<option value="{{ key }}">{{ label }}</option>{% endfor %}</select></label>
+        <button name="output" value="speaker" class="btn hc-main"{% if 'speaker' not in device.live and not demo %} disabled{% endif %}>Play once</button></div>
+        {% endif %}
+    </form>
+    <form method="post" class="hc-row hc-line" data-confirm-home="Resume shared Den TV on this PC now?">{% csrf_token %}
+        <input type="hidden" name="key" value="{{ device.pk }}"><input type="hidden" name="cue" value="resume">
+        <div><strong>Shared Den TV</strong>
+            <p>{% if 'tv_output' not in device.scopes %}Permission off{% elif 'tv_output' in device.live %}Ready{% else %}Waiting for the helper{% endif %}</p>
+        </div>
+        {% if 'tv_output' in device.scopes %}
+        <button name="output" value="tv_output" class="btn hc-main"{% if 'tv_output' not in device.live and not demo %} disabled{% endif %}>Resume Den TV</button>
+        {% endif %}
+    </form>
+</section>
+{% empty %}<p>Enroll a PC in Den Admin to get started.</p>{% endfor %}
+{% endblock %}

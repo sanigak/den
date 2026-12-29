@@ -1,0 +1,13 @@
+{% if entry.awards %}
+    <div class="gym-awards">
+        {% if entry.awards.one_rm %}
+            <span class="gym-gold"><b aria-hidden="true">★</b>
+                {% if entry.awards.prior_rm %}Est. 1RM PR{% else %}First est. 1RM{% endif %}
+                · {{ entry.awards.one_rm|floatformat:"-1" }} lb
+            </span>
+        {% endif %}
+        {% if entry.awards.prior_reps %}
+            <span class="gym-rep">Rep PR · {{ entry.awards.prior_reps }} → {{ entry.reps }} at {{ entry.lb|floatformat:"-1" }} lb</span>
+        {% endif %}
+    </div>
+{% endif %}

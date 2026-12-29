@@ -1,0 +1,18 @@
+interface,field,type,constraints,meaning
+CLI,directory,path,Absolute local dataset outside and separate from project,Four folders train/door and train/other and test/door and test/other
+CLI,--margin,float,0 through 1 inclusive with default 0,Strict normalized distance advantage required to predict door
+WAV,examples,file,1 through 50 per folder up to 1048576 bytes each,Direct regular .wav files containing independent nonconstant signals
+WAV,encoding,PCM,16-bit mono or stereo at one shared rate of 8000 through 48000 Hz,Downmix stereo by averaging channels before duplicate check
+WAV,duration,seconds,0.5 through 4 inclusive,Provide one labeled event per clip
+features,vector,array,15 real values,8 relative time windows and 7 Haar frequency bands as square roots of energy shares
+stdout JSON,offline,boolean,true,Aggregate experiment with no event delivery
+stdout JSON,margin,float,0 through 1,Chosen margin
+stdout JSON,sample_rate,integer,8000 through 48000,Shared sample rate in Hz
+stdout JSON,train_door and train_other,integer,1 through 50 each,Training examples by class
+stdout JSON,test_door and test_other,integer,1 through 50 each,Held-out examples by class
+stdout JSON,hits and misses,integer,Nonnegative counts adding up to test_door,Door examples detected and missed
+stdout JSON,false_alarms and correct_rejections,integer,Nonnegative counts adding up to test_other,Other examples misclassified as doors and correctly rejected
+stdout JSON,recall,float,0 through 1,Hits divided by test_door
+stdout JSON,false_alarm_rate,float,0 through 1,False alarms divided by test_other
+stdout JSON,precision,float or null,0 through 1 when any door predicted,Hits divided by total door predictions
+CLI,exit code,integer,0 success / 1 invalid dataset or margin / 2 invalid CLI,Aggregate stdout on success and validation errors to stderr

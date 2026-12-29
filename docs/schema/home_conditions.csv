@@ -1,0 +1,31 @@
+interface,field,type,constraints,meaning
+HomeRule,options,object,Default {} and optional keys only,Legacy scene-only rules have no extra settings
+HomeRule,scene,string,Available scene or empty with speaker or tv,Lighting action
+HomeRule,trigger/source,string,phone and any if an enrolled phone exists,Any enrolled phone arriving
+options,conditions,array,0 to 8 unique scope@listener=value strings,All selected requirements must match
+options,fade,integer,1 to 30 seconds on non-preset Hue or demo scene,Lighting transition
+options,speaker,integer,PC listener with speaker permission and chime key,One chime target
+options,chime,string,welcome or soft or bell with speaker key,Fixed chime selection
+options,tv,integer,PC listener with tv_output permission,Resume shared Den TV
+condition,presence,string,home or away and sole presence scope,Bound mobile@id signal at most 86400 seconds old
+condition,ambient_light,string,dark or dim or bright or dark_or_dim,Bound ambient_light@id signal under 30 seconds with context_rules
+condition,desk_occupancy,string,occupied or clear,Bound desk_occupancy@id signal under 30 seconds with context_rules
+condition,room_activity,string,active or quiet,Bound room@id signal under 30 seconds with context_rules
+condition,display,string,on or off or locked,Latest PC sample under 180 seconds
+condition,audio,string,playing or silent,Latest PC sample under 180 seconds
+condition,fullscreen,string,yes or no,Latest PC sample under 180 seconds
+condition,gaming,string,yes or no,Latest PC sample under 180 seconds
+condition,den_tv,string,running or stopped,Latest PC sample under 180 seconds
+condition,activity,string,active or idle,Latest PC sample under 180 seconds
+condition,power,string,ac or battery,Latest PC sample under 180 seconds
+condition,battery,string,low up to 20 percent or ok above,Latest PC sample under 180 seconds
+condition,disk_free,string,low up to 10 percent or ok above,Latest PC sample under 180 seconds
+RuleForm,conditions,repeated string,Blank rows ignored and other values validated against current grants,Condition selection
+RuleForm,fade speaker chime tv,optional single fields,Validated and normalized as options,Action selection
+simulate,when,local datetime,YYYY-MM-DDTHH:MM in configured time zone and year 1900 through 2100,Example event time
+simulate,case,string,both or phone or door,Signals for paired arrivals
+simulate,gap,integer,-600 through 600,Seconds from phone arrival to door signal
+simulate,reading_N,string,One per zero-based condition index and allowed example value or missing,Camera also supports unclear and desk supports calibrate
+check,overrides,object or None,Simulation only with scope@listener keys and example readings,No fallback to live readings in simulation
+condition.check,result,string,match mismatch missing stale invalid or rejected,Debug status without raw values
+condition.check,age_ms,integer,Nonnegative if a valid server timestamp exists,Age of report in milliseconds

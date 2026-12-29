@@ -1,0 +1,14 @@
+interface,field,type,constraints,meaning
+bundle,origin,string,Exact lowercase https://machine.tailnet.ts.net or http://127.0.0.1 with port 1024 to 65535,Configured production origin or isolated preview only
+bundle,number,integer,1 to 9223372036854775807,Verified listener primary key rendered as a path component
+bundle,invalid input,ValueError,Rejected before serialization,No request sent
+den-arrivals.json,version and compatibilityVersion,integers,92 and 90,HTTP Shortcuts import schema
+den-arrivals.json,categories,array,One visible Den arrivals category with no ID,Merge assigns a fresh ID
+category,shortcuts,array,Den Test and Den Home and Den Away with no IDs,Three independent phone actions
+shortcut,executionType and codeOnPrepare,strings,scripting and generated JavaScript,Fetch a fresh cookie and token before a single report
+shortcut,excludeFromHistory and excludeFromFileSharing and launcherShortcut,booleans,True,Exclude from app history and file sharing while allowing launcher use
+shortcut,waitForInternet and acceptCookies and followRedirects,booleans,False,No offline queue or automatic cookie or redirect handling
+GET /control/listener/,csrfToken and csrftoken,JSON and cookie,HTTP 200 with 64 and 32 ASCII alphanumeric characters respectively,Exactly one CSRF cookie from this exchange
+POST /control/phone/<number>/<report>/,body,empty,Report is test or home or away,Send only the matched cookie and CSRF and origin and referer with JSON content type
+POST /control/phone/<number>/<report>/,response,JSON,HTTP 200 with ok true and matching report and boolean changed,Test requires changed false and shows confirmation
+shortcut,error,toast,Unexpected or failed exchange,No retry and no server detail shown

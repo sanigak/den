@@ -1,0 +1,102 @@
+{% extends 'control/shell.html' %}
+{% load tz %}
+{% load static %}
+{% block lighting_css %}{% if targets %}<link rel="stylesheet" href="{% static 'den/home-lighting.css' %}?v=studio1">{% endif %}{% endblock %}
+{% block lighting_js %}{% if targets %}<script defer src="{% static 'den/home-lighting.js' %}?v=studio1"></script>{% endif %}{% endblock %}
+{% block panel %}
+<header class="hc-row">
+    <h1>Home Control</h1>
+    {% if admin %}<nav class="hc-actions"><a class="hc-link" href="{% url 'control_overview' %}">Household</a>
+    <a class="hc-link" href="{% url 'control_admin' %}">Den Admin <span aria-hidden="true">→</span></a></nav>{% endif %}
+</header>
+{% if unverified %}
+<p class="hc-note">Open Den over Tailscale from an enrolled household device to use Home Control.</p>
+{% else %}
+{% timezone zone %}
+{% if targets %}{% include 'control/lighting.html' %}{% endif %}
+<div class="hc-row hc-band">
+    <div>
+        <strong>{{ controller }}</strong>
+        {% if demo %}<p>Eight sample bulbs. No real devices will change.</p>
+        {% elif bluetooth %}<p>Levels reflect the last command the controller reported sending.</p>
+        {% elif lights %}<p>Last observed levels · <a href="{% url 'control' %}">Refresh</a></p>
+        {% else %}<p>No lights connected yet. An administrator can set up lighting.</p>{% endif %}
+    </div>
+    <form action="{% url 'control_action' %}" method="post" class="hc-actions">{% csrf_token %}
+        {% if current.paused %}<strong>Routines paused by admin</strong>
+        {% elif hold %}<span>Paused until {{ current.hold_until|date:"g:i a" }}</span>
+        <button class="btn hc-soft" name="action" value="resume">Resume routines</button>
+        {% else %}<button class="btn hc-soft" name="action" value="pause">Pause routines for 1 hr</button>{% endif %}
+    </form>
+</div>
+{% if receipt %}
+<div class="hc-row hc-note{% if receipt.status == 'failed' or receipt.status == 'expired' or receipt.status == 'partial' %} error{% endif %}" role="status">
+    <div><strong>{{ receipt.detail }} · {{ receipt.status|capfirst }}</strong>
+    {% if receipt.status == 'sent' %}<p>Command accepted. Bulb readings can take a moment to update.</p>
+    {% elif receipt.status == 'queued' or receipt.status == 'sending' %}<p>Waiting for the light controller.</p>
+    {% else %}<p>Check the lights before trying again.</p>{% endif %}</div>
+    <a href="{% url 'control' %}">Check status</a>
+</div>
+{% endif %}
+{% if personal %}
+<form class="hc-panel hc-row" action="{% url 'control_action' %}" method="post">{% csrf_token %}
+    <input type="hidden" name="action" value="presence">
+    <div><strong>{{ personal.name }}</strong>
+        <p>{% if presence %}{{ presence }} · {{ personal.seen|date:"M j, g:i a" }}{% else %}No recent status{% endif %}</p>
+        <a href="{% url 'control_phone' %}">Set up phone arrivals</a>
+    </div>
+    <div class="hc-actions"><button class="btn hc-main" name="presence" value="home">I'm home</button>
+        <button class="btn hc-soft" name="presence" value="away">I'm away</button></div>
+</form>
+{% endif %}
+{% if scenes %}
+<section>
+    <div class="hc-row"><h2>Scenes</h2>{% if admin %}<a href="{% url 'control_scene_new' %}">Create scene</a>{% endif %}</div>
+    {% if targets %}<small>Scenes use their saved lights. All on and All off apply to every room.</small>{% endif %}
+    <form method="post" action="{% url 'control_action' %}" class="hc-scenes">{% csrf_token %}
+        <input type="hidden" name="action" value="scene">
+        {% for key, name in scenes %}
+        <button name="key" value="{{ key }}" class="hc-scene">
+            <span aria-hidden="true">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                    {% if key == 'on' %}<circle cx="12" cy="12" r="5"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4"/>
+                    {% elif key == 'evening' %}<path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/>
+                    {% elif key == 'welcome' %}<path d="M3 10l9-8 9 8v11h-6v-7H9v7H3Z"/>
+                    {% elif key == 'off' %}<path d="M12 2v10M6 5a9 9 0 1 0 12 0"/>
+                    {% else %}<path d="m12 2 2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5Z"/>{% endif %}
+                </svg>
+            </span>
+            {{ name }}
+        </button>
+        {% endfor %}
+    </form>
+</section>
+{% endif %}
+{% regroup lights by room as rooms %}
+<div class="hc-grid">
+    {% for group in rooms %}
+    <section class="hc-panel">
+        <div class="hc-row"><h2>{{ group.grouper }}</h2><span>{{ group.list|length }} light{{ group.list|length|pluralize }}</span></div>
+        {% for bulb in group.list %}
+        <form method="post" action="{% url 'control_action' %}" class="hc-bulb" data-bulb="{{ bulb.key }}">{% csrf_token %}
+            <input type="hidden" name="action" value="light"><input type="hidden" name="key" value="{{ bulb.key }}">
+            <div class="hc-row">
+                <label for="bulb-{{ bulb.key }}"><span class="hc-dot{% if bulb.is_on and not bulb.stale %} lit{% endif %}"></span>
+                    {{ bulb.name }}</label>
+                <small>{% if bulb.stale %}Unknown{% elif bulb.is_on %}On{% if bulb.brightness %} · {{ bulb.brightness }}%{% endif %}{% else %}Off{% endif %}</small>
+            </div>
+            <div class="hc-range">
+                <button type="submit" name="cut" value="off" aria-label="Turn off {{ bulb.name }}" class="btn hc-soft">Off</button>
+                <input type="range" id="bulb-{{ bulb.key }}" name="level" min="1" max="100" value="{{ bulb.brightness|default:60 }}">
+                <button class="btn hc-main" type="submit" aria-label="Set {{ bulb.name }} brightness">Set <output for="bulb-{{ bulb.key }}">{{ bulb.brightness|default:60 }}%</output></button>
+            </div>
+        </form>
+        {% endfor %}
+    </section>
+    {% endfor %}
+</div>
+{% if not personal %}<a class="hc-link" href="{% url 'control_phone' %}">Set up phone arrivals →</a>{% endif %}
+<details class="hc-device"><summary>Device information</summary><p>Use this ID when enrolling a listener in Den Admin.</p><code>{{ user_device }}</code></details>
+{% endtimezone %}
+{% endif %}
+{% endblock %}

@@ -1,0 +1,17 @@
+interface,field,type,constraints,meaning
+DoorStream,door and other,list or tuple,1 to 50 labeled buffers per class,Each template is 48000 mono signed int16 samples converted to a feature vector
+DoorStream,margin,float,0 through 1 default 0.2,Required separation from nearest other template
+DoorStream,resume,method,Starts paused,Start local worker or resume after pause
+offer,samples,buffer,1 through 12000 contiguous signed int16 samples at 48000 Hz on little-endian host,Vector or single column of existing PCM
+offer,captured_at,number,Strictly increasing block end in monotonic seconds with age 0 to 0.5,Reject timing drift greater than 0.075 seconds versus block duration
+offer,gap,boolean,Default false,True discards this block and resets pending context
+offer,result,boolean,False if disabled or input rejected or overloaded,True indicates accepted samples only
+worker,window,frames,48000 with a 12000 frame hop,One pending analysis beyond the in-flight window
+worker,thresholds,derived,Peak-to-peak span at least 256 and closest door distance at most 0.4,Also require strict separation margin
+poll,result,optional string,door_candidate or None,Consume once within 0.5 seconds of window end on a new match with 5 second cooldown
+DoorStream,pause,method,Reset current and pending windows,Ignore older results and subsequent samples until resumed
+DoorStream,close,method,Permanent stop also on worker failure,Release pending data and prevent further detection
+_Detector,append,method,Contiguous mono block of 1 to 12000 frames,Return frame count and optional pair of excess frames and full window bytes
+_Detector,matches,method,One complete window,Apply the same level and template criteria in worker and replay
+_Detector,edge,method,Match boolean and window end seconds,Return whether a rising edge cleared cooldown and update state
+_Detector,reset,method,One detector per run,Clear rolling window and match state but preserve cooldown

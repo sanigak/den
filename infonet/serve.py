@@ -24,14 +24,28 @@ def serve_application():
                                       maxBytes=2_000_000, backupCount=4, encoding='utf-8')
         handler.setFormatter(logging.Formatter('%(asctime)s %(message)s'))
         log.addHandler(handler)
+        if settings.PRODUCTION and settings.DEN_HOME_ADMINS:
+            from myapp import home_debug
+            home_debug.configure(os.environ['DEN_LOG_DIR'])
     proxy = ({'trusted_proxy': '127.0.0.1', 'trusted_proxy_headers': {'x-forwarded-for'},
               'trusted_proxy_count': 1} if settings.PRODUCTION else {})
-    serve(application, host=settings.DEN_LAN_HOST if settings.LAN else '127.0.0.1',
-          port=settings.DEN_LAN_PORT if settings.LAN else 8082, threads=4, connection_limit=32,
-          channel_timeout=30, cleanup_interval=5, max_request_header_size=16384,
-          max_request_body_size=262144, expose_tracebacks=False,
-          clear_untrusted_proxy_headers=True, ident='Den',
-          url_scheme='https' if settings.PRODUCTION else 'http', **proxy)
+    home = None
+    stop = threading.Event()
+    if settings.PRODUCTION and settings.DEN_HOME_ADMINS:
+        from myapp.home_worker import run
+        home = threading.Thread(target=run, args=(stop,), name='Den home', daemon=True)
+        home.start()
+    try:
+        serve(application, host=settings.DEN_LAN_HOST if settings.LAN else '127.0.0.1',
+              port=settings.DEN_LAN_PORT if settings.LAN else 8082, threads=4, connection_limit=32,
+              channel_timeout=30, cleanup_interval=5, max_request_header_size=16384,
+              max_request_body_size=262144, expose_tracebacks=False,
+              clear_untrusted_proxy_headers=True, ident='Den',
+              url_scheme='https' if settings.PRODUCTION else 'http', **proxy)
+    finally:
+        stop.set()
+        if home:
+            home.join(timeout=9)
 
 
 # DOC: deployment#home-network-access

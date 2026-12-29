@@ -1,0 +1,85 @@
+component,field,type,constraints,meaning
+HomeState,id,integer,1,Singleton created on write
+HomeState,paused and hold_until,boolean and UTC timestamp,False and null initially,Admin pause and one-hour member hold
+HomeState,retention,integer,7 or 30 or 90 days,Completed activity retention capped at 1000 rows
+HomeState,worker_seen,UTC timestamp,Nullable,Latest clock cycle
+HomeState,signals,JSON object,Source to on or camera value or enabled outputs with seen and binding plus rise for routine signals only,Latest reading per signal
+HomeLight,key,string,Unique selected slug up to 32 characters,Configured bulb
+HomeLight,name and room,text,48 and 40 printable characters,Shared controls and grouping
+HomeLight,is_on and brightness,boolean and integer,Nullable and 1 to 100 when present,Controller reading or Bluetooth sent level
+HomeLight,observed,UTC timestamp,Nullable,Last accepted reading
+HomeScene,name,text,Unique up to 48 characters,Custom scene label
+HomeScene,levels,JSON object,Nonempty configured bulb keys and whole levels 0 to 100 or objects with level and color,See home_lighting.csv
+HomeScene and HomeRule and HomeEvent,binding,string,Up to 64 characters,Controller mapping identity excluding secret keys
+HomeRule,name,text,Unique up to 48 printable characters,Shared routine
+HomeRule,trigger,string,clock or phone or arrival or sensor or active or idle,Event type
+HomeRule,source and door,string,Up to 80 and 32 characters respectively,Server-selected identifiers including sound@listenerID only as the arrival door
+HomeRule,days,JSON array,Subset of strings 0 through 6 starting Monday,Local weekdays
+HomeRule,start and end,local time,HH:MM with later end required except clock,Schedule minute or inclusive start and exclusive end
+HomeRule,scene,string,Built-in key or preset:slug or custom:id or room:group:preset,Optional shared scene with PC actions per home_conditions.csv
+HomeRule,mode,string,observe or run or off,Defaults to observe and sound rules cannot use run
+HomeRule,modified and last_match,UTC timestamps,Last match nullable,Ignore pre-edit signals and repeat matches on same local day
+HomeListener,node,string,Unique stable Tailscale node ID up to 64 characters,Connection-verified sender
+HomeListener,name,text,1 through 48 printable characters,Display label
+HomeListener,scopes,array,PC fields plus optional room and camera scopes and context_rules sensor_history speaker tv_output or presence alone,Opt-in permissions
+POST /control/listener/,ambient_light,optional string,dark or dim or bright or unclear,Camera form only with the corresponding PC permission
+POST /control/listener/,desk_occupancy,optional string,occupied or clear or unclear or calibrate,Camera form only with the corresponding PC permission
+POST /control/listener/,camera form,form,One or both independently authorized fields without other signals or query or files,Atomic camera update with independent history and condition grants
+HomeState,signals.ambient_light@listenerID and signals.desk_occupancy@listenerID,JSON object,Only string value and server seen and binding,Latest label per field with independent 30 second expiry and no rising edge
+POST /control/admin/configure/,action=camera,form,Admin with CSRF and one non-phone listener key and zero to two distinct camera scopes,Replace only camera permissions and redirect to listener section
+camera_permissions,post,form,Only action and key and selected camera scopes plus optional CSRF token,Clear changed readings and preserve non-camera permissions and unrelated rules
+camera_readings,number and scopes and current and now,object,Granted PC camera fields only,Same readings on initial render and polling
+GET /control/admin/room-status/,cameras,optional object,Listener number to granted camera field to reading,Absent when there are no granted camera fields
+cameras,status and label,strings,Approved value with human label or unknown without a label,View uncertain differs from no recent reading
+cameras,seen and time,epoch seconds and local text,Server receipt per field or null and blank time when unavailable,Visible for less than 30 seconds
+POST /control/listener/,room_activity,single form field,Only active or quiet from a PC granted room_activity with no query,Independent of heartbeat with separate history and condition grants
+HomeState,signals.room@listenerID,JSON object,Only boolean on and server seen and binding,Latest active or quiet reading with no rise timestamp
+current_signal,key and signal and now,boolean,Matching binding and reading age under 30 seconds for room and camera signals,Determines fresh admin display and removal at the next ingest pass
+room_reading,number and current and now and scope,object,Listener primary key and HomeState and current server time and optional camera scope,Room activity by default or a named camera reading
+GET /control/admin/room-status/,now,epoch seconds,Approved admin only and no cache,Server time used for screen expiry
+GET /control/admin/room-status/,readings,object,Only listeners with room_activity keyed by listener number,Each entry contains status and seen and time
+readings,status,string,active or quiet or unknown,Fresh standalone report or unknown
+readings,seen,epoch seconds or null,Server receipt time only while fresh,Null if unavailable or expired
+readings,time,string,Display in household time zone or empty when unknown,Text only
+Den Admin room display,poll,seconds,5 while visible with 4 second timeout,Clear on failure or hiding or age 30 seconds
+POST /control/listener/,door_candidate,single form field,Only 1 from a PC granted the matching scope,Server timestamp with five second suppression and no change to heartbeat
+HomeState,signals.sound@listenerID,JSON object,Up to three minutes from server receipt,Observation only with phone arrival within 120 seconds in either order
+sound_rule,rule,boolean,Source or door starts with sound@,Block live delivery for possible sounds
+HomeListener,sample and seen,JSON object and UTC timestamp,Latest report with server time,No client identity or raw audio
+HomeEvent,at and actor and detail,UTC timestamp and text,64 and 200 character limits,Decision or change
+HomeEvent,status,string,saved or reported or observed or skipped or would run or simulated or queued or sending or sent or failed or partial or busy or expired or cancelled or pending or claimed or played or resumed,Outcome
+HomeEvent,command,JSON object,Empty or rule ID with optional arrival and fade and lighting or PC action,See home_lighting.csv and home_outputs.csv
+GET /control/,dashboard,HTML,Verified member,Shared controls and latest receipt
+GET or POST /control/admin/lights/,discovery,HTML,Verified admin with production Bridge,See home_discovery.csv
+GET or POST /control/lighting/ and subpaths,lighting,JSON,Verified member with Hue or practice,See home_lighting.csv
+POST /control/action/,action,form,light or scene or pause or resume or presence,Bulb key and level or cut=off or scene key or own presence
+GET /control/admin/,console,HTML,Allowlisted device only,Rules and settings and activity
+POST /control/admin/configure/,action,form,preferences or light or enroll or camera or capabilities or revoke or delete_rule or delete_scene,Validate selected fields against relevant row limits
+GET or POST /control/admin/rules/new/,editor,form,Existing triggers and scene and times or draft field,Review sentence locally or create routine
+GET or POST /control/admin/rules/<id>/,editor,form,Existing rule,Update after validation
+GET /control/admin/rules/<id>/test/,when and case and gap,query,Local minute and both or phone or door and signed seconds from -600 to 600,Read-only scenario using later event time
+GET or POST /control/admin/scenes/new/,editor,form,Name and level_<key> fields,Create shared scene
+GET or POST /control/admin/scenes/<id>/,editor,form,Existing scene,Update shared scene
+GET /control/admin/library/,section and filters,query,See home_library.csv,Shared archive
+GET and POST /control/listener/,device report,form,PC fields per den_agent.csv or single room_activity or dedicated camera form or single presence report,CSRF handshake and HTTP 204 on success
+GET and POST /control/phone/,setup and disconnect,HTML and form,Current verified device only,See phone_arrivals.csv
+GET /control/phone/android/,download,JSON,Enrolled phone only,See phone_android.csv
+POST /control/phone/<id>/<report>/,report,empty,Verified phone and matching current enrollment,See phone_arrivals.csv
+GET and POST /control/hue/,relay,form,Only configured Bluetooth node per hue_agent.csv,One delivery per claim
+scripts/preview_home.py,--port,integer,1024 to 65535 default 18376,Temporary loopback development preview
+scripts/check_home_browser.py,--django-python,path,Defaults to invoking interpreter,Optional isolated Chromium check
+HomeListener,history,boolean,Default false,Timeline changes for phone or ordinary PC reports
+HomeRule,options,JSON,Empty object by default,See home_conditions.csv
+POST /control/admin/configure/,action=capabilities,form,One key and optional history=on and distinct capability values with CSRF,Replace editable PC grants or phone history
+home_signals,changes,device and data and now,Fresh prior sample and permission checks,New condition keys and grouped change events
+home_signals,disable_dependent,device and removed scopes,Revoked required permission,Disable matching rules and cancel automatic work
+ingest,samples and now and clock and restart and updates,internal,Clock and restart default false with no updates,Ingest labels and evaluate relevant edges
+evaluate,current and now and edges and clock and updates,internal,Clock false and updates empty by default,Recheck matching recent arrivals when relevant inputs change
+delivery_context,rule,JSON,Optional rule and matched arrival,Freeze eligible source for dispatch
+authorized,event and now,boolean,Check live rule and original arrival and conditions,Pre-dispatch authorization
+HomeLight,observed transitions,boolean,Fresh physical readings up to 90 seconds apart,Timeline on or off change
+GET /control/admin/overview/,dashboard,HTML,Verified administrator,See home_overview.csv
+GET /control/admin/diagnostics/,traces,HTML,Verified administrator,See home_debug.csv
+GET /control/admin/checks/,device checks,HTML,Verified administrator,See home_outputs.csv
+GET or POST /control/admin/outputs/,outputs,HTML,Verified administrator,See home_outputs.csv
+GET or POST /control/output/,delivery,JSON,Verified authorized PC,See home_outputs.csv

@@ -1,0 +1,55 @@
+{% if chart %}
+    <figure class="gym-trend">
+        <figcaption>Best estimated 1RM {% if chart_unit != 'lb' %}<span>{{ chart_unit }}</span>{% endif %}</figcaption>
+        <div class="gym-peak">
+            <strong>{{ chart.latest.estimate|floatformat:"-1" }} lb</strong>
+            {% if chart.delta != None %}
+                <span>{% if chart.delta %}{% if chart.delta < 0.05 %}&lt;0.1{% else %}{{ chart.delta|floatformat:"-1" }}{% endif %} lb {% if chart.higher %}above{% else %}below{% endif %} last time{% else %}Matched last time{% endif %}</span>
+            {% else %}
+                <span>First estimate</span>
+            {% endif %}
+        </div>
+        <small>{{ chart.latest.lb|floatformat:"-1" }} lb × {{ chart.latest.reps }} rep{{ chart.latest.reps|pluralize }} · {% if chart.current %}This workout{% else %}{{ chart.latest.day|date:"M j, Y" }}{% endif %}</small>
+        <svg viewBox="0 0 330 154" role="img" aria-label="Best estimated one-rep max per session in pounds. Open session details for each value.">
+            <defs>
+                <linearGradient id="peak-fill" x1="0" x2="0" y1="0" y2="1">
+                    <stop offset="0%" stop-color="#459578" stop-opacity=".28"/>
+                    <stop offset="100%" stop-color="#459578" stop-opacity=".02"/>
+                </linearGradient>
+            </defs>
+            {% for y,value in chart.ticks %}
+                <text x="40" y="{{ y|add:4 }}" text-anchor="end">{{ value|floatformat:"-1" }}</text>
+                <line x1="50" x2="306" y1="{{ y }}" y2="{{ y }}"/>
+            {% endfor %}
+            {% if chart.points|length > 1 %}
+                <polygon points="50,120 {{ chart.path }} 306,120" fill="url(#peak-fill)"/>
+                <polyline points="{{ chart.path }}" fill="none"/>
+                <text x="50" y="146">{{ chart.first.day|date:"M j" }}</text>
+            {% endif %}
+            {% for point in chart.points %}
+                {% if forloop.last %}
+                    <circle cx="{{ point.x }}" cy="{{ point.y }}" r="10" fill="#f6d18d"/>
+                    <text x="{{ point.x }}" y="146" text-anchor="{% if forloop.first %}middle{% else %}end{% endif %}">{% if chart.current %}This workout{% else %}{{ point.day|date:"M j" }}{% endif %}</text>
+                {% endif %}
+                <circle cx="{{ point.x }}" cy="{{ point.y }}" r="4" class="gym-dot">
+                    <title>{{ point.day|date:"M j, Y" }} · {{ point.estimate|floatformat:"-1" }} lb</title>
+                </circle>
+            {% endfor %}
+        </svg>
+        <details>
+            <summary>Session details · {{ chart.points|length }} session{{ chart.points|length|pluralize }}</summary>
+            <table aria-label="Estimated maximums by session">
+                <thead><tr><th scope="col">Session</th><th scope="col">Best set</th><th scope="col">Est. 1RM</th></tr></thead>
+                <tbody>
+                {% for point in chart.points reversed %}
+                    <tr>
+                        <th scope="row">{% if chart.current and forloop.first %}This workout{% else %}{{ point.day|date:"M j, Y" }}{% endif %}</th>
+                        <td>{{ point.lb|floatformat:"-1" }} × {{ point.reps }}</td>
+                        <td>{{ point.estimate|floatformat:"-1" }} lb</td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </details>
+    </figure>
+{% endif %}

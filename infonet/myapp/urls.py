@@ -1,14 +1,55 @@
-from django.urls import path, register_converter
+from django.urls import include, path, register_converter
 from .converters import RecordIdConverter
 
 register_converter(RecordIdConverter, "record")
-from . import views
+from . import home_control, home_discovery, home_library, home_lighting, views, workouts
+from . import home_debug, home_outputs, home_overview, tv
+
+fitness_patterns = [
+    path('', workouts.dashboard, name='workouts'),
+    path('form/<slug:key>/', workouts.form_guide, name='workout_form'),
+    path('start/', workouts.start, name='workout_start'),
+    path('<record:workout_id>/', workouts.update, name='workout_update'),
+    path('history/', workouts.history, name='workout_history'),
+]
 
 urlpatterns = [
+    path('tv/', tv.player, name='tv'),
+    path('tv/program/', tv.program, name='tv_program'),
+    path('tv/library/', tv.library, name='tv_library'),
     path('', views.index, name='index'),
     path('about/', views.about, name='about'),
     path('services/', views.services, name='services'),
     path('contact/', views.contact, name='contact'),
+
+    path('fitness/', include(fitness_patterns)),
+    path('workouts/', include((fitness_patterns, 'legacy_workouts'))),
+    path('control/', home_control.dashboard, name='control'),
+    path('control/action/', home_control.control, name='control_action'),
+    path('control/lighting/', home_lighting.lighting, name='control_lighting'),
+    path('control/lighting/preview/', home_lighting.preview, name='control_preview'),
+    path('control/lighting/status/', home_lighting.status, name='control_status'),
+    path('control/listener/', home_control.listener, name='control_listener'),
+    path('control/output/', home_outputs.receiver, name='control_output'),
+    path('control/phone/', home_control.phone_setup, name='control_phone'),
+    path('control/phone/android/', home_control.phone_android, name='control_phone_android'),
+    path('control/phone/<record:number>/<slug:report>/', home_control.phone_report, name='control_phone_report'),
+    path('control/hue/', home_control.hue, name='control_hue'),
+    path('control/admin/', home_control.console, name='control_admin'),
+    path('control/admin/overview/', home_control.admin_only(home_overview.overview), name='control_overview'),
+    path('control/admin/overview/status/', home_control.admin_only(home_overview.status), name='control_overview_status'),
+    path('control/admin/checks/', home_control.admin_only(home_outputs.checks), name='control_checks'),
+    path('control/admin/outputs/', home_control.admin_only(home_outputs.outputs), name='control_outputs'),
+    path('control/admin/diagnostics/', home_control.admin_only(home_debug.diagnostics), name='control_diagnostics'),
+    path('control/admin/room-status/', home_control.room_status, name='control_room_status'),
+    path('control/admin/lights/', home_discovery.discovery, name='control_discovery'),
+    path('control/admin/configure/', home_control.configure, name='control_configure'),
+    path('control/admin/library/', home_control.admin_only(home_library.library), name='control_library'),
+    path('control/admin/scenes/new/', home_control.scene_editor, name='control_scene_new'),
+    path('control/admin/scenes/<record:number>/', home_control.scene_editor, name='control_scene_edit'),
+    path('control/admin/rules/new/', home_control.rule_editor, name='control_rule_new'),
+    path('control/admin/rules/<record:number>/', home_control.rule_editor, name='control_rule_edit'),
+    path('control/admin/rules/<record:number>/test/', home_control.simulate, name='control_simulate'),
 
     # Household projects
     path('projects/', views.household_projects, name='household_projects'),
@@ -21,6 +62,7 @@ urlpatterns = [
     # Shopping List
     path('shopping/', views.shopping_list, name='shopping_list'),
     path('shopping/delete/<record:item_id>/', views.shopping_delete, name='shopping_delete'),
+    path('shopping/<record:item_id>/category/', views.shopping_category, name='shopping_category'),
     path('shopping/download/', views.shopping_download, name='shopping_download'),
     path('shopping/clear/', views.shopping_clear, name='shopping_clear'),
     path('shopping/download-and-clear/', views.shopping_download_and_clear, name='shopping_download_and_clear'),
@@ -34,6 +76,7 @@ urlpatterns = [
 
     # Meal Planner
     path('planner/', views.meal_calendar, name='meal_calendar'),
+    path('planner/clear/', views.meal_clear, name='meal_clear'),
     path('planner/regenerate/', views.meal_regenerate, name='meal_regenerate'),
     path('planner/swap/', views.meal_swap, name='meal_swap'),
     path('planner/skip/', views.meal_skip, name='meal_skip'),

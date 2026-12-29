@@ -1,0 +1,56 @@
+/* DOC: home_library#requests */
+.library { max-width: 860px; margin: auto; }
+.library header, .library-meta, .library-caption, .library-pages, .library-search {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: .5rem .8rem;
+}
+.library header { justify-content: start; margin-bottom: 1rem; }
+.library h1 { margin: 0; font-size: clamp(1.6rem, 4vw, 2.1rem); }
+.library a, .library summary {
+    color: #924930;
+    font-weight: 700;
+    min-height: 44px;
+    text-decoration: underline;
+    text-underline-offset: .18em;
+}
+.library a { display: inline-flex; align-items: center; }
+.library summary { padding-block: .625rem; cursor: pointer; }
+.library-tabs {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: .2rem;
+    padding: .3rem;
+    background: var(--den-border);
+    border-radius: 14px;
+    margin-bottom: 1rem;
+}
+.library-tabs a { justify-content: center; color: var(--den-text); text-decoration: none; border-radius: 10px; }
+.library-tabs a:hover { text-decoration: underline; }
+.library-tabs [aria-current] { background: var(--den-card); box-shadow: 0 1px 3px #4939331c; }
+.library-search label { margin: 0; }
+.library-search .library-term { flex: 1 1 13rem; min-width: 0; }
+.library-search button { padding-inline: 1.25rem; min-height: 48px; }
+.library-caption, .library-stamp, .library-count, .library-meta { font-size: .91rem; color: var(--den-warm-gray); }
+.library-caption { padding: .65rem 0; }
+.library-caption span { flex: 1 1 12rem; }
+.library-note { padding: 1.25rem; border-radius: 16px; background: var(--den-border); }
+.library article, .library-count { padding: 1rem 1.3rem; }
+.library-count { font-weight: 700; padding-block: .65rem; background: #f9eee7; }
+.library article + article { border-top: 1px solid var(--den-border); }
+.library h2 { font-size: 1.2rem; margin: .25rem 0; }
+.library p { margin: .25rem 0; }
+.library ul { padding-left: 1.25rem; }
+.library-meta { font-weight: 700; }
+.library-state { padding: .15rem .65rem; background: #f4f0ef; border-radius: 1rem; }
+.library-eligible { background: #e5f1e9; color: #22543d; }
+.library-upcoming { background: #fff1d7; color: #714415; }
+.library-pages { justify-content: center; margin-top: .75rem; gap: 1rem; }
+@media (max-width: 575.98px) {
+    .library-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .library-search .library-term { flex-basis: 100%; }
+    .library-search label, .library-search button { flex: auto; }
+    .library article, .library-count { padding-inline: 1rem; }
+}

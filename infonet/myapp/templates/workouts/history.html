@@ -1,0 +1,133 @@
+{% extends 'base.html' %}
+{% load static tz %}
+{% block title %}Fitness history · Den{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'den/workouts.css' %}?v=duration">{% endblock %}
+{% block content %}
+<div class="gym gym-history">
+    <header class="gym-heading">
+        <h1>{% if show_records %}Personal records{% else %}History{% endif %}</h1>
+        <span>{{ athlete }}</span>
+        <a href="{% url 'workouts' %}">&larr; Fitness</a>
+    </header>
+    <nav class="gym-focus gym-tabs" aria-label="Training history">
+        <a href="{% url 'workout_history' %}"{% if not show_records and not exercise %} aria-current="true"{% endif %}>Sessions</a>
+        <a href="?records=1"{% if show_records or exercise %} aria-current="true"{% endif %}>Personal records</a>
+    </nav>
+    {% timezone zone %}
+    {% if show_records or exercise %}
+        <details class="gym-guide">
+            <summary>How PRs work</summary>
+            <p>A gold star marks your first or highest estimated one-rep max for a lift. Singles use the weight lifted. For 2–15 reps, Den uses Epley’s estimate, weight × (1 + reps ÷ 30).</p>
+            <p>Every weight has a separate rep record, even above 15 reps. The first set establishes your baseline. Beat it to earn a rep PR. Ties keep the original date.</p>
+            <p>Estimates are for comparison. Use your suggested working weight for training. Finish the workout to save your new records here.</p>
+        </details>
+    {% endif %}
+    {% if show_records %}
+        <section class="gym-panel gym-records">
+            <h2>All-time bests</h2>
+            <p class="gym-muted">Choose a lift to see your best reps at every weight.</p>
+            {% for item in records %}
+                <a class="gym-record" href="?lift={{ item.key }}">
+                    <span>{{ item.exercise.name }}<small>{{ item.loads }} weight{{ item.loads|pluralize }} · {{ item.exercise.unit }}</small></span>
+                    <span class="gym-dose">
+                        {% if item.best %}
+                            <b class="gym-star" aria-hidden="true">★</b> {{ item.best.estimate|floatformat:"-1" }} lb
+                            <small>Est. 1RM</small>
+                        {% else %}Rep records{% endif %}
+                    </span>
+                </a>
+            {% empty %}
+                <p class="gym-note">Finish a workout to start your record book.</p>
+            {% endfor %}
+        </section>
+    {% elif exercise %}
+        {% if weights %}
+            <section class="gym-panel gym-records">
+                <div class="gym-label">{{ exercise.name }} · {{ exercise.unit }}</div>
+                {% if personal_best %}
+                    <div class="gym-highlight">
+                        <strong><b class="gym-star" aria-hidden="true">★</b> Best est. 1RM · {{ personal_best.estimate|floatformat:"-1" }} {{ exercise.unit }}</strong>
+                        <small>{{ personal_best.lb|floatformat:"-1" }} lb × {{ personal_best.reps }} · {{ personal_best.day|date:"M j, Y" }}</small>
+                    </div>
+                {% endif %}
+                {% include 'workouts/trend.html' with chart_unit=exercise.unit %}
+                <h2>Rep records</h2>
+                <table>
+                    <thead><tr><th>Weight</th><th>Best reps</th><th>First hit</th></tr></thead>
+                    <tbody>
+                    {% for entry in weights %}
+                        <tr><th scope="row">{{ entry.lb|floatformat:"-1" }} lb</th><td>{{ entry.reps }}</td><td>{{ entry.day|date:"M j, Y" }}</td></tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+            </section>
+        {% endif %}
+        <section class="gym-panel gym-chart">
+            <div class="gym-label">Lift progress · {{ exercise.unit }}</div>
+            <h2>{{ exercise.name }}</h2>
+            <p class="gym-muted">Heaviest set each time, newest first. Open a date to see every set.</p>
+            {% for point in points %}
+                <details>
+                    <summary>
+                        {{ point.day|date:"M j, Y" }} · {{ point.lb|floatformat:"-1" }} lb × {{ point.reps }}
+                        <meter min="0" max="{{ scale|floatformat:'-1' }}" value="{{ point.lb|floatformat:'-1' }}" aria-label="Heaviest weight in pounds"></meter>
+                    </summary>
+                    <div class="gym-results">
+                        {% for entry in point.sets %}<span>{{ entry.lb|floatformat:"-1" }} × {{ entry.reps }}</span>{% endfor %}
+                    </div>
+                </details>
+            {% empty %}
+                <p>No completed sets for this lift yet.</p>
+            {% endfor %}
+            <p class="gym-muted">Up to eight recent sessions.</p>
+        </section>
+        <a href="{% url 'workout_history' %}">&larr; All sessions</a>
+    {% else %}
+    {% for workout in page %}
+        {% if saved == workout.pk|stringformat:"s" %}
+            <p class="gym-note" role="status"><strong>Workout saved.</strong> Your next targets are ready.</p>
+        {% endif %}
+        <details class="gym-panel"{% if forloop.first %} open{% endif %}>
+            <summary>
+                <span>{{ workout.get_focus_display }} · {{ workout.started_at|date:"M j, Y" }}</span>
+                <small>{{ workout.started_at|date:"g:i A" }} · {{ workout.minutes }} min · {{ workout.stats.count }} sets · {{ workout.stats.reps }} reps</small>
+                {% if workout.stars or workout.rep_prs %}
+                    <small>{% if workout.stars %}<b class="gym-star">★</b> {{ workout.stars }} est. 1RM record{{ workout.stars|pluralize }}{% endif %}
+                    {% if workout.rep_prs %}{% if workout.stars %} · {% endif %}{{ workout.rep_prs }} rep PR{{ workout.rep_prs|pluralize }}{% endif %}</small>
+                {% endif %}
+            </summary>
+            {% for lift in workout.entries %}
+                <article>
+                    <div class="gym-line">
+                        <a href="?lift={{ lift.key }}" aria-label="View progress for {{ lift.exercise.name }}">{{ lift.exercise.name }} ↗</a>
+                        <small>{{ lift.exercise.unit }} × reps</small>
+                    </div>
+                    <div class="gym-results">
+                        {% for entry in lift.sets %}<span>{{ entry.lb|floatformat:"-1" }} × {{ entry.reps }}</span>{% endfor %}
+                    </div>
+                    {% for entry in lift.sets %}{% include 'workouts/awards.html' %}{% endfor %}
+                    {% if lift.next_reps %}
+                        <p>Next time · <strong>{{ lift.next_reps }} reps{% if lift.next_lb != None %} at {{ lift.next_lb|floatformat:"-1" }} {{ lift.exercise.unit }}{% endif %}</strong></p>
+                        <p class="gym-muted">{{ lift.next_reason }}</p>
+                    {% endif %}
+                </article>
+            {% endfor %}
+        </details>
+    {% empty %}
+        <section class="gym-panel">
+            <h2>No workouts yet</h2>
+            <p>Finish your first session to see your sets and next targets here.</p>
+            <a class="gym-button" href="{% url 'workouts' %}">Plan a workout</a>
+        </section>
+    {% endfor %}
+    {% if page.has_other_pages %}
+        <nav class="gym-line" aria-label="Workout history pages">
+            {% if page.has_previous %}<a href="?page={{ page.previous_page_number }}">Newer</a>{% endif %}
+            <span>{{ page.number }} / {{ page.paginator.num_pages }}</span>
+            {% if page.has_next %}<a href="?page={{ page.next_page_number }}">Older</a>{% endif %}
+        </nav>
+    {% endif %}
+    {% endif %}
+    {% endtimezone %}
+</div>
+{% endblock %}

@@ -1,108 +1,32 @@
-.page-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 2rem;
-    flex-wrap: wrap;
-    gap: 1rem;
-}
-
-.page-header h1 {
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-    margin: 0;
-}
-
-.page-header .icon {
-    font-size: 2rem;
-}
-
-.recipe-card {
-    height: 100%;
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
-
-.recipe-card:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 6px 20px rgba(74, 64, 64, 0.1);
-}
-
-.recipe-card .card-body {
-    padding: 1.5rem;
-}
-
-.recipe-name {
-    font-size: 1.25rem;
-    font-weight: 700;
-    margin-bottom: 0.75rem;
-    color: var(--den-text);
-}
-
-.protein-badge {
-    display: inline-block;
-    padding: 0.35rem 0.75rem;
-    border-radius: 20px;
-    font-size: 0.8rem;
-    font-weight: 600;
-    margin-bottom: 1rem;
-}
-
-.protein-beef { background-color: #F4D4D4; color: #8B4545; }
-.protein-chicken { background-color: #FFF3D4; color: #8B7245; }
-.protein-pork { background-color: #FFE4D4; color: #8B5D45; }
-.protein-fish { background-color: #D4E8F4; color: #456B8B; }
-.protein-veggie { background-color: #D4F4E4; color: #458B6B; }
-.protein-tofu { background-color: #F4F4D4; color: #6B6B45; }
-
-.ingredients-preview {
-    font-size: 0.9rem;
-    color: var(--den-text-light);
-    margin-bottom: 1rem;
-    line-height: 1.5;
-}
-
-.recipe-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-}
-
-.recipe-actions .btn {
-    flex: 1;
-}
-
-.recipe-name, .ingredients-preview { overflow-wrap: anywhere; }
-.recipe-actions > * { min-width: 0; }
-
-.btn-outline-primary {
-    color: var(--den-primary);
-    border-color: var(--den-primary);
-}
-
-.btn-outline-primary:hover {
-    background-color: var(--den-primary);
-    border-color: var(--den-primary);
-    color: white;
-}
-
-.empty-state {
-    text-align: center;
-    padding: 4rem 2rem;
-}
-
-.empty-state .icon {
-    font-size: 4rem;
-    margin-bottom: 1.5rem;
-    opacity: 0.5;
-}
-
-.empty-state h3 {
-    margin-bottom: 0.75rem;
-}
-
-.empty-state p {
-    color: var(--den-text-light);
-    margin-bottom: 1.5rem;
-}
-.recipes-recipe_list-inline-1 {flex: 1; margin: 0;}
+.page-header, .recipe-actions, .recipe-tools, .recipe-view { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem; }
+.page-header { justify-content: space-between; margin-bottom: 1.5rem; }
+.page-header h1, .recipe-actions form, .recipe-view label { margin: 0; }
+.recipe-view { width: fit-content; background: white; border: 1px solid var(--den-border); border-radius: 8px; padding: .2rem; }
+.recipe-view label { padding: .35rem .65rem; border-radius: 6px; cursor: pointer; }
+.recipe-view label:has(:checked) { background: #f1e5dc; font-weight: 700; }
+.recipe-tools { margin: .5rem 0; }
+.recipe-table-wrap { overflow-x: auto; background: white; border: 1px solid var(--den-border); border-radius: 12px; }
+.recipe-table { width: 100%; min-width: 51rem; font-size: .9rem; }
+.recipe-table thead { background: #f6efeb; color: #62534c; }
+.recipe-table thead th { white-space: nowrap; padding: .25rem .4rem; }
+.recipe-table tbody th, .recipe-table td { padding: .7rem .8rem; border-top: 1px solid var(--den-border); overflow-wrap: anywhere; }
+.recipe-table details ul { padding-left: 1.25rem; margin: .45rem 0; }
+.recipe-table summary { cursor: pointer; }
+.recipe-name { font-size: 1rem; min-width: 9rem; }
+.protein-badge { display: inline-block; padding: .25rem .65rem; border-radius: 20px; font-weight: 650; white-space: nowrap; }
+.protein-beef { background: #e5aac9; }
+.protein-chicken { background: #ffcd9d; }
+.protein-pork { background: #d3b7e9; }
+.protein-fish { background: #a4d5ed; }
+.protein-veggie { background: #afe2b8; }
+.protein-tofu { background: #d2cbac; }
+.recipe-library:has(#recipe-cards:checked) .recipe-table-wrap { overflow: visible; background: transparent; border: 0; }
+.recipe-library:has(#recipe-cards:checked) .recipe-table { min-width: 0; display: block; }
+.recipe-library:has(#recipe-cards:checked) thead { display: block; border-radius: 8px; margin-bottom: .75rem; }
+.recipe-library:has(#recipe-cards:checked) thead tr { display: flex; flex-wrap: wrap; }
+.recipe-library:has(#recipe-cards:checked) tbody { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); gap: .85rem; align-items: start; }
+.recipe-library:has(#recipe-cards:checked) tbody tr:not([hidden]) { display: grid; gap: .5rem; border: 1px solid var(--den-border); border-radius: 12px; padding: 1rem; background: white; }
+.recipe-library:has(#recipe-cards:checked) tbody :is(th,td) { padding: 0; border: 0; }
+.recipe-library:has(#recipe-cards:checked) .recipe-name { font-size: 1.15rem; }
+.recipe-library:has(#recipe-cards:checked) [data-heading]::before { content: attr(data-heading) " · "; color: var(--den-text-light); }
+.empty-state { padding: 3rem 2rem; text-align: center; }

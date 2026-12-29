@@ -19,16 +19,22 @@ function openSwapModal(cell, trigger) {
     const picker = document.getElementById('recipe_id');
     picker.selectedIndex = 0;
     if (recipeId) picker.value = recipeId;
-    picker.disabled = !editable;
+    const canPick = editable && picker.options.length > 0;
+    picker.disabled = !canPick;
     document.getElementById('currentMealDisplay').textContent =
-        cell.querySelector('.meal-badge')?.textContent.trim() || 'No meal planned.';
-    document.getElementById('swapFields').hidden = !editable;
+        cell.querySelector('.meal-badge')?.title || cell.querySelector('.meal-badge')?.textContent.trim() || 'No meal planned.';
+    document.getElementById('swapFields').hidden = !canPick;
     document.getElementById('pastMealNotice').hidden = editable;
     document.getElementById('skipSelectedDay').hidden = !editable;
     const save = document.getElementById('saveSelectedMeal');
-    save.hidden = !editable;
-    save.disabled = !editable;
+    save.hidden = !canPick;
+    save.disabled = !canPick;
+    document.getElementById('exchangeForm').hidden = !editable || !recipeId;
+    document.getElementById('exchangeEntry').value = cell.dataset.entryId;
+    document.getElementById('exchangeDate').value = dateStr;
+    document.getElementById('targetDate').value = '';
     DenModal.open(document.getElementById('swapModal'), trigger || cell.querySelector('.day-open'));
+    if (trigger?.dataset.action === 'swap') document.getElementById('targetDate').focus();
 }
 
 function skipDay(dateStr) {
@@ -53,6 +59,10 @@ document.querySelectorAll('.calendar-day[data-date]').forEach(function(cell) {
 
 document.getElementById('skipSelectedDay')?.addEventListener('click', function() {
     skipDay(document.getElementById('swapDate').value);
+});
+
+document.getElementById('clear-start').addEventListener('input', function() {
+    document.getElementById('clear-end').min = this.value || this.min;
 });
 
 document.addEventListener('DOMContentLoaded', function() {

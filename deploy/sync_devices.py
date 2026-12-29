@@ -68,7 +68,8 @@ def build_map(status, owners, now=None, device_owners=None):
         devices.append({'id': node_id, 'addresses': clean_ips, 'login': login, 'author': author})
     if len(devices) > 64:
         raise ValueError('Too many household devices.')
-    return {'version': 1, 'generated_at': time.time() if now is None else now,
+    members = set(owners.values()) | {entry['author'] for entry in device_owners.values() if entry['login'] in owners}
+    return {'version': 1, 'generated_at': time.time() if now is None else now, 'members': sorted(members),
             'devices': sorted(devices, key=lambda device: device['id'])}
 
 

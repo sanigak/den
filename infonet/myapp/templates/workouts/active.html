@@ -1,0 +1,165 @@
+{% url 'workout_update' workout.pk as update %}
+<div id="gym-active" data-start="{{ workout.started_at|date:'U' }}" data-rest="{{ rest_until }}" data-workout="{{ workout.pk }}">
+    <div class="gym-banner">
+        <div class="gym-line">
+            <strong>{{ workout.get_focus_display }} · {% if timing %}{{ timing.minutes }} min · {% endif %}{{ count }}/{{ total }} sets</strong>
+            <span id="elapsed" role="timer" aria-label="Elapsed time"></span>
+        </div>
+        <progress max="{{ total }}" value="{{ count }}" aria-label="Working sets completed"></progress>
+    </div>
+    <div class="gym-rest" hidden>
+        <strong>Rest <span id="remaining" role="timer"></span></strong>
+        <button type="button" id="more-time">Add 30s</button>
+        <button type="button" id="end-rest">Skip rest</button>
+    </div>
+    <p id="gym-alert" role="alert" hidden></p>
+    <div class="gym-grid">
+        <section class="gym-panel gym-log">
+            {% if current %}
+                {% url 'workout_form' current.key as guide %}
+                {% if summary %}
+                    <h2 class="gym-result" tabindex="-1" aria-describedby="gym-result-lift">
+                        {% if current.complete %}Exercise complete{% else %}Sets saved{% endif %}
+                        <span aria-hidden="true">✓</span>
+                    </h2>
+                    <h3 id="gym-result-lift">
+                        <a class="form-link" data-open-guide href="{{ guide }}?slot={{ current.slot }}&amp;summary=1">{{ current.exercise.name }}</a>
+                    </h3>
+                {% else %}
+                    <div class="gym-label">{{ current.exercise.equipment }} · {{ current.exercise.group }} · {{ current.rest }}s rest</div>
+                    <h2 class="gym-lift" tabindex="-1">
+                        <a class="form-link" data-open-guide href="{{ guide }}?slot={{ current.slot }}{% if edit %}&amp;edit={{ edit }}{% endif %}">{{ current.exercise.name }}</a>
+                    </h2>
+                {% endif %}
+                {% if latest_set.awards %}
+                    <div class="gym-earned{% if latest_set.awards.one_rm %} gym-earned-gold{% endif %}" role="status">
+                        <div class="gym-emblem" aria-hidden="true">{% if latest_set.awards.one_rm %}★{% else %}↗{% endif %}</div>
+                        <div>
+                            <strong>{{ latest_set.lb|floatformat:"-1" }} lb × {{ latest_set.reps }} rep{{ latest_set.reps|pluralize }}</strong>
+                            {% include 'workouts/awards.html' with entry=latest_set %}
+                        </div>
+                    </div>
+                {% endif %}
+                {% if summary %}
+                    {% if not chart.current %}
+                        <p class="gym-note">No estimate this time. Only weighted sets of 1–15 reps qualify. Your rep records still count.</p>
+                    {% endif %}
+                    {% include 'workouts/trend.html' with chart_unit=current.exercise.unit %}
+                    {% if upcoming %}
+                        <a class="gym-button gym-next" href="?slot={{ upcoming.slot }}">Next · {{ upcoming.exercise.name }} &rarr;</a>
+                    {% else %}
+                        <a class="gym-button gym-next" href="{% url 'workouts' %}">Review workout &rarr;</a>
+                    {% endif %}
+                    <div class="gym-line">
+                        <a href="?slot={{ current.slot }}">{% if current.complete %}Edit sets{% else %}Resume or edit sets{% endif %}</a>
+                        <span>{{ current.sets|length }} set{{ current.sets|length|pluralize }}</span>
+                    </div>
+                    {% for entry in current.sets %}
+                        {% if not forloop.last %}{% include 'workouts/awards.html' %}{% endif %}
+                    {% endfor %}
+                    {% if current.complete and not active_number %}
+                        <p class="gym-muted">All {{ max_sets }} sets logged for this exercise.</p>
+                    {% endif %}
+                {% else %}
+                    <p class="gym-target">Target <strong>{{ work_sets }} × {{ current.reps }} reps{% if current.lb != None %} at {{ current.lb|floatformat:"-1" }} {{ current.exercise.unit }}{% else %} · Calibrate{% endif %}</strong></p>
+                    {% if current.lb == None %}
+                        <p class="gym-muted">{{ current.reason }}{% if current.exercise.unit != 'lb' %} Weight in {{ current.exercise.unit }}.{% endif %}</p>
+                    {% endif %}
+                    {% include 'workouts/sheet.html' %}
+                    {% if current.lb != None and not edit %}
+                        <details class="gym-why">
+                            <summary>Why this target?</summary>
+                            <p class="gym-muted">{{ current.reason }}</p>
+                            {% if previous %}
+                                <p class="gym-muted">Last time{% for entry in previous %} · {{ entry.lb|floatformat:"-1" }} lb × {{ entry.reps }}{% endfor %}</p>
+                            {% endif %}
+                        </details>
+                    {% endif %}
+                    {% if current.complete or current.skipped and current.sets %}
+                        <a class="gym-button gym-soft" href="?slot={{ current.slot }}&amp;summary=1">View exercise summary</a>
+                    {% endif %}
+                    {% if not edit %}
+                        <div class="gym-tools">
+                            {% if not current.sets %}
+                                <details>
+                                    <summary>Swap exercise</summary>
+                                    <form action="{{ update }}" method="post" data-ajax>
+                                        {% include 'workouts/fields.html' %}
+                                        <select name="key" class="form-control" aria-label="Replacement exercise" required>
+                                            <option value="">Choose a lift</option>
+                                            {% for label,options in choices %}
+                                                <optgroup label="{{ label }}">
+                                                    {% for key,exercise,lb in options %}
+                                                        <option value="{{ key }}">{{ exercise.name }} · {{ exercise.group }} · {{ exercise.equipment }}{% if lb != None %} · {{ lb|floatformat:"-1" }} {{ exercise.unit }}{% endif %}</option>
+                                                    {% endfor %}
+                                                </optgroup>
+                                            {% endfor %}
+                                        </select>
+                                        <button class="gym-button gym-soft" name="action" value="swap">Use this lift</button>
+                                    </form>
+                                </details>
+                            {% endif %}
+                            {% if not current.complete and not current.skipped %}
+                                <form action="{{ update }}" method="post" data-ajax>
+                                    {% include 'workouts/fields.html' %}
+                                    <button class="gym-link" name="action" value="skip">Skip {% if current.sets %}remaining sets{% else %}lift{% endif %}</button>
+                                </form>
+                            {% elif not current.complete %}
+                                <a href="{% url 'workouts' %}">Back to workout</a>
+                            {% endif %}
+                        </div>
+                    {% endif %}
+                {% endif %}
+            {% else %}
+                <h2 tabindex="-1">Session review</h2>
+                <p>{{ count }} sets · {{ reps }} reps</p>
+                <p class="gym-muted">Choose a lift to make changes or finish below.</p>
+            {% endif %}
+        </section>
+        <div class="gym-session">
+            {% if summary and active_number %}
+                <section class="gym-panel gym-extra" aria-labelledby="gym-extra-title">
+                    <div class="gym-line">
+                        <h2 id="gym-extra-title">Extra set</h2>
+                        {% if current.exercise.unit != 'lb' %}<small>{{ current.exercise.unit }}</small>{% endif %}
+                    </div>
+                    {% include 'workouts/sheet.html' %}
+                </section>
+            {% endif %}
+            <details class="gym-panel gym-queue">
+                <summary><h2>Workout overview <small>{{ lifts|length }} lifts</small></h2></summary>
+                <p class="gym-muted">Tap any lift to train out of order or edit a set.</p>
+                <ol class="gym-list">
+                    {% for lift in lifts %}
+                        <li>
+                            <a href="?slot={{ lift.slot }}"{% if current.slot == lift.slot %} aria-current="true"{% endif %}>
+                                <span class="gym-index">{% if lift.complete %}✓{% else %}{{ lift.slot|stringformat:"02d" }}{% endif %}</span>
+                                <div class="gym-name">
+                                    {{ lift.exercise.name }}
+                                    {% if lift.star %}<b class="gym-star" aria-label="Estimated 1RM record">★</b>{% endif %}
+                                    {% if lift.rep_pr %}<b class="gym-rep">Rep PR</b>{% endif %}
+                                    <small>{{ lift.exercise.equipment }} · {{ work_sets }} × {{ lift.reps }} · {% if lift.lb != None %}{{ lift.lb|floatformat:"-1" }} {{ lift.exercise.unit }}{% else %}Calibrate{% endif %}</small>
+                                </div>
+                                <span class="gym-dose">{% if lift.skipped %}Skipped{% else %}{{ lift.sets|length }}/{{ work_sets }}{% endif %}</span>
+                            </a>
+                        </li>
+                    {% endfor %}
+                </ol>
+            </details>
+            <form action="{{ update }}" method="post" class="gym-finish">
+                {% include 'workouts/fields.html' %}
+                {% if count %}
+                    <button class="gym-button gym-finish-button" name="action" value="finish" data-confirm="Finish and save {{ count }} set{{ count|pluralize }}? You can’t edit them after finishing.">
+                        <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M3 2h2v20H3zM5 3h16v12H5zM6 4v5h7V4zm7 5v5h7V9z" fill-rule="evenodd"/>
+                        </svg>
+                        Finish workout
+                        <span>{{ count }} set{{ count|pluralize }}</span>
+                    </button>
+                {% else %}
+                    <button class="gym-link" name="action" value="discard" data-confirm="Go back to planning? No sets have been logged.">Discard empty workout</button>
+                {% endif %}
+            </form>
+        </div>
+    </div>
+</div>

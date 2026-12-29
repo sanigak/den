@@ -1,0 +1,47 @@
+{% extends 'control/shell.html' %}
+{% load static %}
+{% block lighting_css %}<link rel="stylesheet" href="{% static 'den/home-conditions.css' %}?v=1">{% endblock %}
+{% block panel %}
+<div class="hc-narrow">
+    <a href="{% url 'control_admin' %}">← Den Admin</a>
+    <h1>Test {{ rule.name }}</h1>
+    <p>Try a time and a set of example readings. The test checks the rule without sending commands or recording a match.</p>
+    <form method="get" class="hc-panel hc-stack hc-builder">
+        <label>Event time · {{ zone }}<input type="datetime-local" class="form-control" name="when" value="{{ value }}" required></label>
+        {% if rule.trigger == 'arrival' %}
+        <label>Signals<select name="case" class="form-control">
+            <option value="both">Phone arrives and {% if sound %}a possible door sound is reported{% else %}door opens{% endif %}</option>
+            <option value="phone"{% if scenario == 'phone' %} selected{% endif %}>Phone only</option>
+            <option value="door"{% if scenario == 'door' %} selected{% endif %}>{% if sound %}Sound{% else %}Door{% endif %} only</option>
+        </select></label>
+        <label>Seconds from phone arrival to {% if sound %}possible door sound{% else %}door opening{% endif %}<input type="number" class="form-control" min="-600" max="600" name="gap" value="{{ gap }}" required></label>
+        <small>Use a negative number if the door signal came first. Event time is the later signal.</small>
+        {% endif %}
+        {% if rows %}
+        <h2>Example readings</h2>
+        <small>Start with matching values or try what happens when a reading is missing.</small>
+        {% for row in rows %}
+        <label>{{ row.title }}
+            <select class="form-control" name="{{ row.field }}">
+                {% for value, label in row.choices %}<option value="{{ value }}"{% if row.selected == value %} selected{% endif %}>{{ label }}</option>{% endfor %}
+            </select>
+            <small>Needs {{ row.expected|lower }}</small>
+        </label>
+        {% endfor %}
+        {% endif %}
+        <button class="btn hc-main">Test without running</button>
+    </form>
+    <section class="hc-panel hc-stack hc-builder">
+        <h2>Test result</h2>
+        <div class="hc-band" role="status"><strong>{{ result }}</strong><p>No lights or activity records changed.</p></div>
+        <dl class="hc-checks">
+            <dt>Time</dt><dd>{% if schedule %}Inside the schedule{% else %}Outside the selected days or time{% endif %}</dd>
+            <dt>Trigger</dt><dd>{{ trigger }}</dd>
+            {% for row in rows %}<dt>Condition {{ forloop.counter }}</dt><dd>{% if row.problem %}{{ row.problem }}{% else %}{{ row.title }} · Matches{% endif %}</dd>{% endfor %}
+            <dt>Actions</dt><dd>{% for action in actions %}<div>{{ action }}</div>{% endfor %}</dd>
+        </dl>
+        <small>This checks the saved routine and its schedule. It assumes the devices can receive commands.</small>
+        <a href="{% url 'control_rule_edit' rule.pk %}">Edit routine</a>
+    </section>
+</div>
+{% endblock %}

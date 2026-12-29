@@ -36,6 +36,10 @@ staticfiles/
 !.env.example
 *.local.*
 secrets.json
+hue_bridge.json
+lights.json
+bulletins.json
+*.wav
 owners.json
 devices.json
 device-owners.json

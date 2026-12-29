@@ -1,0 +1,22 @@
+interface,field,type,constraints,meaning
+project_root,result,Path,Source project or existing local OneDrive project for the CameraTools installation,Local base for the private address and sibling recorder
+project_root,error,ValueError,CameraTools installation without an absolute local OneDrive path,No capture or delivery
+find_ffmpeg,result,Path,Local executable file with .exe suffix on Windows,Sibling recorder FFmpeg first then executable on PATH
+devices,exe,Path or string,Absolute local executable path,DirectShow listing only
+devices,result,list of strings,Unique video names in source order,Excludes audio and alternative names and ambiguous duplicates
+devices,limits,bytes and seconds,262144 bytes and six seconds,Bounded listing with no persistent log
+find_ffmpeg and devices,errors,ValueError,Missing tool or unavailable listing or no usable video device,Short setup failure
+Camera,exe,Path or string,Absolute local executable path,Validated before launching FFmpeg
+Camera,name,string,1 to 256 printable characters without outer whitespace or colon or quote or equals or replacement character,Exact unique DirectShow video name rechecked by worker
+Camera.start,result,None,Once per session following explicit user selection,Nonblocking startup with fresh discovery
+Camera and Camera.start,errors,ValueError,Invalid executable or name or repeat start or failed worker launch,Synchronous setup failure
+Camera,capture,video only,Single named DirectShow video source with 32 MiB real-time buffer setting,No audio or file output
+Camera,preview,PGM pipe,Two grayscale frames per second with width 480 and height 1 through 1200,Height rounded from display aspect ratio
+Camera,warmup,integer,Discard first two complete frames,Approximately one second of output
+Camera.latest,result,tuple or None,Newest complete frame after warmup or None when waiting or stopped,No application queue
+Camera.latest,timestamp,float,Monotonic seconds at frame receipt,Unchanged for repeated reads of the same result
+Camera.latest,frame,NumPy ndarray,Read-only two-dimensional uint8 array of height by 480,Grayscale intensities from 0 to 255
+Camera,error,string,Empty by default or short fixed message for unavailable or ended or stalled input,Cached preview cleared on failure
+Camera,watchdog,seconds,10 for first frame then 4 between complete frames with 0.2 polling interval,Kill stalled capture
+Camera.close,result,None,Idempotent with up to 1.5 seconds waiting for worker,Clear latest and kill active child including blocked reads
+Camera,exit,atexit callback,Registered for active sessions,Cleanup at normal interpreter exit

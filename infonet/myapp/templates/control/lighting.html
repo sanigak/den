@@ -1,0 +1,144 @@
+<section id="lighting" aria-label="Lighting" hidden data-command="{% url 'control_lighting' %}"
+         data-preview="{% url 'control_preview' %}" data-status="{% url 'control_status' %}">
+    {% csrf_token %}
+    <div class="ld-targets" role="group" aria-label="Control lights in">
+        {% for value, name, keys in targets %}
+        <button type="button" data-target="{{ value }}" data-keys="{{ keys|join:',' }}" aria-pressed="false">{{ name }}</button>
+        {% endfor %}
+        <select id="ld-lamp" aria-label="Control one light">
+            <option value="">One light…</option>
+            {% for bulb in lights %}
+            <option value="bulb-{{ bulb.key }}" data-name="{{ bulb.name }}">{{ bulb.name }} · {{ bulb.room }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <div id="ld-running" hidden>
+        <strong id="ld-now"></strong>
+        <button class="btn" type="button" id="ld-stop">Stop effect</button>
+    </div>
+    <div class="ld-desk">
+        <div class="ld-mix">
+            <div class="ld-room" role="group" aria-label="Illustrated preview of the selected colors">
+                <svg viewBox="0 0 380 180" preserveAspectRatio="xMidYMax meet" width="100%" height="100%" aria-hidden="true">
+                    <defs>
+                        <linearGradient id="ld-sky" x2="0" y2="1">
+                            <stop stop-color="#403b72"/><stop offset="1" stop-color="#d9827d"/>
+                        </linearGradient>
+                    </defs>
+                    <rect x="139" y="7" width="102" height="106" fill="#181629" rx="5"/>
+                    <path d="M144 112V12h92v100Z" fill="url(#ld-sky)"/>
+                    <path d="M171 22a10 10 0 1 0 13 13 11 11 0 0 1-13-13" fill="#ffeac3"/>
+                    <path d="M160 42h2m49-15h2m8 16h2m-19 7h2m-19-31h1" stroke="#fff5d1" stroke-width="2"/>
+                    <path d="M144 85V56h14v16h11V52h17v12h15V46h18v22h6V55h11v45Z" fill="#3c3455"/>
+                    <path d="M149 61v4m25-8v4m6-4v4m26-10v4m6-4v4m-6 4v4m21 0v4" stroke="#f6c583" stroke-width="3"/>
+                    <path d="M142 49h97m-49-38v80" stroke="#221f37" stroke-width="5"/>
+                    <path d="M0 136H380V180H0Z" fill="#181624"/>
+                    <ellipse cx="190" cy="161" rx="147" ry="13" fill="#312b43"/>
+                    <rect x="81" y="83" width="218" height="59" rx="17" fill="#605472"/>
+                    <path d="M190 89v34M88 119h205" stroke="#39324c" stroke-width="3"/>
+                    <path d="M96 148v8m188-8v8" stroke="#100f19" stroke-width="8"/>
+                    <rect x="71" y="108" width="238" height="42" rx="12" fill="#403856"/>
+                    <rect x="94" y="116" width="192" height="19" rx="8" fill="#756683"/>
+                    <rect x="108" y="90" width="33" height="29" rx="7" transform="rotate(-13 125 104)" fill="#c87f77"/>
+                    <rect x="239" y="87" width="34" height="32" rx="7" transform="rotate(12 255 103)" fill="#526d70"/>
+                    <path d="M33 120h27l-5 27H38z" fill="#91645f"/>
+                    <path d="M46 121Q20 111 18 88Q40 92 46 120Q38 95 54 77Q64 104 46 120Q55 98 72 101Q68 118 46 121" fill="#437269"/>
+                    <path d="M323 119h37m-31 0-5 26m30-26 5 26" stroke="#996d5d" stroke-width="4"/>
+                    <path d="M332 113h20m-18-6h20" stroke="#c7967f" stroke-width="5"/>
+                </svg>
+                <div id="ld-glow" aria-hidden="true"></div>
+                <span id="ld-preview-label">Preview</span>
+                <button id="ld-end-preview" type="button" hidden>End preview</button>
+            </div>
+            <div class="ld-fader">
+                <div class="hc-row">
+                    <h2 id="ld-name">Lighting</h2><small id="ld-count"></small>
+                </div>
+                <div class="ld-level">
+                    <label for="ld-level">Brightness</label>
+                    <input id="ld-level" type="range" min="1" max="100" value="60">
+                    <output for="ld-level" id="ld-value">60%</output>
+                </div>
+                <div class="ld-power">
+                    <button type="button" class="btn" data-command-type="off">Off</button>
+                    <button type="button" class="btn" data-command-type="level">Set brightness</button>
+                </div>
+            </div>
+        </div>
+        <div class="ld-controls">
+            <div class="ld-tabs" role="group" aria-label="Lighting mode">
+                <button type="button" data-mode="colors" aria-pressed="true">Colors</button>
+                <button type="button" data-mode="whites" aria-pressed="false">Whites</button>
+                <button type="button" data-mode="effects" aria-pressed="false">Effects</button>
+            </div>
+            <div data-panel="colors">
+                <div class="ld-palette">
+                    {% for name, value in palette %}
+                    <button type="button" data-tone="{{ value }}" aria-pressed="false"><i></i>{{ name }}</button>
+                    {% endfor %}
+                </div>
+                <label id="ld-pair">Pair with
+                    <select id="ld-second">
+                        <option value="">Same color</option>
+                        {% for name, value in palette %}<option value="{{ value }}">{{ name }}</option>{% endfor %}
+                        {% for name, k, tint in whites %}<option value="{{ k }}">{{ name }}</option>{% endfor %}
+                    </select>
+                </label>
+                <small id="ld-pair-note" hidden></small>
+                <details class="ld-exact">
+                    <summary>Exact color</summary>
+                    <label>Hex color <input type="text" maxlength="7" value="#ff9e19" id="ld-hex" spellcheck="false"></label>
+                    <button class="btn hc-soft" type="button" id="ld-use">Use in preview</button>
+                </details>
+            </div>
+            <div data-panel="whites" hidden>
+                <div class="ld-palette ld-whites">
+                    {% for name, k, tint in whites %}
+                    <button type="button" data-tone="{{ k }}" data-tint="{{ tint }}" aria-pressed="false"><i></i>{{ name }}<small>{{ k }} K</small></button>
+                    {% endfor %}
+                </div>
+                <label class="ld-exact">Temperature <input type="number" min="2000" max="6500" value="2700" id="ld-kelvin" inputmode="numeric"> K</label>
+            </div>
+            <div id="ld-static" class="ld-apply">
+                {% if admin %}<a id="ld-save" data-editor="{% url 'control_scene_new' %}" href="{% url 'control_scene_new' %}">Save as scene</a>{% endif %}
+                <button type="button" class="btn hc-main" data-command-type="color">Apply color</button>
+            </div>
+            <div data-panel="effects" hidden>
+                <div class="ld-patterns" role="group" aria-label="Effect">
+                    {% for key, name, text in effects %}
+                    <button type="button" data-kind="{{ key }}" data-info="{{ text }}" aria-pressed="false">{{ name }}</button>
+                    {% endfor %}
+                </div>
+                <p id="ld-description"></p>
+                <div id="ld-pattern" hidden>
+                    <div class="ld-sequence" id="ld-sequence"></div>
+                    <div class="ld-picks">
+                        {% for name, value in palette %}<button type="button" data-pick="{{ value }}" aria-label="Add {{ name }}"><i></i></button>{% endfor %}
+                        <button type="button" data-pick="5000" aria-label="Add white"><i></i></button>
+                        <button type="button" id="ld-undo">Undo</button><button type="button" id="ld-clear">Clear</button>
+                    </div>
+                    <small id="ld-order"></small>
+                </div>
+                <div class="ld-choices">
+                    <label id="ld-timing">Speed<select id="ld-speed">
+                        <option value="4000">Slow</option><option value="2500" selected>Medium</option><option value="1500">Quick</option>
+                    </select></label>
+                    <label id="ld-transition" hidden>Transition<select id="ld-blend">
+                        <option value="steps">Steps</option><option value="fade">Fade</option><option value="wave">Wave</option>
+                    </select></label>
+                    <label id="ld-effect-tone">Color<select id="ld-tone">
+                        {% for name, value in palette %}<option value="{{ value }}">{{ name }}</option>{% endfor %}
+                        {% for name, k, tint in whites %}<option value="{{ k }}">{{ name }}</option>{% endfor %}
+                    </select></label>
+                </div>
+                <p id="ld-warning" hidden>Flashing light. Skip this effect if anyone nearby is sensitive to flashes. Brightness is capped at 65%.</p>
+                <small>Temporary. Den tries to restore the previous lights after playback. A new lighting command ends the effect.</small>
+                <div class="ld-apply">
+                    <button id="ld-watch" type="button" class="btn hc-soft">Preview here</button>
+                    <button id="ld-play" type="button" class="btn hc-main">Play on lights</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div role="status" id="ld-feedback"></div>
+</section>

@@ -20,6 +20,11 @@ interface, not an encryption or access-control mechanism.
 
 ## Development
 
+[Home Control](home_control.md) has a separate disposable preview. Run
+`python scripts/preview_home.py` with the project dependencies. The launcher
+clears inherited Den settings, creates synthetic data in a temporary directory
+and binds to loopback. Use `--port` to select a different development port.
+
 `python scripts/dev.py` creates a separate development data directory, applies
 migrations, collects local static assets, runs system checks, and starts Django on `127.0.0.1:8085`.
 Use `--port` to select another local port or `--check` to initialize without
@@ -31,6 +36,24 @@ The development server uses `--insecure` solely to serve local static assets
 while DEBUG stays false. It is bound to loopback and is not the production server.
 The application cannot distinguish an arbitrary renamed copy of private data:
 always choose a dedicated development database.
+
+## Home Control
+
+Add optional settings only to the protected JSON referenced by
+`DEN_SECRET_FILE`. Maintain existing keys. Restart the service after changes.
+`home_admin_nodes` is a list of stable verified node IDs, never display names.
+The default is an empty list. The optional `tv_library_file` is an absolute path
+to a [read-only Den TV bulletin export](home_library.md). Give the service
+read permission only on the intended file.
+
+Choose at most one controller. The [local Hue Bridge](bridge.md) uses
+`hue_bridge`. Alternatively configure [Home Assistant](home_assistant.md)
+using `home_assistant` or the [Bluetooth agent](hue_agent.md) using
+`home_bluetooth`. A controller requires an administrator. Only production
+loads live controller settings. Invalid active settings prevent startup.
+See [private pairing](pair_hue.md) before connecting hardware.
+Once a Bridge is installed, use [discovery](home_discovery.md) for additional
+lights. Admin selection takes effect without editing the protected file.
 
 ## Household owners
 
@@ -83,12 +106,12 @@ See `schema/security_config.csv` for the full contract.
 | `DEN_LAN_ORIGIN` | Optional exact private IPv4 HTTP origin for the additional LAN worker |
 | `DEN_LAN_SUBNET` | Canonical RFC 1918 IPv4 subnet allowed to reach the LAN worker |
 | `DEN_SECRET_FILE` | Private JSON containing `django_secret` and optional `openrouter_api_key` |
-| `DEN_OWNERS_FILE` | Private owner mapping used only on initial Windows installation |
+| `DEN_OWNERS_FILE` | Private owner mapping for initial Windows installation and optional development assignee choices |
 | `DEN_PYTHON` | Absolute system-wide Python executable for Windows installation |
-| `DEN_DEVICE_MAP_FILE` | Protected registry generated from enrolled Tailscale devices |
-| `DEN_DISPLAY_TIME_ZONE` | IANA time zone used to display comments; defaults to America/New_York |
-| `DEN_AI_ENABLED` | 1 enables optional AI export only when a key is also present |
-| `OPENROUTER_API_KEY` | Development-only environment override, or input to the protected key importer |
+| `DEN_DEVICE_MAP_FILE` | Protected registry supplying project assignees and verified names for comments, shopping, recipes, meals and workouts |
+| `DEN_DISPLAY_TIME_ZONE` | Household zone for planner dates, project overdue status and displayed timestamps. Defaults to America/New_York |
+| `DEN_AI_ENABLED` | 1 enables optional grocery classification at entry only when a key is also present |
+| `OPENROUTER_API_KEY_infonet` | Development-only environment override, or input to the protected key importer |
 
 The service does not inherit interactive user variables. The installer writes
 explicit environment settings into the protected WinSW configuration. Upgrades
@@ -101,6 +124,15 @@ through `deploy/lan.ps1`; the installer does not import an interactive LAN overr
 
 The standard Windows runtime path is fixed deliberately so service ACLs, backup
 tasks, and recovery tools share one boundary. It is not a household identifier.
+
+## Den TV
+
+The web channel uses the household display zone. In production and on the
+home LAN, `DEN_TV_FEED_FILE` is derived from the database directory's
+parent and ends in `tv/program.json`. Development and staging leave it
+unset. Tests can override it with an isolated file. The optional
+[story refresh](den_tv.md#publication) runs independently of the service.
+The existing Den Admin library setting stays separate.
 
 ## Home network access
 
@@ -119,7 +151,10 @@ worker keeps its HTTPS-only settings and separate cookies at the Tailscale host.
 LAN is a deployed mode: external strong secrets and an absolute data directory
 remain mandatory; development seeding and environment API-key overrides are refused.
 
-LAN clients can use household features and read comments. They cannot post named
+LAN clients can use shared household features and read comments. Fitness
+requires a verified Tailscale name. Devices with the same name share training
+history. Local development without a device map uses the Demo workout profile.
+See [workout storage](workouts.md#storage). LAN clients cannot post named
 comments because there is no verified Tailscale identity. Forwarded identity
 headers are discarded, and comments fail closed even if a client supplies them.
 HTTP traffic is unencrypted. Enable this only for a trusted home network; Den has
@@ -133,9 +168,9 @@ For a custom staging environment, generate one with
 `python -c "import secrets; print(secrets.token_urlsafe(64))"` and place it in
 your private file without committing it.
 
-AI export is disabled by default. The deployed service reads only its protected
+AI fallback at grocery entry is disabled by default. The deployed service reads only its protected
 secret file; importing a key is described in `deployment.md`. The local
-`OPENROUTER_API_KEY` override is ignored in staging and production. Never put a
+`OPENROUTER_API_KEY_infonet` override is ignored in staging and production. Never put a
 real key into a checked-in example, issue, screenshot, or command argument.
 
 ## Sample data

@@ -1,0 +1,12 @@
+interface,field,type,constraints,meaning
+phone_ios.txt,origin,string,HTTPS host.tailnet.ts.net or synthetic http://127.0.0.1:port with port 1024 to 65535,Exact server origin without credentials or path
+phone_ios.txt,phone.pk,decimal string,1 to 19 digits without leading zeros,Server enrollment number preserved as text
+Scriptable,args.shortcutParameter,string or one-item string list,Exact lowercase home or away or test,Unwrap a single list item once and reject any other shape
+Scriptable,args.plainTexts,string list,Empty or one exact value matching any supplied parameter,Use the single Text Input if shortcutParameter is absent outside the app
+Scriptable,execution context,flags,Reject action extensions and conflicting or multiple inputs before network access,Manual in-app runs with no parameter or text only test connectivity
+GET /control/listener/,csrfToken,string,64 ASCII alphanumeric characters,Fresh X-CSRFToken request header
+GET /control/listener/,csrftoken,cookie,Exactly one matching cookie containing 32 ASCII alphanumeric characters,Only the CSRF cookie is copied
+POST /control/phone/<id>/<report>/,body,empty,Exact origin plus listener referer and CSRF pair,Submit the requested status or connection test
+HTTP,delivery,HTTPS except synthetic loopback,Five second idle timeout per request and no redirects or retries,Require HTTP 200 JSON of at most 4096 JavaScript string units
+POST response,ok and report and changed,JSON,ok true and matching report and boolean changed with false required for test,Only confirmed replies yield a success message
+Scriptable,result,string,Quick Look during a manual test or shortcut output for parameterized runs,Fixed errors omit response data and credentials

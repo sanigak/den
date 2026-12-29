@@ -1,0 +1,53 @@
+component,field,type,constraints,meaning
+GET or HEAD /tv/,player(request),HTML,household access and no-store,Standalone tv.html
+GET or HEAD /tv/program/,program(request),JSON,household access and no-store,Current lineup for this server clock
+GET or HEAD /tv/library/,library(request),JSON,household access and no-store,Static metadata for cat guide scenery and trivia decks
+GET or HEAD /tv/program/,v,query,2 selects expanded channel and all other values preserve original,Player protocol selector
+tv,"lineup(now, *, expanded=False)",mapping,aware datetime,Household date zone server_time mode warnings seconds cards
+tv,_qr(url),PNG data URL,HTTPS source up to 480 characters,Generate a local guide QR matching the source
+tv,_library(),mapping,each of four local JSON lists has at least three entries,Cached per process with generated guide QR images
+tv,"_schedule(meals, project, stories)",eight slots,eligible broadcast cards only,Split guides from the two bulletin pools
+lineup,date and zone,ISO date and IANA zone,DEN_DISPLAY_TIME_ZONE,Household calendar reference
+lineup,mode and seconds,text and integer,Household and 30,Source label and slot duration
+lineup,server_time,number,Unix seconds,Anchor shared web playback
+lineup,cards,ordered array,eight for v2 or four to five for legacy,Meal and project boards plus station breaks and eligible stories
+v2 bulletin,slot and stride and offset,identifier and integers,discovery or headlines with stride one or two and offset zero or one,Pick separate stories for a shared pool
+v2 guide,options,bulletin array,Forest Hills place or event with fh-guide- ID,Alternate live finds with first visit guides
+library,guide,deck,see den_tv_forest_hills.csv plus qr data URL,Evergreen starter cards
+library,trivia,deck,see den_tv_trivia.csv,Question answer and context for a timed reveal
+library,scenery,deck,see den_tv_scenery.csv,Field trip artwork and captions
+library,cat,deck,title detail local photo and optional HTTPS source,Photograph with context credit and source
+cat photo,url alt credit page,strings,local file with alt text credit and HTTPS source page,Document licenses in den_tv_photos.md
+lineup,warnings,array of text,empty or one refresh notice,Delayed after twenty minutes or unavailable for snapshot failure
+tv,_household(today),mapping,local calendar date,Active shopping count and nine days of meal inputs plus only open projects
+tv,"_extras(path, now)",tuple,absolute regular non-symlink file up to 8388608 bytes,Eligible stories prep rules and mtime
+tv,"_story(row, now)",mapping or null,validated home_library bulletin with inclusive start and exclusive end,Eligible display fields with optional checked link QR and venue
+tv,"_text(value, limit)",string,nonempty printable text within limit,Invalid fields raise ValueError
+tv,"_link(value, limit)",URL,HTTPS hostname without user information spaces or backslashes,Story destination or credit link
+snapshot,version,integer,1,Private export version
+snapshot,stories and prep and history,arrays,at most 500 and 500 and 5000 entries respectively,See den_tv_export.csv for row shapes
+story,label,text,1 to 40 characters,Station desk label
+story,link and qr,HTTPS URL and inline PNG,link up to 480 characters and PNG payload limited by PNG regex,Required together except linkless reminders
+story,photo,optional mapping,only bundled venue assets with alt credit and HTTPS page,Local artwork and attribution
+tv_program,"card(kind, label, title, detail='', **extra)",mapping,display attributes,Base card for player
+tv_program,short_date(day),text,calendar date,Abbreviated month and day
+tv_program,dish_photos(name),array,first matching normalized dish name or empty,Local variants from tv_meal_photos.json
+tv_program,"meal_board(today, data, rules)",card,three days and matching prep zero through six days ahead,Meal names ingredients shopping count and local stock photo choices
+meal,ingredients,array of strings,only the three on-air recipes in original order,Skip or empty date yields an empty list
+meal,photos and photo,list and optional object,each variant has url alt credit page license,First variant also appears as photo for legacy clients
+tv_meal_photos.json,dish key,array,at least three unique local JPEGs per registered dish,HTTPS page and license links
+tv_program,"agenda(today, data)",card,at most three active projects on a single slide,Next dates without upper cutoff then open backlog
+project,count and upcoming,integers,total open and number with at least one current or future date,Counts before selecting three rows
+project row,name category priority and urgency,text and integer,existing name and labels with urgency 1 to 4,Household summary without comments or description
+project row,start due and date,ISO dates or empty strings,next date or fallback date selected as date,Source dates stay available for context
+project row,status,enum,Due Starts Overdue Past start Unscheduled,Reason for chosen date or absence
+project row,assignees and days,string array and nullable number,household display names and optional positive estimate,Assignment and estimated duration
+project row,link,relative URL,/projects/<positive id>/,Open the existing project detail page
+tv_program,"make_program(today, data, rules)",array,meal project cat cactus,Core order before optional story slots
+deploy/den-tv-feed.ps1,Action,required enum,Install Verify Stop,Register and run or inspect or disable the dedicated signed-in task
+deploy/den-tv-feed.ps1,Python,optional path,Install resolves sibling pythonw.exe from supplied executable or python.exe on PATH,Station interpreter with QR dependencies
+Den TV - web stories,principal,Windows user,Interactive Limited,Publishing account needs both sibling projects and modify rights on the protected folder
+Den TV - web stories,trigger,interval,PT5M while signed in with PT2M execution limit and no overlap,Export private program.json for the Den service
+Den TV - web stories,initial run,45 second wait,Changed snapshot mtime and task completion,Report timeout if the first refresh cannot be confirmed
+Den TV - web stories,Install and Verify result,JSON,success stories updated next,Snapshot count including upcoming stories with UTC mtime and local next run
+Den TV - web stories,Stop result,no output,disable and stop only the matching task,Keep the last snapshot and its existing expiry times

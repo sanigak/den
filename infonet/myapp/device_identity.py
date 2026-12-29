@@ -4,6 +4,7 @@ import ipaddress
 import json
 import math
 from pathlib import Path
+import os
 import re
 import time
 
@@ -14,6 +15,34 @@ from django.conf import settings
 class CommentIdentity:
     author: str
     device_id: str
+
+
+# DOC: household_projects#assignments
+def household_members():
+    path = settings.DEN_DEVICE_MAP_FILE
+    try:
+        if path:
+            with Path(path).open('rb') as stream:
+                raw = stream.read(65537)
+            if len(raw) > 65536:
+                return []
+            registry = json.loads(raw)
+            names = registry.get('members')
+            if names is None:
+                names = [node['author'] for node in registry['devices']]
+        elif settings.DEN_ENV == 'development':
+            source = os.environ.get('DEN_OWNERS_FILE')
+            names = list(json.loads(Path(source).read_text(encoding='utf-8-sig')).values()) if source else ['Alex', 'Sam']
+        else:
+            return []
+        if not isinstance(names, list) or len(names) > 128 or any(
+            not isinstance(name, str) or not 1 <= len(name) <= 64 or name.strip() != name
+            or not name.isprintable() for name in names
+        ):
+            return []
+        return sorted(set(names), key=str.casefold)
+    except (OSError, ValueError, KeyError, TypeError, AttributeError):
+        return []
 
 
 def comment_identity(request):

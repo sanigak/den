@@ -1,0 +1,24 @@
+component,field,contract
+library(request),GET or HEAD /control/admin/library/,Home Control administrator only and read only
+query,section,tv or groceries or meals or recipes with tv default when configured and groceries otherwise
+query,q,Optional printable substring up to 100 characters
+query,window,Optional Den TV filter for Eligible or Expired or Upcoming
+query,page,1 through 2147483647 with 20 results per page and 404 beyond the last available page
+errors,query,400 for invalid or duplicate or unknown parameters
+archived(section query),Item,Only removed rows by removal time then ID descending with content and aisle search
+archived(section query),MealPlan,Only removed rows with name at entry and plan type and ISO calendar date search
+archived(section query),Recipe,Only removed rows with ingredients shown on expansion and name or protein search
+config,tv_library_file,Optional DEN_SECRET_FILE property mapped to DEN_TV_LIBRARY_FILE with empty default or absolute local JSON file
+tv_snapshot(filename query window),input,UTF-8 JSON array with optional BOM at most 4194304 bytes and 5000 rows
+tv_snapshot(filename query window),output,Filtered cards by descending starts_at then ID and snapshot file modification time
+tv_snapshot(filename query window),error,Generic TV notice for absent or unreadable or invalid snapshot with other sections unaffected
+bulletin(row now),id,Unique lowercase letters or digits or hyphens up to 96 characters starting with a letter or digit
+bulletin,desk,event or place or deal or health-ai or marketing or reminder
+bulletin,area,Optional printable text up to 32 characters
+bulletin,title,Required printable text up to 72 characters
+bulletin,detail,Required printable text up to 200 characters
+bulletin,notice,Required printable text up to 70 characters
+bulletin,source,Required printable source label up to 60 characters
+bulletin,checked_at and starts_at and expires_at,Offset ISO timestamps up to 40 characters with expiry later than check and start
+bulletin,window,Upcoming before start then Eligible until exclusive expiry then Expired
+bulletin,other fields,Ignored including URLs and photo metadata

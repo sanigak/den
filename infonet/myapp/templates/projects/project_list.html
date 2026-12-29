@@ -1,9 +1,9 @@
 {% extends 'base.html' %}
-{% load static %}
+{% load static l10n %}
 
 {% block title %}Household Projects - Den{% endblock %}
-{% block extra_css %}<link rel="stylesheet" href="{% static 'den/projects-project_list.css' %}?v=table-1">{% endblock %}
-{% block extra_js %}<script defer src="{% static 'den/projects-project_list.js' %}?v=table-1"></script>{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'den/column_controls.css' %}"><link rel="stylesheet" href="{% static 'den/projects-project_list.css' %}?v=table-3">{% endblock %}
+{% block extra_js %}<script defer src="{% static 'den/column_controls.js' %}"></script><script defer src="{% static 'den/projects-project_list.js' %}?v=table-3"></script>{% endblock %}
 
 {% block content %}
 <div class="projects-page">
@@ -30,20 +30,19 @@
             <a href="{% url 'household_projects' %}?status=completed"{% if status == 'completed' %} aria-current="page"{% endif %}>Completed ({{ completed_count }})</a>
             <a href="{% url 'household_projects' %}?status=all"{% if status == 'all' %} aria-current="page"{% endif %}>All</a>
         </nav>
-        <p class="small text-muted">Highest urgency first, then earliest scheduled start. Select a project for details.</p>
         {% if projects %}
+        {% include 'table_filters.html' with noun='projects' %}
+        <div class="project-table-tools">
+            <span class="small text-muted" id="project-table-status" data-table-status role="status">Click a heading to sort or its dropdown to filter.</span>
+            <button type="button" class="btn btn-link btn-sm" id="clear-column-filters" data-clear-filters hidden>Clear all filters</button>
+        </div>
         <p class="project-scroll-hint small text-muted" id="project-scroll-hint">Scroll across the table to see every column.</p>
         <div class="project-table-wrap" role="region" aria-label="Projects table" aria-describedby="project-scroll-hint" tabindex="0">
-            <table class="project-table">
+            <table class="project-table" data-column-table="projects">
                 <caption class="sr-only">{% if status == 'active' %}Active{% elif status == 'completed' %}Completed{% else %}All{% endif %} household projects</caption>
                 <thead>
                     <tr>
-                        <th scope="col">Project</th>
-                        <th scope="col">Type</th>
-                        <th scope="col">Urgency</th>
-                        <th scope="col">Scheduled start</th>
-                        <th scope="col">Estimated time</th>
-                        <th scope="col">Comments</th>
+                        {% include 'column_headers.html' with initial_sort='scheduled_start' direction='descending' %}
                     </tr>
                 </thead>
                 <tbody>
@@ -54,10 +53,15 @@
                             {% if project.is_completed %}<span class="project-tag project-completed">Completed</span>{% endif %}
                         </th>
                         <td>{{ project.get_project_type_display }}</td>
-                        <td><span class="project-tag urgency-{{ project.urgency }}">{{ project.get_urgency_display }}</span></td>
-                        <td>{% if project.scheduled_start %}<time datetime="{{ project.scheduled_start|date:'Y-m-d' }}">{{ project.scheduled_start|date:"M j, Y" }}</time>{% else %}<span class="text-muted">Not scheduled</span>{% endif %}</td>
-                        <td>{% if project.estimated_days %}{{ project.estimated_days|floatformat:"-1" }} day{% if project.estimated_days != 1 %}s{% endif %}{% else %}<span class="text-muted">Not estimated</span>{% endif %}</td>
-                        <td><a class="project-comment-link" href="{% url 'project_detail' project.pk %}#comments" aria-label="Comments for {{ project.name }} ({{ project.comment_count }})">Comments ({{ project.comment_count }})</a></td>
+                        <td data-value="{{ project.urgency }}"><span class="project-tag urgency-{{ project.urgency }}">{{ project.get_urgency_display }}</span></td>
+                        <td data-value="{{ project.scheduled_start|date:'Y-m-d' }}">{% if project.scheduled_start %}<time datetime="{{ project.scheduled_start|date:'Y-m-d' }}">{{ project.scheduled_start|date:"M j, Y" }}</time>{% else %}<span class="text-muted">Not scheduled</span>{% endif %}</td>
+                        <td data-value="{{ project.estimated_days|default_if_none:''|unlocalize }}">{% if project.estimated_days %}{{ project.estimated_days|floatformat:"-1" }} day{% if project.estimated_days != 1 %}s{% endif %}{% else %}<span class="text-muted">Not estimated</span>{% endif %}</td>
+                        <td data-value="{{ project.assignees|join:', ' }}" data-label="{{ project.assignees|join:', '|default:'Unassigned' }}">
+                            {% for member in project.assignees %}<span class="project-tag" data-option>{{ member }}</span> {% empty %}Unassigned{% endfor %}
+                        </td>
+                        <td data-value="{{ project.due_date|date:'Y-m-d' }}">{{ project.due_date|date:"M j, Y"|default:"No due date" }}</td>
+                        <td>{{ project.overdue|yesno:"Yes,No" }}</td>
+                        <td data-value="{{ project.comment_count }}"><a class="project-comment-link" href="{% url 'project_detail' project.pk %}#comments" aria-label="Comments for {{ project.name }} ({{ project.comment_count }})">Comments ({{ project.comment_count }})</a></td>
                     </tr>
                     {% endfor %}
                 </tbody>
@@ -96,8 +100,9 @@
                         <div class="form-row">
                             {% for field in form %}
                             <div class="form-group {% if field.name == 'name' or field.name == 'description' %}col-12{% else %}col-sm-6{% endif %}">
-                                <label for="{{ field.id_for_label }}">{{ field.label }}</label>
-                                {{ field }}
+                                {% if field.name == 'assignees' %}
+                                <fieldset><legend class="assignee-legend">Assignees</legend>{{ field }}</fieldset>
+                                {% else %}<label for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}{% endif %}
                                 {% if field.help_text %}<small id="{{ field.auto_id }}_helptext" class="form-text text-muted">{{ field.help_text }}</small>{% endif %}
                                 {{ field.errors }}
                             </div>

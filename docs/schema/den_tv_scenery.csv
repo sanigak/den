@@ -1,0 +1,9 @@
+component,field,type,constraints,meaning
+myapp/tv_scenery.json,root,array,109 distinct park units with unique photos,Local scenery catalog
+scenery,title,text,1 to 48 characters,Destination with geographic context
+scenery,detail,text,1 to 120 characters,Short observation or fact about the image and park
+scenery,photo,object,Required,Local photograph and original credit
+photo,url,path,/static/den/tv/scenery/<park code>.jpg,Same-origin JPEG named with the NPS unit code
+photo,alt,text,Plain descriptive text,Description of the pictured subject
+photo,credit,text,NPS credit up to 75 characters,Name or permit where supplied
+photo,page,URL,HTTPS www.nps.gov/<park code>/index.htm,Original park gallery and information

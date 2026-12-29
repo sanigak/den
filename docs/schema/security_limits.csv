@@ -9,23 +9,31 @@ Recipe name,200,characters,Form error
 Recipe ingredients,200,nonempty lines,Form error
 Recipe ingredient line,500,characters,Form error
 Recipe ingredient input,32768,UTF-8 bytes,Form error
-Shopping records,2000,rows,400 without partial write
+Active shopping records,2000,active rows,400 without partial write; archived rows do not count
 Project records,2000,rows,400 without partial write
-Recipe records,500,rows,400 without partial write
+Active recipes,500,active rows,400 without partial write; archived recipes do not count
 Planner dates,1900-01-01 through 2100-12-31,inclusive dates,400 without mutation
 Planner generation and shopping range,365,inclusive days,400 without mutation
+Planner clear range,1900-01-01 through 2100-12-31,ordered inclusive endpoints,400 without mutation for invalid range
 Global POST budget,60,per UTC-aligned minute,429 with Retry-After
+Home listeners,32,enrolled rows,400 on adding beyond limit
+Home scenes,24,custom scenes,400 on adding beyond limit
+Home routines,32,rules,400 on adding beyond limit
+Home command queue,8,pending commands,Busy status without issuing a new command
+Home activity,1000,completed records,Prune oldest and expired records
 Planner generation and shifts,6,per UTC-aligned minute,429 with Retry-After
-AI attempts,20,per UTC day,429 with Retry-After
-AI concurrency,1,worker,429 with Retry-After
+AI attempts,20,per UTC day,Keep unmatched groceries in Other
+AI concurrency,1,worker,Keep unmatched groceries in Other
 AI lease recovery,35,seconds,Expired lease can be replaced
-AI parent deadline,30,seconds,Kill worker and return plain download
-AI transport timeout,25,seconds,Plain download
-AI retries,0,retries,Plain download
-AI input and output,32768,UTF-8 bytes,413 input or plain fallback output
+AI parent deadline,30,seconds,Kill worker and keep unmatched groceries in Other
+AI transport timeout,25,seconds,Keep unmatched groceries in Other
+AI retries,0,retries,Keep unmatched groceries in Other
+Shopping PDF and text exports,2000,active rows,Bounded by active shopping capacity and item length
+AI input and output,32768,UTF-8 bytes,Skip oversized classification and keep Other
+AI batch,15,distinct unmatched names,Split larger imports across calls within the daily budget
 AI output tokens,1024,tokens,Provider token cap
-AI provider response,131072,decoded HTTP bytes,Plain fallback before parsing oversized JSON
-AI provider fallback,0,alternate providers,Plain download if pinned route fails
+AI provider response,131072,decoded HTTP bytes,Reject oversized response before JSON parsing and keep Other
+AI provider fallback,0,alternate providers,Keep Other if pinned route fails
 Project comment body,4000,characters,400 with preserved draft
 Project comments,200,per project,400 without partial write
 Household comments,10000,total rows,400 without partial write
@@ -34,3 +42,15 @@ Device identity map,65536,bytes,Disable comment posting
 Mapped devices,64,nodes,Reject invalid map
 Device map lifetime,300,seconds,403 for comments until refreshed
 Device map refresh,60,seconds,Protected SYSTEM scheduled task; stale map fails closed
+Workout sessions,5000,per athlete,400 at capacity without removing history
+Active workout,1,per athlete,Resume the current session
+Workout duration,30 to 180,minutes in steps of 30,Default 90 and reject unsupported preview or start values
+Planned lifts,3 to 13,per workout,Reject active slot numbers outside the saved list
+Working sets,8,per lift in a session,400 without mutation
+Weight,0 to 2000,pounds in half-pound steps,400 without mutation
+Reps,1 to 100,per set,Blank or omitted new count uses stored target and invalid input returns 400
+Workout planning and records,5000,sessions per athlete,Use full completed history within the session limit
+Workout history,10,sessions per page,Paginate newest first
+Workout progress,8,recent appearances per lift,Search across all completed workouts
+Estimated 1RM,15,reps per positive-weight set,Longer sets still count toward rep records
+Estimated 1RM trend,8,qualifying sessions per lift,Include the active workout only in its summary

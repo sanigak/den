@@ -1,0 +1,25 @@
+interface,field,type,constraints,meaning
+launcher,Den Output.cmd,manual Windows session,Choice 1 chimes or 2 TV or 3 both plus YES,No startup and Ctrl+C stops requests
+launcher,Try Den Bigboard.cmd,manual Windows preview,Sibling den-tv station with --demo --port 0 --open,Open synthetic rotation on an assigned loopback port and leave display selection to Windows
+Try Den Bigboard.cmd,exit status,integer,Missing station or directory returns 1 otherwise forwards Python status,Pause on missing station or failed launch
+configuration,deploy/live-url.txt,private URL,Validated lowercase .ts.net HTTPS origin using den_agent.private_origin,Only remote destination
+GET /control/output/,csrfToken,string,64 alphanumeric token characters plus matching csrftoken cookie,New request headers per form
+GET /control/output/,scopes,array,Distinct speaker or tv_output and includes all local selections,Reject if permission missing
+POST /control/output/,action=poll,form,Every eight seconds with speaker=1 or tv_output=1 or both,No unselected capability
+poll response,ok,boolean,Exactly true,Require JSON object with only ok and command
+poll response,command,object or null,Exact event and output and cue keys,One action per claim and no retries
+command,event,integer,Positive signed 64 bit and exceeding prior session high water mark,Receipt identifier never logged
+command,output,string,speaker or tv_output selected locally,No unselected actions
+command,cue,string,welcome or soft or bell for speaker and resume for tv_output,No external files or URLs
+POST /control/output/,action=ack,form,event and result played or resumed or failed,One attempt after action
+ack response,ok,boolean,Exactly true and no other fields,Receipt accepted
+delivery,timeout,seconds,Four per socket operation and drop poll over ten seconds,No replay after lost response
+chime,cue,bytes,Named speaker cue only,In-memory mono WAV 22050 Hz signed 16-bit
+LocalTV,resume,method,No arguments and fixed sibling station.py only,Resume existing player or open fixed local home page
+LocalTV,close,method,No arguments,Stop only helper-created station on exit
+GET /api/player,X-Den-Player=status,loopback,127.0.0.1 on port 8765 only and at most 256 bytes,Expect player den-tv-v1 and boolean active and receipt string
+local signal,resume.txt,private file,LOCALAPPDATA/Den/TV and exactly 32 lowercase hexadecimal characters valid five seconds,Require matching player receipt
+Receiver,once,method,Construct with origin and enabled scopes,Poll once and acknowledge any completed action
+Receiver,watch,method,Until Ctrl+C or refusal or invalid reply,Retry only with new polls on transient errors
+diagnostics,output.log,rotating DEBUG file,LOCALAPPDATA/Den/Logs 1 MiB plus three backups,Stages and timings and outcomes without raw identifiers
+diagnostics,X-Den-Trace,optional response header,Exactly one 12-character lowercase hexadecimal string,Link each output GET and POST with server diagnostics

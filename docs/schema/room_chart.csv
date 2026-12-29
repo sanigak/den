@@ -1,0 +1,12 @@
+interface,field,type,constraints,meaning
+render,title,string,Printable nonempty plain text,Report heading
+render,summary,list of strings,Printable nonempty sentences or empty list,Displayed observations
+render,series,list of dictionaries,One or more panels with exactly four keys,Separate interactive timelines
+panel,title,string,Printable nonempty plain text,Panel heading
+panel,note,string,Printable text or empty string,Optional description in required field
+panel,start,string,Naive local ISO YYYY-MM-DDTHH:MM:SS with valid end,Start of first minute
+panel,minutes,list,1 to 1440 consecutive values,One minute per value in time order
+minute,value,integer or null,0 through 60 inclusive or None,Active seconds or missing minute
+panel,active share,percentage,One decimal place or unavailable,Active seconds divided by sixty times observed minutes
+render,result,string,Self-contained local HTML encoded as UTF-8 by caller,Hash-restricted page with no audio or network access
+render,error,ValueError,Invalid shape or contents,No partial report

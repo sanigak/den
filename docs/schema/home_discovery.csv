@@ -1,0 +1,12 @@
+component,field,type,constraints,meaning
+GET or HEAD /control/admin/lights/,discovery,HTML,Production Hue Bridge and approved admin,Fresh read-only inventory with current Den selections
+POST /control/admin/lights/,action,form,Single add or remove with CSRF,Add from a fresh connected inventory or remove an additional Den selection
+POST /control/admin/lights/,key,form,Single hue_ plus 28 lowercase hexadecimal digits,Opaque choice for one light on the current static controller
+HomeHueLight,key,text,Primary key of length 32,Stable slug derived from binding and light UUID
+HomeHueLight,identifier,text,Canonical lowercase light UUID unique per binding,Private v2 resource used by the paired Bridge
+HomeHueLight,binding,text,64 lowercase hexadecimal digits,Static controller identity excluding credentials
+HomeLight,name and room,text,Printable names up to 48 and 40 characters,Initial labels copied from Hue and editable in Den
+extra_lights(),result,dict,Current Hue binding only and at most 32 total lights with fixed selections,Map additional Den keys to resource identifiers
+_add,validation,transaction,Connected light absent from selected keys and IDs with capacity remaining,Insert mapping and label and record a saved event
+_remove,validation,transaction,Active additional selection with no current scene reference or pending commands,Delete mapping and label and record a saved event
+discovery,errors,HTTP,400 invalid selection or conflict and 403 denied and 404 no Bridge and 503 scan failure,No light commands or credential details

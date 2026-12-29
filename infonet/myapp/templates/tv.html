@@ -1,0 +1,55 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#081427">
+    <title>Den TV · Household channel</title>
+    <link rel="icon" href="{% static 'images/favicon.ico' %}">
+    <link rel="stylesheet" href="{% static 'den/tv.css' %}?v=3">
+    <script defer src="{% static 'den/tv.js' %}?v=3"></script>
+</head>
+<body data-program="{% url 'tv_program' %}" data-library="{% url 'tv_library' %}" data-art="{% static 'den/tv/' %}">
+    <header class="mast">
+        <a class="back" href="{% url 'index' %}" aria-label="Back to Den">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>
+            <span>Back to Den</span>
+        </a>
+        <div class="station" aria-label="Den TV"><strong>DEN</strong><i>TV</i></div>
+        <span id="status" role="status">Connecting</span>
+        <div class="clock"><span id="today"></span><time id="clock"></time></div>
+    </header>
+    <main id="stage" aria-label="Current slide" tabindex="0">
+        <article id="slide" class="opening"><h1>Tuning in</h1>
+            <noscript>Enable JavaScript to watch Den TV.</noscript>
+        </article>
+    </main>
+    <footer>
+        <div class="up-next"><small>Up next</small><b id="next-title">Station rundown</b></div>
+        <div class="transport" role="group" aria-label="Playback on this screen">
+            <button id="live" type="button" aria-pressed="true" aria-keyshortcuts="L" title="Return to the household program (L)" disabled>Live</button>
+            <button id="prev" type="button" aria-label="Previous slide" aria-keyshortcuts="ArrowLeft" title="Previous slide (←)" disabled>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5v14m12-14L9 12l9 7z"/></svg>
+            </button>
+            <button id="pause" type="button" aria-label="Pause slideshow" aria-keyshortcuts="Space" title="Pause slideshow (Space)" disabled>
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path class="pause-symbol" d="M8 5v14m8-14v14"/>
+                    <path class="play-symbol" d="M7 4v16l12-8z"/>
+                </svg>
+            </button>
+            <button id="next" type="button" aria-label="Next slide" aria-keyshortcuts="ArrowRight" title="Next slide (→)" disabled>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 5v14M6 5l9 7-9 7z"/></svg>
+            </button>
+            <button id="full" type="button" aria-label="Enter full screen" aria-keyshortcuts="F" title="Enter full screen (F)">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path class="expand" d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/>
+                    <path class="shrink" d="M4 9h5V4m6 0v5h5m0 6h-5v5m-6 0v-5H4"/>
+                </svg>
+            </button>
+        </div>
+        <div id="segments" role="img" aria-label="Running order"></div>
+    </footer>
+    <div id="message" role="status"></div>
+</body>
+</html>

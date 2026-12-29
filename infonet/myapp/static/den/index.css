@@ -26,6 +26,38 @@
     margin: 0 auto;
 }
 
+/* DOC: responsive_layout#shared-layout */
+.home-tv {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: .75rem;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    padding: .75rem 1.5rem;
+    color: var(--den-text);
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+
+.home-tv:hover, .home-tv:focus-visible {
+    color: var(--den-text);
+    text-decoration: none;
+    box-shadow: 0 4px 16px rgba(74, 64, 64, .12);
+}
+
+.home-tv-icon {
+    font-size: 2rem;
+    line-height: 1;
+}
+
+.home-tv-action {
+    padding: .5rem 1rem;
+    border-radius: 10px;
+    background: #f9e6dd;
+    color: #814230;
+    font-size: 1rem;
+}
+
 .feature-card {
     padding: 2rem 1.5rem;
     width: 100%;
@@ -96,6 +128,16 @@
     .hero .lead {
         font-size: 1rem;
     }
+
+    .home-tv {
+        gap: .55rem;
+        margin-bottom: .75rem;
+        padding: .6rem .75rem;
+        border-radius: 12px;
+        font-size: 1.05rem;
+    }
+
+    .home-tv-icon { font-size: 1.65rem; }
 
     .home-feature-grid {
         display: grid;

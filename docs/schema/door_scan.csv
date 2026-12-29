@@ -1,0 +1,44 @@
+interface,field,type,constraints,meaning
+scan,root,path,Absolute local archive directory without UNC prefix,Parent of daily recorder folders
+scan,start and end,datetime,Increasing naive local timestamps up to eight days apart,Inclusive start and exclusive end
+scan,workers,integer,1 through 8 with default 4,Maximum thread pool size
+scan,result,iterator,One measure result per intersecting indexed chunk in index order,No rows for gaps
+scan,errors,ValueError,Invalid range or folder or worker count or overlapping spans or missing FFmpeg,Scan cannot proceed
+decode,chunk,Chunk,Regular .ogg file without links or junctions and 1 through 16777216 bytes and duration above zero through 600 seconds,Whole completed local recording
+decode,executable,path or null,Optional FFmpeg executable otherwise found on search path,Decoder uses first audio stream with file input protocol
+decode,result,NumPy array,One-dimensional little-endian signed int16 mono at 8000 Hz,In-memory private samples
+decode,limits,seconds,60 second process timeout and duration cap of declared length plus 2 seconds,Reject decoded duration differing from declaration by more than 1.01 seconds
+measure,chunk and start and end,Chunk and datetimes,Intersecting chunk and selected range,Clip decoded samples at nearest sample boundaries
+measure success,start,ISO datetime,Later of requested start and chunk start,Local origin for peak offsets
+measure success,seconds,number,Clipped sample count divided by 8000,Includes incomplete last frame
+measure success,median,number,One decimal place or -100 for fewer than 16 frames,Median frame level in digital dB
+measure success,p99,number,One decimal place or -100 for fewer than 16 frames,99th percentile of frame levels in digital dB
+measure success,peaks,array,Zero or more ordered impact records,Local candidate measurements
+measure failure,start,ISO datetime,Original chunk start,Unclipped local time of failed chunk
+measure failure,error,string,unreadable,Decode validation or operating system or subprocess failure
+impacts,samples,NumPy array,Mono PCM16 at 8000 Hz in consecutive 160-sample frames,Ignore incomplete tail for analysis
+impacts,result,tuple,Peak list then median and p99,Empty list and two -100 sentinels below 16 frames
+impact,record,array,23 numbers rounded to four decimals,Positions below are zero-based with inclusive ranges
+impact,0 offset,seconds,Peak frame index plus 0.5 divided by 50,Relative center time from clipped start
+impact,1 level,dB,At least -48 and maximal within offsets -3 through +3 and above previous frame,Peak frame digital level
+impact,2 rise,dB,At least 9,Peak minus median at offsets -25 through -4
+impact,3 attack,dB,At least 9,Peak minus minimum at offsets -5 through -2
+impact,4 decay,dB,At least 3,Peak minus median at offsets +6 through +20
+impact,5 band 1,number,0 through 1 for bins 1 through 2,Square root of energy share at 50 through 100 Hz
+impact,6 band 2,number,0 through 1 for bins 3 through 5,Square root of energy share at 150 through 250 Hz
+impact,7 band 3,number,0 through 1 for bins 6 through 9,Square root of energy share at 300 through 450 Hz
+impact,8 band 4,number,0 through 1 for bins 10 through 15,Square root of energy share at 500 through 750 Hz
+impact,9 band 5,number,0 through 1 for bins 16 through 23,Square root of energy share at 800 through 1150 Hz
+impact,10 band 6,number,0 through 1 for bins 24 through 35,Square root of energy share at 1200 through 1750 Hz
+impact,11 band 7,number,0 through 1 for bins 36 through 51,Square root of energy share at 1800 through 2550 Hz
+impact,12 band 8,number,0 through 1 for bins 52 through 80,Square root of energy share at 2600 through 4000 Hz
+impact,13 envelope 1,number,-1 through 1 for frame offsets -50 through -26,Window maximum minus peak in dB divided by 40 and clipped
+impact,14 envelope 2,number,-1 through 1 for frame offsets -25 through -11,Window maximum minus peak in dB divided by 40 and clipped
+impact,15 envelope 3,number,-1 through 1 for frame offsets -10 through -4,Window maximum minus peak in dB divided by 40 and clipped
+impact,16 envelope 4,number,-1 through 1 for frame offsets -3 through -2,Window maximum minus peak in dB divided by 40 and clipped
+impact,17 envelope 5,number,-1 through 1 for frame offset -1,Window maximum minus peak in dB divided by 40 and clipped
+impact,18 envelope 6,number,-1 through 1 for frame offset +1,Window maximum minus peak in dB divided by 40 and clipped
+impact,19 envelope 7,number,-1 through 1 for frame offsets +2 through +4,Window maximum minus peak in dB divided by 40 and clipped
+impact,20 envelope 8,number,-1 through 1 for frame offsets +5 through +9,Window maximum minus peak in dB divided by 40 and clipped
+impact,21 envelope 9,number,-1 through 1 for frame offsets +10 through +19,Window maximum minus peak in dB divided by 40 and clipped
+impact,22 envelope 10,number,-1 through 1 for frame offsets +20 through +34,Window maximum minus peak in dB divided by 40 and clipped

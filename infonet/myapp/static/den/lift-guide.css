@@ -1,0 +1,37 @@
+/* DOC: workouts#form-guides */
+.gym a.form-link, .gym-plan a.form-plan strong {
+    color: #095cb5;
+    text-decoration: underline;
+    text-decoration-thickness: .065em;
+    text-underline-offset: .14em;
+}
+.gym a.form-link:hover, .gym-plan a.form-plan:hover strong { color: #043e80; }
+.gym-plan a.form-plan { display: block; text-align: left; text-decoration: none; }
+.gym-plan .form-hint { font-size: .84rem; color: var(--leaf); margin-top: .4rem; }
+.form-page { max-width: 900px; padding-bottom: 1rem; }
+.form-page h1:focus { outline: 0; }
+.form-page .form-meta { color: var(--leaf); font-weight: 700; margin: .3rem 0 1rem; }
+.form-columns { display: grid; grid-template-columns: 1.1fr 1fr; align-items: start; gap: 1.2rem; margin-bottom: 1rem; }
+.form-page .form-demo { padding: .85rem; min-width: 0; background: #e9f3ee; border-color: #cfdfd5; }
+.form-views { display: grid; grid-template-columns: 1fr 1fr; padding: .2rem; gap: .25rem; border-radius: 14px; background: #d6e7df; }
+.form-page button { color: var(--pine); border-radius: 11px; min-width: 44px; }
+.form-views [aria-pressed=true], .form-controls [aria-pressed=true] { background: white; box-shadow: 0 2px 4px #2e504918; }
+.form-demo canvas { width: 100%; height: auto; display: block; }
+.form-controls { display: flex; align-items: center; gap: .65rem; }
+.form-controls input { accent-color: var(--leaf); min-width: 0; flex: 1; cursor: pointer; height: 44px; margin: 0; }
+.form-controls button:first-child { min-width: 4.5rem; color: white; background: var(--pine); }
+.form-controls button:last-child { border: 1px solid #a9c5bc; }
+.form-page .form-demo small { text-align: center; color: #45655b; font-size: .8rem; margin-top: .55rem; }
+.form-steps h2 { font-size: 1.05rem; color: var(--pine); font-weight: 800; margin-bottom: .3rem; }
+.form-steps p { line-height: 1.45; }
+.form-steps p + h2 { margin-top: 1rem; }
+.form-tip { margin: 1rem 0 .25rem; padding: .9rem; background: #fff2db; border-radius: 12px; }
+.form-tip h2 { color: #894c13; }
+.form-source { text-decoration: underline; }
+.form-page [hidden], .gym[hidden] { display: none !important; }
+@media (max-width: 820px) {
+    .form-page { max-width: 540px; }
+    .form-columns { grid-template-columns: minmax(0, 1fr); gap: .85rem; }
+    .form-page .form-meta { margin-bottom: .7rem; }
+    .form-page .form-demo { padding: .7rem; }
+}

@@ -1,0 +1,21 @@
+interface,field,type,limits,behavior
+HomeAssistant(config),config,object,Only origin token lights scenes sensors,Production secret file home_assistant object with at least one home administrator configured separately
+config,origin,URL,HTTP or HTTPS and 127.0.0.1 or RFC 1918 IPv4 and explicit port 1 to 65535,No paths credentials DNS names queries fragments or redirects
+config,token,string,1 to 4096 ASCII letters digits dot underscore tilde or hyphen,Sent only in the Authorization header
+config,lights,object,0 to 32 entries,Key to light entity ID
+config,scenes,object,0 to 32 entries,Key to scene entity ID
+config,sensors,object,0 to 16 entries,Key to binary_sensor or person or device_tracker entity ID or sun.sun
+map,key,string,1 to 32 characters starting with a lowercase ASCII letter,Lowercase ASCII letters digits underscores and hyphens
+map,entity_id,string,At most 255 characters including domain dot and object ID,Object ID uses lowercase ASCII letters digits and underscores
+set_light(key on brightness),on,boolean,Required,POST /api/services/light/turn_on or /api/services/light/turn_off
+set_light(key on brightness),brightness,integer,Optional 1 to 100 only for on,Sent as brightness_pct
+activate_scene(key),key,string,Configured scene only,POST /api/services/scene/turn_on
+read_light(key),on,boolean,State on or off,GET /api/states/<entity_id>
+read_light(key),brightness,integer or null,Round 1 to 255 to nearest percent with minimum 1,Null for off or zero or absent brightness
+read_sensor(key),binary_sensor,boolean,State on or off,True when on
+read_sensor(key),person or device_tracker,boolean,Known state other than unavailable,True for home and false for not_home or another zone
+read_sensor(key),sun.sun,boolean,State below_horizon or above_horizon,True below the horizon
+transport,timeout,seconds,3 per socket operation,No retries
+transport,response,UTF-8 JSON,HTTP 200 and application/json up to 131072 bytes,Expected entity object for reads and list for commands
+errors,configuration,ValueError,Invalid or unsupported fields,Reject configuration before network access
+errors,operation,HomeAssistantError,Invalid key or command or unavailable state or failed request,Fixed error without addresses tokens or response data

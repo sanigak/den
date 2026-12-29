@@ -1,0 +1,384 @@
+{
+  "barbacoa": [
+    {
+      "url": "/static/den/tv/meals/barbacoa-1.jpg",
+      "alt": "Burrito bowl with black beans, guacamole, shredded cheese and sour cream",
+      "credit": "Nourishment DECODED · Pexels",
+      "page": "https://www.pexels.com/photo/meal-in-bowl-10696501/",
+      "license": "https://www.pexels.com/license/"
+    },
+    {
+      "url": "/static/den/tv/meals/barbacoa-2.jpg",
+      "alt": "Chipotle chicken and barbacoa bowl with guacamole",
+      "credit": "Bremps · CC BY-SA 4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:ChipotleBurritoBowl.jpg",
+      "license": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    {
+      "url": "/static/den/tv/meals/barbacoa-3.jpg",
+      "alt": "Tex-Mex bowl with cheese, cilantro and tortilla chips",
+      "credit": "Nourishment DECODED · Pexels",
+      "page": "https://www.pexels.com/photo/bowl-with-a-dish-and-tortilla-10497788/",
+      "license": "https://www.pexels.com/license/"
+    }
+  ],
+  "bulgogi": [
+    {
+      "url": "/static/den/tv/meals/bulgogi-1.jpg",
+      "alt": "Bulgogi over rice, topped with shredded carrots and greens",
+      "credit": "Luis Becerra Fotógrafo · Pexels",
+      "page": "https://www.pexels.com/photo/top-view-of-a-bulgogi-beef-bowl-5774000/",
+      "license": "https://www.pexels.com/license/"
+    },
+    {
+      "url": "/static/den/tv/meals/bulgogi-2.jpg",
+      "alt": "Bulgogi with peppers and scallions beside rice and a fried egg",
+      "credit": "Chloe Lim · CC BY 2.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Korean_marinated_beef_-Bulgogi-_(8634652350).jpg",
+      "license": "https://creativecommons.org/licenses/by/2.0/"
+    },
+    {
+      "url": "/static/den/tv/meals/bulgogi-3.jpg",
+      "alt": "Korean marinated beef with greens and a side of steamed rice",
+      "credit": "Andy Li · CC0",
+      "page": "https://commons.wikimedia.org/wiki/File:Bulgogi_(Marinated_beef._Served_with_rice)_-_Kogi_2023-09-11.jpg",
+      "license": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
+  ],
+  "chicken-bowl": [
+    {
+      "url": "/static/den/tv/meals/chicken-bowl-1.jpg",
+      "alt": "Chicken burrito bowl with rice, black beans, peppers and lime",
+      "credit": "Andrew Relf · Unsplash",
+      "page": "https://unsplash.com/photos/a-plate-of-food-iku1zhSNRU8",
+      "license": "https://unsplash.com/license"
+    },
+    {
+      "url": "/static/den/tv/meals/chicken-bowl-2.jpg",
+      "alt": "Chicken bowl with avocado, black beans and salsa",
+      "credit": "Raphael Loquellano · Pexels",
+      "page": "https://www.pexels.com/photo/close-up-of-salad-16123122/",
+      "license": "https://www.pexels.com/license/"
+    },
+    {
+      "url": "/static/den/tv/meals/chicken-bowl-3.jpg",
+      "alt": "Grilled chicken with black beans, corn and fresh salsa",
+      "credit": "AnaCristina Smith · Unsplash",
+      "page": "https://unsplash.com/photos/a-plate-of-chicken-black-beans-corn-and-salsa-cIXQYJ8V0Gw",
+      "license": "https://unsplash.com/license"
+    }
+  ],
+  "chicken-parm": [
+    {
+      "url": "/static/den/tv/meals/chicken-parm-1.jpg",
+      "alt": "Chicken parmigiana covered in grated cheese",
+      "credit": "Reynaldo Yodia · Pexels",
+      "page": "https://www.pexels.com/photo/chicken-parmigiana-13443376/",
+      "license": "https://www.pexels.com/license/"
+    },
+    {
+      "url": "/static/den/tv/meals/chicken-parm-2.jpg",
+      "alt": "Chicken Parmesan with tomato sauce and melted cheese",
+      "credit": "Zak H · Pexels",
+      "page": "https://www.pexels.com/photo/delicious-italian-chicken-parmesan-dish-on-plate-36872654/",
+      "license": "https://www.pexels.com/license/"
+    },
+    {
+      "url": "/static/den/tv/meals/chicken-parm-3.jpg",
+      "alt": "Breaded chicken Parmesan with basil",
+      "credit": "Alejandro Calcaterra · Pexels",
+      "page": "https://www.pexels.com/photo/delicious-chicken-parmesan-with-fresh-basil-37387409/",
+      "license": "https://www.pexels.com/license/"
+    }
+  ],
+  "chili": [
+    {
+      "url": "/static/den/tv/meals/chili-1.jpg",
+      "alt": "Chili con carne with beans, beef and fresh herbs",
+      "credit": "RitaE · Pixabay",
+      "page": "https://pixabay.com/photos/chili-minced-meat-beans-lunch-5984283/",
+      "license": "https://pixabay.com/service/license-summary/"
+    },
+    {
+      "url": "/static/den/tv/meals/chili-2.jpg",
+      "alt": "Bowl of chili with minced meat, beans and corn",
+      "credit": "kalhh · CC0",
+      "page": "https://pixabay.com/photos/chili-con-carne-key-plate-meal-325587/",
+      "license": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "url": "/static/den/tv/meals/chili-3.jpg",
+      "alt": "Chili con carne with tomatoes, cheese and crackers",
+      "credit": "mccartyv · Pixabay",
+      "page": "https://pixabay.com/photos/chili-con-carne-chili-recipe-448364/",
+      "license": "https://pixabay.com/service/license-summary/"
+    }
+  ],
+  "fish-soup": [
+    {
+      "url": "/static/den/tv/meals/fish-soup-1.jpg",
+      "alt": "Folded fish cakes on skewers in broth with radish and red chili",
+      "credit": "Chloe Lim · CC BY 2.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Eomuk-tang.jpg",
+      "license": "https://creativecommons.org/licenses/by/2.0/"
+    },
+    {
+      "url": "/static/den/tv/meals/fish-soup-2.jpg",
+      "alt": "Korean fish cake soup with scallions and kimchi alongside",
+      "credit": "Theodore Nguyen · Pexels",
+      "page": "https://www.pexels.com/photo/delicious-korean-fish-cake-soup-with-kimchi-32196402/",
+      "license": "https://www.pexels.com/license/"
+    },
+    {
+      "url": "/static/den/tv/meals/fish-soup-3.jpg",
+      "alt": "Korean fish cake soup with sliced scallions in a black bowl",
+      "credit": "bigtorica · CC0",
+      "page": "https://commons.wikimedia.org/wiki/File:Eomuk-tang_2.jpg",
+      "license": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
+  ],
+  "pulled-chicken": [
+    {
+      "url": "/static/den/tv/meals/chicken.jpg",
+      "alt": "Pulled chicken sandwich",
+      "page": "https://commons.wikimedia.org/wiki/File:Pulled_Chicken_Sandwich_with_coleslaw,_Mission_BBQ,_Jacksonville.jpg",
+      "credit": "Michael Rivera · CC BY 4.0",
+      "license": "https://creativecommons.org/licenses/by/4.0"
+    },
+    {
+      "url": "/static/den/tv/meals/pulled-chicken-1.jpg",
+      "alt": "Pulled chicken in a bun with lettuce and tomato",
+      "credit": "Anil Sharma · Pexels",
+      "page": "https://www.pexels.com/photo/delicious-pulled-chicken-burger-with-fresh-vegetables-30622041/",
+      "license": "https://www.pexels.com/license/"
+    },
+    {
+      "url": "/static/den/tv/meals/pulled-chicken-2.jpg",
+      "alt": "Shredded chicken with herbs and chili on a plate",
+      "credit": "Raditya Amoret · Pexels",
+      "page": "https://www.pexels.com/photo/indonesian-shredded-chicken-dish-close-up-37052506/",
+      "license": "https://www.pexels.com/license/"
+    }
+  ],
+  "pulled-pork": [
+    {
+      "url": "/static/den/tv/meals/pulled-pork-1.jpg",
+      "alt": "A pulled pork sandwich with lettuce and tomato",
+      "credit": "Kim Dufresne · Unsplash",
+      "page": "https://unsplash.com/photos/a-close-up-of-a-sandwich-on-a-table-lV8j4EGLrsM",
+      "license": "https://unsplash.com/license"
+    },
+    {
+      "url": "/static/den/tv/meals/pulled-pork-2.jpg",
+      "alt": "Pulled pork and slaw on a toasted roll",
+      "credit": "Nobleseed · Pexels",
+      "page": "https://www.pexels.com/photo/delicious-pulled-pork-sandwich-with-coleslaw-34495401/",
+      "license": "https://www.pexels.com/license/"
+    },
+    {
+      "url": "/static/den/tv/meals/pulled-pork-3.jpg",
+      "alt": "A saucy pulled pork sandwich in brown paper",
+      "credit": "Valeria Boltneva · Pexels",
+      "page": "https://www.pexels.com/photo/a-pulled-pork-sandwich-on-a-wooden-table-27668708/",
+      "license": "https://www.pexels.com/license/"
+    }
+  ],
+  "ribs": [
+    {
+      "url": "/static/den/tv/meals/ribs-1.jpg",
+      "alt": "Glazed barbecue ribs smoking on a grill",
+      "credit": "Brian Wegman · Unsplash",
+      "page": "https://unsplash.com/photos/a-rack-of-ribs-cooking-on-a-grill-QtLYiB6P-KM",
+      "license": "https://unsplash.com/license"
+    },
+    {
+      "url": "/static/den/tv/meals/ribs-2.jpg",
+      "alt": "A stack of barbecue ribs on checkered paper",
+      "credit": "nobleseed · Unsplash",
+      "page": "https://unsplash.com/photos/stack-of-barbecued-ribs-with-pickles-and-coleslaw-oND5KB8Kq80",
+      "license": "https://unsplash.com/license"
+    },
+    {
+      "url": "/static/den/tv/meals/ribs-3.jpg",
+      "alt": "Brushing sauce onto ribs in a smoker",
+      "credit": "Z Grills Australia · Unsplash",
+      "page": "https://unsplash.com/photos/person-holding-knife-slicing-meat-on-black-grill-pZyDC7BVN7s",
+      "license": "https://unsplash.com/license"
+    }
+  ],
+  "shrimp-pasta": [
+    {
+      "url": "/static/den/tv/meals/shrimp-pasta-1.jpg",
+      "alt": "Spaghetti with shrimp and cherry tomatoes",
+      "credit": "Polina Tankilevitch · Pexels",
+      "page": "https://www.pexels.com/photo/pasta-with-shrimp-on-white-ceramic-plate-4518839/",
+      "license": "https://www.pexels.com/license/"
+    },
+    {
+      "url": "/static/den/tv/meals/shrimp-pasta-2.jpg",
+      "alt": "Shrimp and pasta on a black plate",
+      "credit": "joe boshra · Unsplash",
+      "page": "https://unsplash.com/photos/shrimp-pasta-dish-with-garnish-on-black-plate-zPtbexRi9xo",
+      "license": "https://unsplash.com/license"
+    },
+    {
+      "url": "/static/den/tv/meals/shrimp-pasta-3.jpg",
+      "alt": "Shrimp linguine and tomatoes at a restaurant in Rome",
+      "credit": "Gabriella Clare Marino · Unsplash",
+      "page": "https://unsplash.com/photos/a-plate-of-pasta-with-shrimp-and-tomatoes-zW65PndoBC0",
+      "license": "https://unsplash.com/license"
+    }
+  ],
+  "spicy-chicken": [
+    {
+      "url": "/static/den/tv/meals/spicy-chicken-1.jpg",
+      "alt": "Dak-galbi with spicy chicken, sliced cabbage and green peppers",
+      "credit": "Nagyman · CC BY-SA 2.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Dakgalbi.jpg",
+      "license": "https://creativecommons.org/licenses/by-sa/2.0/"
+    },
+    {
+      "url": "/static/den/tv/meals/spicy-chicken-2.jpg",
+      "alt": "Steaming pan of spicy Korean chicken with vegetables",
+      "credit": "Hye-youngJung · CC0",
+      "page": "https://commons.wikimedia.org/wiki/File:Dak-galbi.jpg",
+      "license": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "url": "/static/den/tv/meals/spicy-chicken-3.jpg",
+      "alt": "Rice cakes being added to a pan of spicy chicken and cabbage",
+      "credit": "Lisa Risager · CC BY-SA 2.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Dak-galbi_1.jpg",
+      "license": "https://creativecommons.org/licenses/by-sa/2.0/"
+    }
+  ],
+  "spicy-pork": [
+    {
+      "url": "/static/den/tv/meals/spicy-pork-1.jpg",
+      "alt": "Sizzling Korean pork with onions, sesame and shredded scallions",
+      "credit": "대경라이프 · CC BY-SA 4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Jeyuk-bokkeum_4.jpg",
+      "license": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    {
+      "url": "/static/den/tv/meals/spicy-pork-2.jpg",
+      "alt": "Korean stir-fried pork and onions in red pepper sauce",
+      "credit": "Theodore Nguyen · Pexels",
+      "page": "https://www.pexels.com/photo/delicious-korean-stir-fried-pork-dish-32087659/",
+      "license": "https://www.pexels.com/license/"
+    },
+    {
+      "url": "/static/den/tv/meals/spicy-pork-3.jpg",
+      "alt": "Spicy stir-fried pork with soft onions and sliced scallions",
+      "credit": "왜관아줌마 · CC BY 4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Jeyuk-bokkeum.jpg",
+      "license": "https://creativecommons.org/licenses/by/4.0/"
+    }
+  ],
+  "steak": [
+    {
+      "url": "/static/den/tv/meals/steak-1.jpg",
+      "alt": "Grilled steak sliced beside roasted vegetables",
+      "credit": "Bobbi Wu · Unsplash",
+      "page": "https://unsplash.com/photos/sliced-grilled-steak-with-a-side-of-vegetables--Wl-RlwWn5c",
+      "license": "https://unsplash.com/license"
+    },
+    {
+      "url": "/static/den/tv/meals/steak-2.jpg",
+      "alt": "Steak slices with rosemary and a red chili",
+      "credit": "Nadin Sh · Pexels",
+      "page": "https://www.pexels.com/photo/close-up-shot-of-delicious-steak-13749941/",
+      "license": "https://www.pexels.com/license/"
+    },
+    {
+      "url": "/static/den/tv/meals/steak-3.jpg",
+      "alt": "Ribeye steak with a small skillet of sauce",
+      "credit": "Team Picsfast · Pexels",
+      "page": "https://www.pexels.com/photo/grilled-steak-on-a-ceramic-plate-8753745/",
+      "license": "https://www.pexels.com/license/"
+    }
+  ],
+  "stew": [
+    {
+      "url": "/static/den/tv/meals/stew.jpg",
+      "alt": "Beef stew",
+      "page": "https://commons.wikimedia.org/wiki/File:Beef_stew_with_potatoes_and_carrots_-_Massachusetts.jpg",
+      "credit": "Daderot · CC0",
+      "license": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+    },
+    {
+      "url": "/static/den/tv/meals/stew-1.jpg",
+      "alt": "Beef stew with carrots and potatoes in a white bowl",
+      "credit": "Yang Hao · Pexels",
+      "page": "https://www.pexels.com/photo/cooked-food-on-white-ceramic-bowl-10692537/",
+      "license": "https://www.pexels.com/license/"
+    },
+    {
+      "url": "/static/den/tv/meals/stew-2.jpg",
+      "alt": "Stewed beef with potatoes and carrots",
+      "credit": "Valeria Boltneva · Pexels",
+      "page": "https://www.pexels.com/photo/delicious-homemade-beef-stew-with-vegetables-36627088/",
+      "license": "https://www.pexels.com/license/"
+    },
+    {
+      "url": "/static/den/tv/meals/stew-3.jpg",
+      "alt": "Spoonful of beef stew above a white crock",
+      "credit": "Leo Luz Fotografia · Pexels",
+      "page": "https://www.pexels.com/photo/close-up-of-hearty-beef-stew-in-spoon-40646835/",
+      "license": "https://www.pexels.com/license/"
+    }
+  ],
+  "taco": [
+    {
+      "url": "/static/den/tv/meals/barbacoa.jpg",
+      "alt": "Barbacoa taco",
+      "page": "https://commons.wikimedia.org/wiki/File:Barbacoa_taco.jpg",
+      "credit": "Paul Goyette from Chicago, Illinois · CC BY-SA 2.0",
+      "license": "https://creativecommons.org/licenses/by-sa/2.0"
+    },
+    {
+      "url": "/static/den/tv/meals/taco-1.jpg",
+      "alt": "Ground beef tacos with crisp lettuce on a blue plate",
+      "credit": "stina_magnus · Pixabay",
+      "page": "https://pixabay.com/photos/taco-mexican-beef-food-1018962/",
+      "license": "https://pixabay.com/service/license-summary/"
+    },
+    {
+      "url": "/static/den/tv/meals/taco-2.jpg",
+      "alt": "Layered taco salad with corn, chips and sour cream",
+      "credit": "Couleur · Pixabay",
+      "page": "https://pixabay.com/photos/salad-taco-salad-mexican-sharp-1474357/",
+      "license": "https://pixabay.com/service/license-summary/"
+    },
+    {
+      "url": "/static/den/tv/meals/taco-3.jpg",
+      "alt": "Two beef tacos with onions and red salsa on a clay tray",
+      "credit": "Sergio Arreola · Pexels",
+      "page": "https://www.pexels.com/photo/mexican-tacos-on-tray-24182336/",
+      "license": "https://www.pexels.com/license/"
+    }
+  ],
+  "tofu": [
+    {
+      "url": "/static/den/tv/meals/tofu-1.jpg",
+      "alt": "Silken tofu with bonito flakes, scallions and soy sauce",
+      "credit": "Dllu · CC BY-SA 4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Hiyayakko_with_bonito_flakes_and_welsh_onion.jpg",
+      "license": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    {
+      "url": "/static/den/tv/meals/tofu-2.jpg",
+      "alt": "Soft chilled tofu topped with scallions and sauce",
+      "credit": "PhoebeChung · CC BY-SA 3.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Hiyayakko3.jpg",
+      "license": "https://creativecommons.org/licenses/by-sa/3.0/"
+    },
+    {
+      "url": "/static/den/tv/meals/tofu-3.jpg",
+      "alt": "Chilled soft tofu with sliced green onions and ginger",
+      "credit": "a.koto · CC BY 2.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Hiyayakko_by_a.koto.jpg",
+      "license": "https://creativecommons.org/licenses/by/2.0/"
+    }
+  ]
+}

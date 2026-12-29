@@ -1,0 +1,23 @@
+interface,field,type,limits,meaning
+CLI,--map,path,Required absolute private file outside repository,Offline validation only unless --read or --control is present
+CLI,--read,key,One paired bulb in map on Windows,Print on boolean and brightness percentage without writing or contacting Den
+CLI,--control,switch,Off by default and excludes --read,Explicitly allow real power and brightness commands
+CLI,--origin,URL,Exact lowercase Den HTTPS origin with standard port,Required only with --control
+CLI,--watch,switch,Requires --control,Poll repeatedly with at least five seconds between attempts
+CLI,exit code,integer,0 success or interrupt / 1 failed operation / 2 usage error,Single poll returns 1 for partial or failed commands
+map,document,UTF-8 JSON,Up to 4096 bytes with one to eight unique keys,Flat dictionary stored locally on the relay PC
+map,key,string,1 through 32 characters starting with a lowercase ASCII letter,Lowercase ASCII letters digits underscores and hyphens
+map,value,string,Unique six colon-separated hexadecimal octets excluding all zero and all FF,Bluetooth address of a paired bulb
+home_bluetooth,node,string,One verified Tailscale node ID,Only this enrolled PC can poll and acknowledge
+home_bluetooth,lights,array,One to eight unique map keys,Server stores keys only
+GET /control/hue/,csrfToken,string,HTTP 200 JSON and 64 alphanumeric characters,Used as X-CSRFToken
+GET /control/hue/,csrftoken,cookie,32 alphanumeric characters,Only cookie sent in the next POST
+POST /control/hue/,action=poll,form,HTTP 204 empty queue or HTTP 200 JSON up to 4096 bytes,Claim one pending command
+poll response,id,integer,1 to 9223372036854775807 and strictly increasing within a run,Reject repeats before device access
+poll response,levels,object,Nonempty subset of local light keys with integer values from 0 to 100,Unknown key or invalid level fails the entire command
+poll response,ttl,integer,1 to 60 seconds,Measured conservatively from the beginning of the poll
+POST /control/hue/,action=ack,form,Command id and result sent or partial or failed,HTTP 204 confirms receipt and no acknowledgment retry
+transport,timeout,seconds,5 per socket operation,Poll errors back off for 60 seconds on connection failure or HTTP 429 or 5xx
+Bluetooth,power,byte,0 or 1,Write with response to 932c32bd-0002-47a2-835a-a8d455b859dd
+Bluetooth,brightness,byte,Positive percent scaled to 254 and rounded to nearest integer,Write with response to 932c32bd-0003-47a2-835a-a8d455b859dd after power on
+Bluetooth,timeout,seconds,Discovery 5 and per bulb 10 subject to remaining lifetime,No command retries

@@ -1,0 +1,77 @@
+[
+  {
+    "title": "Why is this cat orange?",
+    "detail": "This Wikimedia Commons portrait shows the result of a tiny DNA change. In orange cats, pigment cells switch from dark pigment to ginger.",
+    "source": "https://news.stanford.edu/stories/2025/05/what-makes-orange-cats-orange-genetic-mutation-research",
+    "photo": {
+      "url": "/static/den/tv/orange-cat.jpg",
+      "alt": "Orange tabby looking into the camera",
+      "credit": "Fir0002/Flagstaffotos · CC BY-NC 3.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Cat03.jpg"
+    }
+  },
+  {
+    "title": "Two seats, both taken",
+    "detail": "In central Istanbul, two matching chairs made a fine double bed. The little sign on the wall above them asks passersby to help the cats.",
+    "photo": {
+      "url": "/static/den/tv/cats/cat-1.jpg",
+      "alt": "Two cats asleep on battered red chairs in Istanbul",
+      "credit": "DTankersley (WMF) · CC0",
+      "page": "https://commons.wikimedia.org/wiki/File:Cats_sitting_on_chairs_-_Istanbul,_Turkey.jpg"
+    }
+  },
+  {
+    "title": "Tama, stationmaster",
+    "detail": "The calico at Kishi Station in Japan had a real railway title. In 2009 the company even promoted her to executive officer.",
+    "source": "https://visitwakayama.jp/en/attractions/detail_590.html",
+    "photo": {
+      "url": "/static/den/tv/cats/cat-10.jpg",
+      "alt": "Tama wearing her stationmaster’s cap in a red bed",
+      "credit": "Takobou · CC BY-SA 3.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Station-Master_Tama_20071120.jpg"
+    }
+  },
+  {
+    "title": "Chelsea’s second job",
+    "detail": "Photographer Stefan van der Walt shared this portrait with scikit-image. People learning to process photos can call up Chelsea by typing data.cat().",
+    "source": "https://scikit-image.org/docs/stable/user_guide/numpy_images.html",
+    "photo": {
+      "url": "/static/den/tv/chelsea.png",
+      "alt": "Chelsea the tabby",
+      "credit": "Stefan van der Walt · CC0",
+      "page": "https://scikit-image.org/docs/stable/api/skimage.data.html#skimage.data.chelsea"
+    }
+  },
+  {
+    "title": "Count those toes",
+    "detail": "This extra-toed cat was photographed at Hemingway’s Key West home. Some cats there descend from Snow White, a six-toed gift from a ship’s captain.",
+    "source": "https://www.hemingwayhome.com/our-cats",
+    "photo": {
+      "url": "/static/den/tv/cats/cat-13.jpg",
+      "alt": "Black cat with extra toes resting on a green bench at the Hemingway Home",
+      "credit": "Marc Averette · CC BY 3.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Polydactylcat.jpg"
+    }
+  },
+  {
+    "title": "The Cabinet table is occupied",
+    "detail": "Larry joined 10 Downing Street in 2011 as Chief Mouser. In this official British government portrait he has the best seat in the room.",
+    "source": "https://www.gov.uk/government/history/10-downing-street",
+    "photo": {
+      "url": "/static/den/tv/cats/cat-5.jpg",
+      "alt": "Larry the Chief Mouser on a long green Cabinet table",
+      "credit": "His Majesty’s Government · OGL v1.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Larry_Chief_Mouser.jpg"
+    }
+  },
+  {
+    "title": "Grand Bazaar night shift",
+    "detail": "Istanbul, December 2012. Guilhem Vellut spotted this cat curled up beside a jewelry display. Someone found a patch of floor exactly one cat wide.",
+    "photo": {
+      "url": "/static/den/tv/cats/cat-2.jpg",
+      "alt": "Cat sleeping by a lit shop window inside Istanbul’s Grand Bazaar",
+      "credit": "Guilhem Vellut · CC BY 2.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Sleeping_cat_inside_Grand_Bazaar_@_Istanbul_(8321013397).jpg"
+    }
+  }
+]

@@ -1,0 +1,35 @@
+component,field_or_input,contract
+Item,content,Original item text up to 500 characters including any planner recipe suffix
+Item,created_at,Server-generated UTC timestamp displayed in DEN_DISPLAY_TIME_ZONE
+Item,category,Stored aisle label up to 32 characters with Other as fallback
+Item,category_input,Exact name passed to local rules on entry; blank for legacy rows
+Item,classification,rule or llm or pending or disabled or limited or failed; blank if unknown
+Item,automatic_category,Local or LLM result independent of corrections; blank without a result
+Item,classified_at,UTC time of rule match or provider response or failure; null without a completed attempt
+CategoryChange,item,Owning retained shopping row; protected foreign key
+CategoryChange,old_category and new_category,Effective aisle before and after a manual correction
+CategoryChange,changed_at,Server UTC time at confirmation
+CategoryChange,changed_by and device_id,Verified household name and node ID; blank if unknown
+POST /shopping/<id>/category/,category,Known aisle only; atomic append and update; invalid label 400 or missing active item 404
+grocery_rule_review,JSON Lines,Local report including archived rule misses and corrected rows with latest rules for review
+Item,added_via,manual or planner or demo; blank for unknown historical sources
+Item,added_by,Household name at entry up to 64 characters; blank if unknown
+Item,added_device_id,Verified enrolled node ID at entry up to 64 characters; blank if unknown
+Item,removed_at,Server UTC timestamp of first removal; null means active
+Item,removed_via,remove or clear or export_clear; blank while active
+Item,removed_by,Household name at removal up to 64 characters; blank if unknown
+Item,removed_device_id,Verified enrolled node ID at removal up to 64 characters; blank if unknown
+grocery entry,rule_category,Normalize notes and spellings; match product words and preparation families; unmatched or ambiguous entries use the existing AI fallback
+grocery validation,master CSV,Score canonical item and each source value separately against section; report correct and wrong and fallback counts
+planner entry,ingredient,Classify bare ingredient and preserve full annotated content in the row
+migration 0011,existing rows,Backfill and pre-category backup fingerprints use frozen v1 rules
+migration 0012,existing rows,Preserve existing entries as active with unknown addition attribution; include all history in backup fingerprints
+shopping history,archive(method and identity),Conditionally stamp only still-active rows with one timestamp per action; preserve prior history
+shopping table,sort,Item uses natural text order; Category uses aisle walking order; Date & time added uses the full instant
+shopping table,initial order,Items follow aisle walking order then insertion time within each aisle
+shopping table,filter,Search and select distinct displayed values per column and intersect applied columns
+shopping table,actions,Clear List then Smart Export then Smart Export & Clear; filtering never narrows the action
+text download,GET /shopping/download/,UTF-8 shopping_list_YYYY-MM-DD.txt in aisle and entry order; original active rows including duplicates; empty file allowed
+smart export,POST /shopping/smart-export/,Offline application/pdf attachment shopping_list_YYYY-MM-DD.pdf dated in household time; keeps all active rows; empty list returns 400
+smart export and clear,POST /shopping/download-and-clear/,Same PDF with atomic archive of exported IDs only; rendering failure preserves list; empty list returns 400
+PDF checklist,shopping_pdf(items and today),US Letter bytes in memory; totals and page numbers; two columns with saved nonempty aisle headings in walking order; one checkbox per active row including duplicates and recipe notes

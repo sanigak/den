@@ -1,0 +1,17 @@
+interface,field,type,constraints,meaning
+CLI,--margin,float,0 to 1 inclusive default 0.2,Run the built-in 18 second synthetic example at this separation margin
+CLI,exit code,integer,0 success / 2 invalid arguments,Print aggregate JSON to stdout on success
+CLI,synthetic,boolean,true,The built-in example has no household data
+example,margin,float,0 to 1 inclusive default 0.2,Replay synthetic audio and return the aggregate report
+evaluate,door and other,list or tuple,1 to 50 templates per class each one second at 48 kHz,Use examples independent from the continuous test signal
+evaluate,blocks,iterable,Contiguous mono signed int16 blocks of 1 to 12000 frames at 48 kHz,Uninterrupted input of at least one second
+evaluate,openings,list or tuple,Strictly increasing nonnegative integer onsets with a complete second after each,Zero-based frame offsets or an empty sequence for background only
+evaluate,margin,float,0 to 1 inclusive default 0.2,Use the shared detector separation test
+report,offline,boolean,true,No event delivery or background thread
+report,margin,float,0 to 1 inclusive,Chosen margin
+report,duration_seconds,float,At least one second,Frame count divided by 48000
+report,openings,integer,Nonnegative count,Number of labeled onsets
+report,hits and misses,integer,Nonnegative counts adding to openings,Candidates paired one to one with labels inside each analysis window
+report,false_alerts,integer,Nonnegative count,Candidates without a matching opening
+report,false_alerts_per_hour,float,Nonnegative,False alerts divided by total test duration in hours
+report,mean_latency_ms and max_latency_ms,float or null,Positive milliseconds or null for zero hits,Delay from onset to the capture block end for matched events only

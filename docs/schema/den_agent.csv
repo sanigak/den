@@ -1,0 +1,51 @@
+interface,field,type,constraints,meaning
+CLI,--origin,string,Exact lowercase HTTPS origin or http://127.0.0.1 with explicit port 1024 to 65535,Manual direct delivery address
+CLI,--den,switch,Private deploy/live-url.txt with valid lowercase HTTPS .ts.net origin and optional trailing slash,Direct delivery using the private bookmark
+CLI,--menu,switch,Standalone Windows mode launched by Den PC.cmd,Starts with no selected readings and requires YES before sharing
+CLI,--preview,switch,Windows with no other mode,Print local preview true and form without contacting Den
+CLI,--quiet,switch,Direct one-shot sharing only,Suppress delivery output while retaining exit status and diagnostics
+CLI,--watch,switch,Requires --origin or --den,Repeat with 60 second pause after each attempt until stopped or permanently rejected
+CLI,--activity,switch,Off by default,Enable activity field for this Windows session
+CLI,--power,switch,Off by default,Enable power field independently of battery charge
+CLI,--battery,switch,Off by default,Enable battery field independently of power source
+CLI,--disk-free,switch,Off by default,Enable disk_free field
+CLI,--display,switch,Off by default,Enable session display status
+CLI,--audio,switch,Off by default,Enable multimedia output activity
+CLI,--fullscreen,switch,Off by default,Enable foreground coverage
+CLI,--gaming,switch,Off by default,Enable private game list comparison
+CLI,--den-tv,switch,Off by default,Enable local station probe
+CLI,no mode,stdout JSON,No network or PC readings,demo true with selected synthetic form fields or the original four without switches
+helper,private_origin,string,Strict Tailscale HTTPS bookmark or ValueError,No fallback to a LAN address
+diagnostics,pc.log,rotating DEBUG file,LOCALAPPDATA/Den/Logs 1 MiB plus three backups in live PC CLI modes,Timings and availability and fixed outcomes without raw readings or secrets
+diagnostics,room.log,rotating DEBUG file,LOCALAPPDATA/Den/Logs 1 MiB plus three backups on explicit room deliveries,CSRF and send stages plus timings and outcomes without raw labels
+diagnostics,camera.log,rotating DEBUG file,LOCALAPPDATA/Den/Logs 1 MiB plus three backups on explicit camera deliveries,CSRF and send stages plus timings and stale drops without raw labels
+diagnostics,X-Den-Trace,optional response header,Exactly one 12-character lowercase hexadecimal string,Match each GET and POST with server diagnostics
+CLI,exit code,integer,0 success or Ctrl+C / 1 delivery failure / 2 usage error,Watch retries connection failures and HTTP 429 or 5xx with a new sample
+GET /control/listener/,csrfToken,JSON string,HTTP 200 application/json up to 4096 bytes and 64 alphanumeric token characters,Sent as X-CSRFToken in the next POST
+GET /control/listener/,csrftoken,cookie,32 alphanumeric characters,Only this cookie accompanies the POST
+POST /control/listener/,form,application/x-www-form-urlencoded,HTTP 204 on success,One check-in with no client identity fields and no readings required
+POST /control/listener/,activity,optional string,active or idle,Idle starts at 300000 milliseconds without input
+POST /control/listener/,power,optional string,ac or battery,Current source
+POST /control/listener/,battery,optional integer,0 through 100,Remaining charge when available
+POST /control/listener/,disk_free,optional integer,0 through 100,Whole percent free on the Windows volume rounded down
+POST /control/listener/,display,optional string,on or off or locked,Display state in this session
+POST /control/listener/,audio,optional string,playing or silent,Default multimedia output activity
+POST /control/listener/,fullscreen,optional string,yes or no,Foreground coverage of one screen
+POST /control/listener/,gaming,optional string,yes or no,Foreground match against local games list
+POST /control/listener/,den_tv,optional string,running or stopped,Local station static player availability
+POST /control/listener/,door_candidate,string,Exactly 1 alone with matching scope,One possible opening without audio or PC readings
+HTTP,timeout,seconds,10 for PC reports or 3 for door candidates and sound or camera readings,Socket timeout with no redirects or automatic replay
+helper,_post,dict,origin and field collector and socket timeout,Run collector after CSRF validation and return submitted fields after HTTP 204
+helper,report_door_candidate,boolean,Explicit origin argument only and no CLI,True on HTTP 204 and false on invalid origin or failed delivery without retries
+helper,csrf_headers,dict,client and validated origin and fixed route with optional validate callback,Read token and run callback on JSON reply then return form request headers
+helper,_diagnostics,context manager,quiet boolean and output keyword default false,Use pc.log or separate output.log in the private log folder
+helper,read_json,dict,response and optional max_bytes default 4096,Require HTTP 200 JSON object with unique keys throughout
+report_room_activity,room_activity,form,active or quiet only,Temporary room signal in a standalone request
+server scopes,sensor_history,optional permission,Independent of context_rules,Record changed room and camera labels in the timeline
+server scopes,context_rules,optional permission,Independent of sensor_history,Allow fresh room and camera labels as routine conditions
+report_camera,origin,string,Same validated Den origin as other PC reports,Camera labels require their own scopes
+report_camera,fields,dict,One or both camera keys and no other fields,Standalone form with no raw levels or media
+report_camera,ambient_light,string,dark or dim or bright or unclear,Relative wall brightness
+report_camera,desk_occupancy,string,occupied or clear or unclear or calibrate,Estimate from the current camera angle
+report_camera,fresh,callable,True only while enabled and sample fresh,Checked again after CSRF before posting
+report_camera,result,boolean,True only on HTTP 204,No retry of failed samples

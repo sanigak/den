@@ -1,0 +1,16 @@
+component,field,type,constraints,meaning
+TraceMiddleware,path,internal,/control/ only,Response X-Den-Trace is a random 12 digit lowercase hex code
+GET /control/admin/diagnostics/,group and trace and event,query,Admin only,Optional stage family and exact trace and exact event filters
+diagnostics,entries,records,150 newest matches from 2000 retained in memory,Resets with service
+configure,folder,local path,Production with administrator and DEN_LOG_DIR,Private home-debug.jsonl with three backups and 2000000 byte threshold
+trace,at and level,UTC and enum,Milliseconds and DEBUG,Structured JSON lines
+trace,stage,enum,Internal request worker listener signal condition rule history light output or delivery stages,Unrecognized stages dropped
+trace,trace,string,12 hex characters,One code per span or standalone record
+trace,route,string,Only resolved control route names,No query or raw path
+trace,listener and rule and event,integer,Internal database keys only,Cross request correlation
+trace,age_ms and elapsed_ms,integer,Milliseconds,Freshness and timing where known
+trace,count and index and dropped and targets and seconds and line and status,integer,Only known fields,Counts and source locations and HTTP statuses
+trace,simulated and changed and clock and rising and fresh and restart and post and allowed,boolean,Known fields only,Operational flags
+trace,scope and result and mode and trigger,enum,Fixed domain values only,Stage outcomes without sensor values
+trace,error,type name,48 characters maximum,No exception text or stack
+PrivateHandler,failures,count,In memory since setup,File errors leave recent view available

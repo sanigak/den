@@ -10,7 +10,7 @@ from .scheduler import generate_meal_plan, insert_skip_day, set_manual_override
 
 def plans_between(start, days):
     return list(
-        MealPlan.objects.filter(
+        MealPlan.objects.active().filter(
             date__gte=start, date__lt=start + timedelta(days=days)
         ).order_by('date')
     )
@@ -132,7 +132,7 @@ class HouseholdProjectTests(TestCase):
         self.assertTrue(project.is_completed)
         self.assertEqual(self.client.get(url).context['status'], 'completed')
 
-    def test_ordering_prioritizes_active_urgency_then_schedule(self):
+    def test_list_defaults_to_latest_schedule_with_unscheduled_last(self):
         done = HouseholdProject.objects.create(name='Done', urgency=4, is_completed=True)
         low = HouseholdProject.objects.create(name='Low', urgency=1, scheduled_start=date(2026, 1, 1))
         unscheduled = HouseholdProject.objects.create(name='No date', urgency=3)
@@ -140,7 +140,9 @@ class HouseholdProjectTests(TestCase):
         earlier = HouseholdProject.objects.create(name='Earlier', urgency=3, scheduled_start=date(2026, 10, 1))
         urgent = HouseholdProject.objects.create(name='Urgent', urgency=4)
         response = self.client.get(self.url, {'status': 'all'})
-        self.assertEqual(list(response.context['projects']), [urgent, earlier, later, unscheduled, low, done])
+        self.assertEqual(list(response.context['projects']), [later, earlier, low, urgent, unscheduled, done])
+        self.assertContains(response, 'aria-sort="descending"', count=1)
+        self.assertContains(response, 'class="column-filter"', count=9)
         self.assertEqual(response.context['active_count'], 5)
         self.assertEqual(response.context['completed_count'], 1)
         response = self.client.get(self.url, {'status': 'invalid'})
@@ -282,8 +284,9 @@ class SchedulerTests(TestCase):
 
         insert_skip_day(d)
 
-        self.assertEqual(MealPlan.objects.get(date=d).plan_type, 'skip')
-        pin = MealPlan.objects.get(date=d + timedelta(days=2))
+        active = MealPlan.objects.active()
+        self.assertEqual(active.get(date=d).plan_type, 'skip')
+        pin = active.get(date=d + timedelta(days=2))
         self.assertEqual(pin.plan_type, 'manual')
         self.assertEqual(pin.recipe_id, r[2].id)
         # Generated meals hop over the pin: d->d+1, d+1->d+3, d+3->d+4, d+4->d+5
@@ -294,7 +297,7 @@ class SchedulerTests(TestCase):
             d + timedelta(days=5): r[1].id,
         }
         for dd, rid in expected.items():
-            plan = MealPlan.objects.get(date=dd)
+            plan = active.get(date=dd)
             self.assertEqual(plan.plan_type, 'generated')
             self.assertEqual(plan.recipe_id, rid)
 

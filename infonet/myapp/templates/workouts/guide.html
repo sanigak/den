@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}{{ exercise.name }} form · Den{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'den/workouts.css' %}?v=duration">
+<link rel="stylesheet" href="{% static 'den/lift-guide.css' %}?v=table">
+{% endblock %}
+{% block extra_js %}<script defer src="{% static 'den/lift-guide.js' %}?v=table"></script>{% endblock %}
+{% block content %}
+<article class="gym form-page" data-guide="{{ key }}">
+    <header class="gym-line">
+        <a href="{{ back }}" data-return>&larr; Back to workout</a>
+        <span class="gym-label">Form guide</span>
+    </header>
+    <h1 tabindex="-1">{{ exercise.name }}</h1>
+    <p class="form-meta">{{ exercise.equipment }} · {{ exercise.group }}</p>
+    <div class="form-columns">
+        <section class="gym-panel form-demo" aria-label="Animated movement illustration" hidden>
+            <div class="form-views" role="group" aria-label="Camera angle">
+                <button type="button" aria-pressed="true">Angle</button>
+                <button type="button" aria-pressed="false">Side</button>
+            </div>
+            <canvas width="800" height="600" aria-label="Illustration of {{ exercise.name }}. Steps are available below." role="img"></canvas>
+            <div class="form-controls">
+                <button type="button" data-play>Pause</button>
+                <input type="range" min="0" max="1000" value="0" aria-label="Position in repetition">
+                <button type="button" data-speed aria-pressed="false" aria-label="Half speed">½×</button>
+            </div>
+            <small>Illustration · Drag to inspect the rep</small>
+        </section>
+        <section class="gym-panel form-steps" aria-label="Technique">
+            <h2>Set up</h2>
+            <p>{{ guide.setup }}</p>
+            <h2>One rep</h2>
+            <p>{{ guide.move }}</p>
+            <div class="form-tip">
+                <h2>Form check</h2>
+                <p>{{ guide.check }}</p>
+            </div>
+            <a class="form-source" href="{{ guide.url }}" target="_blank" rel="noopener noreferrer">
+                {% if key == 'low_fly' or key == 'high_fly' or key == 'cable_rear' %}Two-arm example · {{ guide.source }}{% else %}See example · {{ guide.source }}{% endif %} ↗
+            </a>
+            <small>Start light. Stop if a movement hurts. Ask a trainer to check unfamiliar equipment or technique.</small>
+        </section>
+    </div>
+    <a class="gym-button gym-soft" href="{{ back }}" data-return>&larr; Back to workout</a>
+</article>
+{% endblock %}

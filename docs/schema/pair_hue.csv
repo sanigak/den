@@ -1,0 +1,14 @@
+interface,field,type,constraints,meaning
+probe,origin,string,Exact HTTPS origin at one RFC 1918 IPv4 address,Read only the TLS certificate and print SHA-256
+pair,origin,string,Same private HTTPS origin as verified probe,Request one application key after link button and explicit PAIR confirmation
+pair,--fingerprint,string,64 lowercase hexadecimal characters,Independently verified SHA-256 pin of the Bridge certificate
+pair and select,--out,label,1 to 32 lowercase letters digits underscores or hyphens starting with a letter,Create new restricted Local AppData directory den-hue-LABEL containing hue_bridge.json
+select,--source,label,Existing private label with a file up to 16384 bytes,Read the pairing object and fetch a fresh read-only inventory
+select,choices,interactive text,Space-separated number=name pairs with one-based resource numbers,Only explicitly chosen entries are saved after typing SAVE
+hue_bridge.json,hue_bridge,object,Single root member,Private snippet for administrative merge
+hue_bridge,origin and fingerprint,strings,Same as pair,Retain connection to the pinned Bridge
+hue_bridge,key,string,1 to 128 ASCII letters digits hyphen or underscore,Private application key issued during enrollment
+hue_bridge,lights,object,0 through 32 distinct light UUIDs,Selected Den names mapped to Hue v2 resource IDs
+hue_bridge,scenes,object,0 through 32 distinct scene UUIDs,Selected scene names mapped to Hue v2 resource IDs
+hue_bridge,sensors,object,0 through 16 distinct contact UUIDs,Selected contacts mapped to Hue v2 resource IDs
+CLI,exit code,integer,0 success / 1 failed or cancelled / 2 usage error,No secret values in console diagnostics

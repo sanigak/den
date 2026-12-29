@@ -1,0 +1,35 @@
+interface,field,type,constraints,meaning
+CLI,--destination,path,Required absolute local .json path in existing private directory,Absent file or valid prior version-1 snapshot
+CLI,exit code,integer,0 success or 1 export error or 2 usage error,Silent success and generic export error without private fields
+input,bulletins.local.sqlite3,read-only SQLite,Sibling bulletin catalog in ID order or empty when missing,Unexpired and upcoming stories for the household feed
+input,prep.local.json,optional JSON,Station read_rules or empty when absent,Preparation instructions
+input,project-history.local.sqlite3,optional read-only SQLite,Observations with complete date bounds and recognized project hrefs,No names or unrelated project links
+snapshot,version,integer,Exactly 1,UTF-8 JSON up to 8388608 bytes with four top-level keys
+snapshot,stories,array,At most 500 distinct unexpired bulletin cards,Local desks then others in area priority and newest verification order
+snapshot,prep,array,At most 500 rules,Keep source order
+snapshot,history,array,At most 5000 distinct normalized IDs,Observed intervals only
+story,kind,string,bulletin,Station display card
+story,id,string,Unique lowercase alphanumeric and hyphen slug through 96 characters,Stable station identifier
+story,desk,string,event or place or deal or health-ai or marketing or reminder,Station desk
+story,label,string,Station desk label up to 40 printable characters,On-screen label
+story,area,string,Station area up to 32 printable characters with empty allowed for nonlocal stories,Geographic priority
+story,title,string,1 through 72 printable characters,Headline
+story,detail,string,1 through 200 printable characters,Body
+story,notice,string,1 through 70 printable characters,Practical information
+story,source,string,1 through 60 printable characters,Source attribution
+story,checked_at,string,UTC ISO timestamp with offset no later than export,Verification time
+story,starts_at,string,UTC ISO timestamp with offset possibly in future,Inclusive start
+story,expires_at,string,UTC ISO timestamp with offset after check and start and export,Exclusive end
+story,link,optional string,Direct HTTPS URL up to 480 characters with no credentials,Optional only for reminders and paired with qr
+story,qr,optional string,Station-generated base64 PNG data URL,QR code for the same source link
+story,photo,optional object,Bundled venue files only,Remote photo objects omitted
+photo,url,string,Local /assets/venues/ JPG for forest or market or momi or panorama or stadium,Player asset path
+photo,alt,string,1 through 180 printable characters,Station alternative text
+photo,credit,string,1 through 140 printable characters,Station credit
+photo,page,string,HTTPS source URL up to 900 characters,Original attribution page
+prep,recipe_id,string,1 through 19 decimal digits,Recipe ID
+prep,days_before,integer,0 through 6,Calendar offset
+prep,message,string,1 through 140 printable characters,Trimmed instruction
+history,id,string,1 through 19 decimal digits,Normalized from /projects/N/ or /projects/N/edit/
+history,lower,string,YYYY-MM-DD,Last active observation
+history,upper,string,YYYY-MM-DD on or after lower,First completed observation

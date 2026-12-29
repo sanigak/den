@@ -1,0 +1,22 @@
+interface,field,type,constraints,meaning
+Sensor,data,object or null,Optional validated version 1 export,Fresh sensor by default
+update and learn,gray,NumPy array,uint8 two dimensions in row and column order,One local grayscale frame
+update and learn,wall,tuple or list,Normalized x0 y0 x1 y1 with minimum 6 by 6 pixels,Reference brightness and exposure
+update and learn,desk,tuple or list,Normalized x0 y0 x1 y1 with minimum 16 by 16 pixels,Chair and immediate surroundings
+update,ambient_light,string,dark or dim or bright or unclear,Relative brightness category
+update,desk_occupancy,string,occupied or clear or unclear or calibrate,Three successive matches for a known state
+update,level,integer,0 to 100 inclusive,Median brightness percentage over up to three readings
+learn,kind,string,dark or bright or clear or occupied,Explicit reference selection
+learn,frames,list,At least six stable gray frames with identical dimensions,Temporary local calibration data
+learn,result,None,Valid reference required,Updates one reference and resets history
+learned,result,set,Names of valid saved references,Missing names require lessons
+reset,kind,string,light or desk or history,Clear the chosen pair and smoothing or only smoothing
+export,version,integer,Exactly 1,Calibration format
+export,dark and bright,optional number each,3 to 252 inclusive with minimum gap 22,Brightness anchors
+export,clear and occupied,optional object each,Exactly twelve finite numeric values,Per-view medians rounded to two decimals
+desk reference,wall,number,32 to 240 inclusive,Exposure comparison
+desk reference,tone center horizontal vertical,numbers,Minus 408 through 408,Normalized mean and center and half differences
+desk reference,contrast,number,6 through 408,Normalized desk standard deviation
+desk reference,middle_contrast border_contrast,numbers,0 through 408,Central and outer standard deviations
+desk reference,asymmetry center_edges across down,numbers,0 through 408,Mirror and pooled neighbor differences
+errors,invalid input,ValueError,Invalid bounds or type or profile or unsuitable calibration,Failed learning retains prior references

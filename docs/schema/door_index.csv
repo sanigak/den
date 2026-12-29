@@ -1,0 +1,14 @@
+interface,field,type,constraints,meaning
+index,root,Path,Existing regular directory,Private recorder archive containing daily folders
+index and coverage,start and end,datetime,Increasing naive local times,Inclusive start and exclusive end
+index,result,list of Chunk,Sorted by start then end then name,Whole completed Ogg chunks intersecting the range
+Chunk,path,Path,Regular file inside matching day folder,Local input excluded from reports and repr
+Chunk,start and end,datetime,Local filename timestamps with positive span,Full filename interval before clipping
+Chunk,seconds,float,Positive and at most 600 for indexed files,Declared duration without decoding
+coverage,chunks,iterable of Chunk,Order independent,Overlapping clips counted once for unique time
+coverage,files,integer,Nonnegative,Number intersecting the interval including collisions
+coverage,seconds,float,Nonnegative,Union duration in range
+coverage,overlap_seconds,float,Nonnegative,Sum of clipped durations minus union duration
+coverage,gap_seconds,float,Nonnegative,Requested time missing from union
+coverage,gaps,list of ISO timestamp pairs,Sorted by start,Uncovered local intervals including missing edges
+errors,index and coverage,ValueError,Invalid interval or inaccessible index directory,No audio content or file paths in errors

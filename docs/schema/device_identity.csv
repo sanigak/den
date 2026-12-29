@@ -2,12 +2,13 @@ document,field,type,constraints,description
 owners.json,login to author,object,Protected administrative file; 1 to 64 lowercase login keys with printable trimmed names,Known Tailscale logins mapped to household names
 device-owners.json,node ID to assignment,object,Optional protected administrative file; at most 64 valid stable node IDs,Per-device author assignments override account defaults without granting admission
 device-owners.json,assignment.login,string,Expected lowercase login; must match recognized enrolled owner,Mismatch excludes node from the generated registry
-device-owners.json,assignment.author,string,1 to 64 printable trimmed characters,Future comment name for only this node
+device-owners.json,assignment.author,string,1 to 64 printable trimmed characters,Household name for future comments and shopping and meal history on this node
 devices.json,version,integer,1,Registry format version
 devices.json,generated_at,number,UTC epoch seconds; expires after 300 seconds,Successful protected refresh time
 devices.json,devices,array,At most 64 entries; entire file at most 65536 bytes,Current enrolled household nodes
+devices.json,members,array,Distinct validated display names from owners and recognized device assignments,Project assignment choices available independently of verified request identity
 devices.json,devices.id,string,Unique; 1 to 64 ASCII letters digits underscore or hyphen,Stable enrolled Tailscale node ID
 devices.json,devices.addresses,array,1 or 2 unique canonical Tailscale IP addresses,IPv4 and IPv6 source lookup
 devices.json,devices.login,string,Known lowercase owner login; must match Serve header,Owner identity cross-check
-devices.json,devices.author,string,1 to 64 printable trimmed characters,Display name stamped onto comments
-request,DEN_ENV=lan,mode,Always no comment identity,Home-network worker cannot attribute or post comments even with forged headers
+devices.json,devices.author,string,1 to 64 printable trimmed characters,Display name for action attribution and workout ownership across devices
+request,DEN_ENV=lan,mode,No verified identity,Project assignment available; recipe and shopping and meal writes have blank attribution and comment posting and workouts are disabled

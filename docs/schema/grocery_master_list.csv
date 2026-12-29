@@ -1,0 +1,5 @@
+component,field_or_input,contract
+grocery master list,item,Canonical grocery item name; one row per item after clear aliases are grouped
+grocery master list,section,Physical store section using the aisle labels and walking order in myapp/grocery_rules.py
+grocery master list,source_lists,Semicolon-separated source lists contributing the item
+grocery master list,source_values,Semicolon-separated original spellings retained for review

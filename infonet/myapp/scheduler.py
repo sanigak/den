@@ -2,9 +2,10 @@ import random
 from datetime import timedelta
 
 from django.db import transaction
+from django.db.models import Q
 
-from .models import Recipe, MealPlan
-from .security import valid_date, valid_range
+from .models import Recipe, MealPlan, addition_metadata
+from .security import InputError, valid_date, valid_range
 
 
 def _build_deck(recipes):
@@ -51,11 +52,17 @@ def _draw(deck, last_recipe=None, avoid_recipe=None):
     return deck.pop(0)
 
 
-def generate_meal_plan(start_date, num_days):
+# DOC: meal_planner#schedule-changes
+def _entry(day, recipe, plan_type, metadata):
+    return MealPlan(date=day, recipe=recipe, recipe_name=recipe.name if recipe else '',
+                    plan_type=plan_type, **metadata)
+
+
+def generate_meal_plan(start_date, num_days, identity=None):
     """
     Fill a date range with generated meals.
 
-    - Deletes only *generated* plans from start_date onward. Manual overrides
+    - Archives only *generated* plans from start_date onward. Manual overrides
       and skip days are preserved and treated as fixed points in the walk.
     - Deals from shuffled full-cycle decks (each recipe appears `frequency`
       times per cycle before anything repeats).
@@ -67,23 +74,25 @@ def generate_meal_plan(start_date, num_days):
     Returns the list of created MealPlan objects.
     """
     num_days = valid_range(start_date, num_days)
-    recipes = list(Recipe.objects.all())
-    if not recipes:
-        return []
-
+    metadata = addition_metadata(MealPlan.AddedVia.GENERATE, identity)
     with transaction.atomic():
+        recipes = list(Recipe.objects.active())
+        if not recipes:
+            return []
         MealPlan.objects.filter(
             date__gte=start_date, plan_type='generated'
-        ).delete()
+        ).archive(MealPlan.RemovedVia.REGENERATE, identity)
 
         pinned = {
             mp.date: mp
-            for mp in MealPlan.objects.filter(date__gte=start_date)
+            for mp in MealPlan.objects.active().filter(
+                date__range=(start_date, start_date + timedelta(days=num_days))
+            ).select_related('recipe')
         }
 
         # Last actually-eaten meal before the range, skipping over skip days
         prev = (
-            MealPlan.objects
+            MealPlan.objects.active()
             .filter(date__lt=start_date, recipe__isnull=False)
             .order_by('-date')
             .first()
@@ -109,15 +118,13 @@ def generate_meal_plan(start_date, num_days):
                 deck = _build_deck(recipes)
 
             chosen = _draw(deck, last_recipe=last_recipe, avoid_recipe=avoid)
-            to_create.append(
-                MealPlan(date=day, recipe=chosen, plan_type='generated')
-            )
+            to_create.append(_entry(day, chosen, 'generated', metadata))
             last_recipe = chosen
 
         return MealPlan.objects.bulk_create(to_create)
 
 
-def insert_skip_day(skip_date):
+def insert_skip_day(skip_date, identity=None):
     """
     Insert a skip day. Generated meals cascade forward to make room, hopping
     over any pinned dates; manual overrides and existing skip days stay put.
@@ -128,51 +135,60 @@ def insert_skip_day(skip_date):
     """
     valid_date(skip_date)
     with transaction.atomic():
-        existing = MealPlan.objects.filter(date=skip_date).first()
+        active = MealPlan.objects.active()
+        existing = active.filter(date=skip_date).first()
         if existing is not None and existing.plan_type == 'skip':
             return
-        future = list(
-            MealPlan.objects.filter(date__gte=skip_date).order_by('date')
-        )
-        movable = [
-            p for p in future
-            if p.plan_type == 'generated' or p.date == skip_date
-        ]
-        anchored_dates = {
-            p.date for p in future
-            if p.plan_type != 'generated' and p.date != skip_date
-        }
-
-        # Pass 1: assign new dates in calendar order, hopping over anchors.
-        # Targets stay monotonic, so no two movable plans collide.
-        new_dates = {}
+        future = active.filter(date__gte=skip_date)
+        movable = future.filter(Q(plan_type='generated') | Q(date=skip_date))
+        anchored_dates = set(future.exclude(plan_type='generated').exclude(date=skip_date)
+                             .values_list('date', flat=True))
+        replacements = []
+        metadata = addition_metadata(MealPlan.AddedVia.SHIFT, identity)
         cursor = None
-        for plan in movable:
+        for plan in movable.select_related('recipe').order_by('date'):
             target = plan.date + timedelta(days=1)
             if cursor is not None and target <= cursor:
                 target = cursor + timedelta(days=1)
             while target in anchored_dates:
                 target += timedelta(days=1)
             valid_date(target)
-            new_dates[plan.pk] = target
+            shifted = _entry(target, plan.recipe, plan.plan_type, metadata)
+            shifted.shifted_from_id = plan.pk
+            replacements.append(shifted)
             cursor = target
 
-        # Pass 2: apply latest-first so every save lands on a date the
-        # previous save just vacated (unique constraint on date).
-        for plan in reversed(movable):
-            plan.date = new_dates[plan.pk]
-            plan.save(update_fields=['date'])
-
-        MealPlan.objects.create(date=skip_date, recipe=None, plan_type='skip')
+        movable.archive(MealPlan.RemovedVia.SHIFT, identity)
+        replacements.append(_entry(skip_date, None, 'skip', addition_metadata(MealPlan.AddedVia.SKIP, identity)))
+        MealPlan.objects.bulk_create(replacements)
 
 
-def set_manual_override(meal_date, recipe):
+def set_manual_override(meal_date, recipe, identity=None):
     """Pin a specific recipe to a date. Survives regeneration."""
     valid_date(meal_date)
-    MealPlan.objects.update_or_create(
-        date=meal_date,
-        defaults={
-            'recipe': recipe,
-            'plan_type': 'manual',
-        }
-    )
+    with transaction.atomic():
+        previous = MealPlan.objects.active().filter(date=meal_date)
+        if previous.filter(plan_type='manual', recipe=recipe).exists():
+            return
+        previous.archive(MealPlan.RemovedVia.SWAP, identity)
+        _entry(meal_date, recipe, 'manual', addition_metadata(MealPlan.AddedVia.SWAP, identity)).save()
+
+
+# DOC: meal_planner#month-view
+def exchange_meals(source, target, expected_id, identity):
+    if source == target:
+        raise InputError('Choose two different dates.')
+    with transaction.atomic():
+        plans = MealPlan.objects.active().filter(date__in=[source, target]).select_related('recipe')
+        entries = {plan.date: plan for plan in plans}
+        if len(entries) != 2 or any(not plan.recipe_id for plan in entries.values()):
+            raise InputError('Both dates need a planned meal to swap.')
+        if entries[source].pk != expected_id:
+            raise InputError('The meal has changed. Reopen the calendar before swapping.')
+        plans.archive(MealPlan.RemovedVia.EXCHANGE, identity)
+        metadata = addition_metadata(MealPlan.AddedVia.EXCHANGE, identity)
+        for old_date, new_date in ((source, target), (target, source)):
+            old = entries[old_date]
+            moved = _entry(new_date, old.recipe, old.plan_type, metadata)
+            moved.shifted_from = old
+            moved.save()

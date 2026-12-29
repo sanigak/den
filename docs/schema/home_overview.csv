@@ -1,0 +1,34 @@
+component,field,type,constraints,meaning
+GET or HEAD /control/admin/overview/,overview(request),HTML,Den Admin only and no-store,Read-only household snapshot and timeline
+GET or HEAD /control/admin/overview/status/,status(request),JSON,Den Admin only and no-store,Live copy of report(request)
+both endpoints,date,query,Optional blank or one YYYY-MM-DD from 1900 through 2100,Household calendar day
+both endpoints,category,query,One of all phones observations practice actions exceptions settings,All by default
+both endpoints,page,query,One integer 1 through 51 and default 1,Offset in pages of 20
+both endpoints,errors,HTTP,400 invalid or duplicate or extra input and 403 forbidden and 405 wrong method,Shared overload behavior applies
+report,as_of,string,Local date time and time zone abbreviation,Server snapshot time
+report,expires_ms,integer,0 through 10000,Shortest remaining lifetime before subtracting request duration
+report,retention,integer,7 or 30 or 90,Configured days of activity
+report,estimate,object,label confidence latest reasons,Qualitative household presence
+estimate,phones,list,Pairs of recent Home or Away or unknown and age,Under 12 hours for inference
+estimate,inputs and desks and noise,lists,Nonnegative ages for qualified evidence,Recent PC input and occupied desk and room activity
+estimate,label,string,Likely home or Possibly home or Likely away or Unclear,Shared household inference
+estimate,confidence,string,High or Moderate or Low confidence,Qualitative evidence agreement
+estimate,latest and reasons,string and list of strings,Age description and supporting reasons,Explanation without device identity
+report,groups,object,phones lights sensors outputs computers,Each value is a list of display rows
+groups,phones,list,Only presence listeners with matching signal no older than 86400 seconds,Explicit check-in and timeline permission
+groups,computers,list,Permitted samples younger than 180 seconds,Last heartbeat and current approved facts
+groups,sensors,list,Granted room_activity door_candidate ambient_light desk_occupancy under 30 seconds,Independent status and applicable sensor_history permission
+groups,outputs,list,Granted speaker and tv_output with matching output poll under 30 seconds,Availability independent of PC samples
+groups,lights,list,Configured bulbs with current observation under 90 seconds,Practice and Bluetooth last sent labeled separately
+display row,name and value and note,strings,Display text only,Label and status and context or receipt time
+display row,facts,list of strings,Only approved display fields,Device details or event description
+display row,tone,string,good lit warning muted,Visual accent with text status
+report,timeline,object,date category page entries more,Current page and filters
+timeline,entries,list of display rows,At most 20 ordered newest first by at then event number,Actor and status and time and detail only
+timeline,more,boolean,At most one additional row queried,Show Older link
+category,phones and observations,status sets,reported and observed respectively,Phone changes and sensor or light changes
+category,practice,status set,would run or simulated,Observation or practice without hardware
+category,actions,status set,queued sending sent pending claimed played resumed,Lighting and PC action requests
+category,exceptions,status set,skipped failed partial busy expired cancelled,Skipped or incomplete requests
+category,settings,status set,saved,Configuration changes
+browser,poll,seconds,5 while visible or earlier expiry with 4 second timeout,Hide unverified data until refresh succeeds

@@ -1,16 +1,44 @@
 screen,condition,behavior
+control,below 768px,Room panels stack and scenes use two columns with separate Off and Set controls
+control,desktop,Two room panels per row and four scene buttons per row
+control,all sizes,Device disclosures and wrapping forms with 44px minimum action buttons
 shared,all widths,Device-width viewport with zoom enabled; long text wraps; no page-wide horizontal clipping
 navigation,below 992px,Expandable menu scrolls within viewport height and remains in document layout
+navigation,992px and up,Eight links including Den TV share one row at standard text size and wrap as text grows
+home,all widths,Single Den TV link above the feature grid opens /tv/ with a minimum 44px tap target
 footer,all widths,Follows content and never overlays actions; safe-area bottom padding
 forms,touch or below 992px,Controls retain 1rem text; buttons have 44px minimum height; action rows wrap
 modals,narrow or short viewport,Vertical scrolling and wrapped actions preserve reachable close and submit controls
 modals,close,Restore focus to explicitly supplied opening control; automatic opens default to active element
 calendar,all widths,Seven equal shrinkable columns; clipped names have full text in day modal
 calendar,date activation,Native button opens full meal details with touch or keyboard
+calendar,month rows,35 actual dates per window; muted adjacent dates; five-week paging in six-week months
+calendar,Clear Meals,Modal date range defaults to viewed month; future and all buttons work independently of date inputs
 calendar,past date,Read-only meal details; recipe picker and save disabled; skip hidden
-calendar,today or future date,Recipe picker and save plus confirmed skip use existing POST endpoints
+calendar,today or future date,Overwrite or confirmed skip; swap available for two planned meals
 calendar,touch or no hover or below 992px,Small cell shortcuts hidden; day button opens full-size modal actions
 calendar,below 401px,Month heading uses its own row above previous and next navigation
 home,below 576px,Two-column cards with complete wrapping descriptions and 44px minimum button height
-shopping,long text,Content wraps without displacing Remove control
+shopping,long text,Item names wrap within the row
+shopping,actions,Clear List then Smart Export then Smart Export & Clear and a printable PDF by aisle note precede entry form and list
+shopping,narrow viewport,Scrollable keyboard-focusable table with shared column filter popovers
+shopping recipes projects,no native popovers,Hide filters until opened and show a single positioned menu above the table with the same search and Apply behavior
+shopping recipes projects,filter dismissal,Cancel or Escape or a second trigger tap or an outside tap discards draft changes
 projects,narrow viewport,Table scrolls within labeled focusable region with visible scroll hint
+projects,column filter,Popover fits viewport independently of table scrolling; value list scrolls within menu
+recipes,layout,Default scrollable table or responsive cards with shared filters and collapsed ingredient disclosures
+shopping,category correction,Inline pencil opens an aisle selector and restores focus when canceled
+workouts,planning,Push Pull and Legs tabs with a muscle summary and equipment per exercise
+workouts,workout duration,Six choices above Start workout default to 90 minutes and wrap to two rows below 375px
+workouts,active timing,Show planned minutes and set progress separately from actual elapsed time
+workouts,below 992px,Session controls above the lift list with timers in document flow
+workouts,phone,Fitness set table with rep defaults and gold Finish workout button showing set count
+workouts,set entry,Four labeled columns with grid lines and 44px weight and rep inputs
+workouts,set entry below 992px,Log directly above live PR goals
+workouts,mobile keyboard,Check visible height on weight or reps focus and viewport resize to reveal Log or Save while keeping the field visible
+workouts,exercise summary,Exercise complete card with chart and awards followed by a separate Extra set card when eligible
+workouts,workout overview,Collapsed disclosure with lift count retains its state across in-place saves and precedes Finish or Discard
+workouts,history,Expandable sessions with PR badges and a three-column weight record table
+workouts,form guide navigation,Blue underlined lift names open guides with Back to workout at both ends
+workouts,form guide above 820px,Illustration controls beside setup and movement instructions
+workouts,form guide through 820px,Stack animation and controls above the written guide with return links

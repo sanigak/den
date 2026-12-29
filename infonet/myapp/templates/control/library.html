@@ -1,0 +1,103 @@
+{% extends 'base.html' %}
+{% load static tz %}
+{% block title %}{{ label }} · Content library · Den{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'den/home-library.css' %}">
+{% endblock %}
+{% block content %}
+<div class="library">
+    <header>
+        <a href="{% url 'control_admin' %}">&larr; Den Admin</a>
+        <h1>Content library</h1>
+    </header>
+    <nav class="library-tabs" aria-label="Content library">
+        {% for key,name in sections %}
+            <a href="?section={{ key }}"{% if section == key %} aria-current="page"{% endif %}>{{ name }}</a>
+        {% endfor %}
+    </nav>
+    {% timezone zone %}
+    {% if notice %}
+        <p class="library-note">{{ notice }}</p>
+    {% else %}
+        <form class="library-search" method="get" role="search">
+            <input type="hidden" name="section" value="{{ section }}">
+            <label class="library-term">
+                <span class="sr-only">Search {{ label }}</span>
+                <input type="search" name="q" maxlength="100" value="{{ query }}" class="form-control"
+                       placeholder="{% if section == 'tv' %}Search bulletins{% elif section == 'meals' %}Recipe, type or YYYY-MM-DD{% elif section == 'groceries' %}Item or aisle{% else %}Recipe or protein{% endif %}">
+            </label>
+            {% if section == 'tv' %}
+                <label>
+                    <span class="sr-only">Bulletin availability</span>
+                    <select name="window" class="form-control">
+                        <option value="">All bulletins</option>
+                        {% for option in windows %}
+                            <option value="{{ option }}"{% if option == window %} selected{% endif %}>{{ option }}</option>
+                        {% endfor %}
+                    </select>
+                </label>
+            {% endif %}
+            <button type="submit" class="btn btn-secondary">Search</button>
+        </form>
+        <div class="library-caption">
+            {% if modified %}
+                <span>Shared broadcast schedule · Snapshot updated {{ modified|date:"M j, Y · g:i a" }}</span>
+            {% else %}
+                <span>Archived {{ label|lower }}, most recently removed first</span>
+            {% endif %}
+            {% if query or window %}<a href="?section={{ section }}">Clear filters</a>{% endif %}
+        </div>
+        {% if page %}
+            <section class="card" aria-label="{{ label }} results">
+                <div class="library-count">{{ page.start_index }}–{{ page.end_index }} of {{ page.paginator.count }}</div>
+                {% for row in page %}
+                    <article>
+                        {% if section == 'tv' %}
+                            <div class="library-meta">
+                                <span>{{ row.desk }}{% if row.area %} · {{ row.area }}{% endif %}</span>
+                                <span class="library-state library-{{ row.window|lower }}">{{ row.window }}</span>
+                            </div>
+                            <h2>{{ row.title }}</h2>
+                            <p>{{ row.detail }}</p>
+                            <p><strong>{{ row.notice }}</strong> · {{ row.source }}</p>
+                            <div class="library-stamp">{{ row.starts_at|date:"M j, Y · g:i a" }} to {{ row.expires_at|date:"M j, Y · g:i a" }}</div>
+                        {% else %}
+                            <div class="library-meta">
+                                {% if section == 'groceries' %}{{ row.category }}
+                                {% elif section == 'meals' %}{{ row.date|date:"D, M j, Y" }} · {{ row.get_plan_type_display }}
+                                {% else %}{{ row.get_protein_type_display }} · {{ row.get_frequency_display }}
+                                {% endif %}
+                            </div>
+                            <h2>
+                                {% if section == 'groceries' %}{{ row.content }}
+                                {% elif section == 'meals' %}
+                                    {% if row.plan_type == 'skip' %}Skipped meal{% else %}{{ row.recipe_name|default:"Unnamed meal" }}{% endif %}
+                                {% else %}{{ row.name }}{% endif %}
+                            </h2>
+                            {% if section == 'recipes' and row.ingredients %}
+                                <details>
+                                    <summary>{{ row.ingredients|length }} ingredient{{ row.ingredients|length|pluralize }}<span class="sr-only"> for {{ row.name }}</span></summary>
+                                    <ul>{% for ingredient in row.ingredients %}<li>{{ ingredient }}</li>{% endfor %}</ul>
+                                </details>
+                            {% endif %}
+                            <div class="library-stamp">
+                                Removed {{ row.removed_at|date:"M j, Y · g:i a" }}{% if row.removed_by %} by {{ row.removed_by }}{% endif %}{% if section != 'recipes' and row.removed_via %} · {{ row.get_removed_via_display }}{% endif %}
+                            </div>
+                        {% endif %}
+                    </article>
+                {% endfor %}
+            </section>
+            {% if page.has_other_pages %}
+                <nav class="library-pages" aria-label="Library pages">
+                    {% if page.has_previous %}<a href="{% querystring page=page.previous_page_number %}">&larr; Previous</a>{% endif %}
+                    <span>Page {{ page.number }} of {{ page.paginator.num_pages }}</span>
+                    {% if page.has_next %}<a href="{% querystring page=page.next_page_number %}">Next &rarr;</a>{% endif %}
+                </nav>
+            {% endif %}
+        {% else %}
+            <p class="library-note">{% if query or window %}No matching entries.{% elif section == 'tv' %}This snapshot contains no bulletins.{% else %}No archived {{ label|lower }} yet.{% endif %}</p>
+        {% endif %}
+    {% endif %}
+    {% endtimezone %}
+</div>
+{% endblock %}

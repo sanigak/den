@@ -12,6 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 BLOCKED_PARTS = {'.hardening', 'backups', 'openclaw-backup', 'infonetenv', '.venv', 'venv',
                  '__pycache__', 'staticfiles', 'node_modules', '.local', 'private', 'local-data'}
 BLOCKED_NAMES = {'secrets.json', 'owners.json', 'devices.json', 'device-owners.json', 'den-runtime.json',
+                 'hue_bridge.json', 'lights.json', 'bulletins.json',
                  'household-owners.json', 'tailscale-policy.json', 'live-url.txt', '.env', 'local.ps1'}
 SECRET = re.compile(r'sk-(?:ant|or)-[A-Za-z0-9_-]{30,}|gh[pousr]_[A-Za-z0-9]{30,}|'
                     r'github_pat_[A-Za-z0-9_]{50,}|-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----')
@@ -58,7 +59,7 @@ def check_files(names):
         if (set(parts) & BLOCKED_PARTS or path.name in BLOCKED_NAMES
                 or (path.name.startswith('.env.') and path.name != '.env.example')
                 or (parts[0] == 'config' and '.example.' not in path.name)
-                or re.search(r'\.(sqlite3.*|sqlite|db|zip|log|dpapi|pem|key|pyc)$', name, re.I)):
+                or re.search(r'\.(sqlite3.*|sqlite|db|zip|log|dpapi|pem|key|pyc|wav)$', name, re.I)):
             findings.append({'file': name, 'category': 'private or generated file'})
         if path.is_symlink() or not path.resolve().is_relative_to(ROOT):
             findings.append({'file': name, 'category': 'symlink or escaped path'})

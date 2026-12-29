@@ -78,6 +78,20 @@ class LanRequestTests(TestCase):
         self.addCleanup(override.disable)
         self.headers = {'HTTP_HOST':'192.168.50.10:8080', 'REMOTE_ADDR':'192.168.50.20'}
 
+    def test_den_tv_link_on_home_and_in_shared_navigation(self):
+        home = self.client.get('/', **self.headers)
+        self.assertContains(home, 'href="/tv/"', count=2)
+        self.assertContains(home, 'aria-label="Open Den TV"')
+        projects = self.client.get('/projects/', **self.headers)
+        self.assertContains(projects, 'href="/tv/"', count=1)
+        self.assertContains(self.client.get('/tv/', **self.headers), 'Back to Den')
+        feed = self.client.get('/tv/program/', **self.headers)
+        self.assertEqual(feed.json()['seconds'], 30)
+        self.assertEqual(feed['Cache-Control'], 'no-store')
+        for path in ('/tv/', '/tv/program/'):
+            outside = self.headers | {'REMOTE_ADDR': '192.168.51.20'}
+            self.assertEqual(self.client.get(path, **outside).status_code, 403)
+
     def test_lan_forms_require_csrf_and_an_exact_origin(self):
         client = Client(enforce_csrf_checks=True)
         page = client.get('/projects/', **self.headers)

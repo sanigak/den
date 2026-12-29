@@ -1,0 +1,169 @@
+{% extends 'control/shell.html' %}
+{% load tz %}
+{% block title %}Den Admin{% endblock %}
+{% block panel %}
+{% timezone zone %}
+<header class="hc-row"><h1>Den Admin</h1><a class="hc-link" href="{% url 'control' %}">← Home Control</a></header>
+<nav class="hc-actions hc-tabs" aria-label="Den Admin">
+    <a href="{% url 'control_overview' %}">Household &amp; timeline</a>
+    <a href="{% url 'control_checks' %}">Device checks</a><a href="{% url 'control_outputs' %}">Sound &amp; TV</a>
+    <a href="{% url 'control_diagnostics' %}">Diagnostics</a>
+    <a href="#routines">Routines</a><a href="#lights">Lights</a><a href="#devices">Listeners</a>
+    <a href="#settings">Preferences</a><a href="#activity">Activity</a><a href="{% url 'control_library' %}">Content library →</a>
+</nav>
+<div class="hc-band hc-row">
+    <div><strong>{{ controller }}</strong>
+        {% if demo %}<p>Practice changes stay in this development database.</p>
+        {% elif worker_ok %}<p>Routine worker checked in at {{ current.worker_seen|date:"g:i:s a" }}.</p>
+        {% else %}<p>Routine worker offline. Check the protected lighting configuration.</p>{% endif %}
+    </div>
+    <span>{% if hold %}Routines paused{% else %}{{ zone }}{% endif %}</span>
+</div>
+<section class="hc-panel" id="routines">
+    <div class="hc-row"><h2>Routines</h2><a class="btn hc-main" href="{% url 'control_rule_new' %}">New routine</a></div>
+    {% for rule in rules %}
+    <article class="hc-row hc-line">
+        <div><h3>{{ rule.name }} <small>{{ rule.status }}</small></h3>
+            <p>{{ rule.description }}{% if rule.door %} · {{ rule.door_name }}{% endif %} → {{ rule.output }}</p>
+            <small>{{ rule.day_text }} · {{ rule.start|time:"g:i a" }}{% if rule.end %} – {{ rule.end|time:"g:i a" }}{% endif %}</small>
+        </div>
+        <div class="hc-actions">
+            <a class="btn hc-soft" href="{% url 'control_simulate' rule.pk %}">Test</a>
+            <a class="btn hc-soft" href="{% url 'control_rule_edit' rule.pk %}">Edit</a>
+            <form method="post" action="{% url 'control_configure' %}" data-confirm-home="Remove this routine?">{% csrf_token %}
+                <input type="hidden" name="key" value="{{ rule.pk }}"><button name="action" value="delete_rule" class="btn hc-delete">Remove</button>
+            </form>
+        </div>
+    </article>
+    {% empty %}<p>Try a weekday welcome scene. New routines start in watch mode so you can review matches before switching lights.</p>{% endfor %}
+</section>
+<div class="hc-grid">
+<section class="hc-panel" id="lights">
+    <div class="hc-row"><h2>Lights &amp; scenes</h2>{% if lights %}<a href="{% url 'control_scene_new' %}">Create scene</a>{% endif %}</div>
+    {% if bridge %}<a class="btn hc-soft" href="{% url 'control_discovery' %}">Discover Hue lights</a>{% endif %}
+    {% for scene in custom %}
+    <div class="hc-line hc-row">
+        <a href="{% url 'control_scene_edit' scene.pk %}">{{ scene.name }}</a>
+        <form method="post" action="{% url 'control_configure' %}" data-confirm-home="Remove this scene?">{% csrf_token %}
+            <input type="hidden" name="key" value="{{ scene.pk }}"><button name="action" value="delete_scene" class="btn hc-delete">Remove</button>
+        </form>
+    </div>
+    {% endfor %}
+    {% for bulb in lights %}
+    <details class="hc-line"><summary>{{ bulb.name }} · {{ bulb.room }}</summary>
+        <form method="post" action="{% url 'control_configure' %}" class="hc-stack">{% csrf_token %}
+            <input name="key" type="hidden" value="{{ bulb.key }}">
+            <label>Name<input class="form-control" name="name" value="{{ bulb.name }}" maxlength="48" required></label>
+            <label>Room<input class="form-control" name="room" value="{{ bulb.room }}" maxlength="40" required></label>
+            <button name="action" value="light" class="btn hc-soft">Save light</button>
+        </form>
+    </details>
+    {% empty %}<p>Connect a Hue Bridge in the protected server settings. Home Assistant and a paired Bluetooth PC are also supported.</p>{% endfor %}
+    {% for name, status in signals %}<div class="hc-line hc-row"><strong>{{ name }}</strong>{{ status }}</div>{% endfor %}
+</section>
+<section class="hc-panel" id="devices" data-room-url="{% url 'control_room_status' %}">
+    <h2>Listeners</h2>
+    <p>Approve a device ID from Home Control. Only select signals you want to receive.</p>
+    {% for item in listeners %}
+    <article class="hc-line">
+        <div class="hc-row">
+            <h3>{{ item.name }}</h3>
+            <form method="post" action="{% url 'control_configure' %}" data-confirm-home="Revoke this device and disable routines that depend on it?">{% csrf_token %}
+                <input type="hidden" name="key" value="{{ item.pk }}"><button name="action" value="revoke" class="btn hc-delete">Revoke</button>
+            </form>
+        </div>
+        <small>{{ item.permissions|join:", "|default:"Heartbeat only" }}{% if item.seen %} · Last check-in {{ item.seen|date:"M j, g:i a" }}{% elif 'room_activity' not in item.scopes and not item.camera %} · No check-in yet{% endif %}</small>
+        {% if 'presence' in item.scopes %}<p>Last report · <strong>{{ item.presence|default:"No recent status" }}</strong></p>{% endif %}
+        {% if item.candidate %}<p>Possible door sound at {{ item.candidate|date:"g:i:s a" }} · Watch only</p>{% endif %}
+        {% if 'room_activity' in item.scopes %}
+        <p data-room-listener="{{ item.pk }}">
+            <strong data-room-state>{% if item.room_reading.status == 'active' %}Recent room activity{% elif item.room_reading.status == 'quiet' %}No recent activity{% else %}No recent reading{% endif %}</strong><span data-room-time>{% if item.room_reading.time %} · {{ item.room_reading.time }}{% endif %}</span>
+            <noscript> · <a href="{% url 'control_admin' %}#devices">Refresh</a></noscript>
+        </p>
+        <small>Quiet does not mean empty.</small>
+        {% endif %}
+        {% for label, value in item.reports %}<p>{{ label }} · {{ value }}</p>{% endfor %}
+        {% for field, reading in item.camera.items %}
+        <p data-room-listener="{{ item.pk }}" data-camera-scope="{{ field }}">
+            {% if field == 'ambient_light' %}Relative light{% else %}Desk{% endif %} ·
+            <strong data-room-state>{{ reading.label|default:"No recent reading" }}</strong><span data-room-time>{% if reading.time %} · {{ reading.time }}{% endif %}</span>
+        </p>
+        {% endfor %}
+        {% if item.camera %}
+        <small>Estimates from this camera’s view only. A clear desk can still have someone nearby.</small>
+        <noscript><a href="{% url 'control_admin' %}#devices">Refresh</a></noscript>
+        {% endif %}
+        <details data-capabilities>
+            <summary>Permissions &amp; timeline</summary>
+            <form method="post" action="{% url 'control_configure' %}" class="hc-stack">{% csrf_token %}
+                <input type="hidden" name="key" value="{{ item.pk }}">
+                <fieldset><legend>{{ item.name }}</legend>
+                <label class="hc-check"><input type="checkbox" name="history"{% if item.history %} checked{% endif %}>
+                    Keep {% if 'presence' in item.scopes %}home and away{% else %}PC status{% endif %} changes in the timeline</label>
+                {% if 'presence' not in item.scopes %}
+                    {% for key, name in capabilities %}
+                    <label class="hc-check"><input type="checkbox" name="capability" value="{{ key }}"{% if key in item.scopes %} checked{% endif %}> {{ name }}</label>
+                    {% endfor %}
+                {% endif %}
+                </fieldset>
+                <small>These choices leave devices stopped until someone starts the helper. Removing a required permission disables dependent routines. Existing history follows your retention preference.</small>
+                <button name="action" value="capabilities" class="btn hc-soft">Save listener preferences</button>
+            </form>
+        </details>
+        {% if 'presence' not in item.scopes %}
+        <details data-camera-permissions>
+            <summary>Camera permissions</summary>
+            <form method="post" action="{% url 'control_configure' %}" class="hc-stack">{% csrf_token %}
+                <input type="hidden" name="key" value="{{ item.pk }}">
+                <fieldset>
+                    <legend>Allow readings from {{ item.name }}</legend>
+                    <label class="hc-check"><input type="checkbox" name="scopes" value="ambient_light"{% if 'ambient_light' in item.scopes %} checked{% endif %}> Relative light</label>
+                    <label class="hc-check"><input type="checkbox" name="scopes" value="desk_occupancy"{% if 'desk_occupancy' in item.scopes %} checked{% endif %}> Desk occupancy</label>
+                </fieldset>
+                <small>Run <strong>Den Camera.cmd</strong> on that PC to share labels. Live readings expire after 30 seconds. The timeline can retain label changes if enabled.</small>
+                <button name="action" value="camera" class="btn hc-soft">Save camera permissions</button>
+            </form>
+        </details>
+        {% endif %}
+    </article>
+    {% endfor %}
+    <details class="hc-line"><summary>Enroll a device</summary>
+        <form method="post" action="{% url 'control_configure' %}" class="hc-stack">{% csrf_token %}
+            <label>Device name<input class="form-control" name="name" required maxlength="48" placeholder="Office PC"></label>
+            <label>Enrolled device ID<input class="form-control" name="node" required maxlength="64" placeholder="{{ user_device }}"></label>
+            <fieldset><legend>PC signals or phone check-in</legend>
+            {% for key, name in scopes %}<label class="hc-check"><input type="checkbox" name="scopes" value="{{ key }}"> {{ name }}</label>{% endfor %}
+            </fieldset>
+            <small>Leave all unchecked for a heartbeat only. For phones select Home or away alone.</small>
+            <small>Door sound reports require a separate local detector. Den receives a single signal and can only log a match with an arrival.</small>
+            <small>Room activity shows the latest active or quiet reading for 30 seconds. Den receives no audio.</small>
+            <small>Camera readings are optional. Granting permission leaves the camera off. Run <strong>Den Camera.cmd</strong> on that PC to start.</small>
+            <button name="action" value="enroll" class="btn hc-main">Enroll listener</button>
+        </form>
+    </details>
+</section>
+<section class="hc-panel" id="settings">
+    <h2>Preferences</h2>
+    <form method="post" action="{% url 'control_configure' %}" class="hc-stack">{% csrf_token %}
+        <label class="hc-check"><input type="checkbox" name="paused"{% if current.paused %} checked{% endif %}>Pause all routines</label>
+        <label>Activity history<select name="retention" class="form-control">
+            {% for n in retention_choices %}<option value="{{ n }}"{% if current.retention == n %} selected{% endif %}>{{ n }} days</option>{% endfor %}
+        </select></label>
+        <small>Up to 1,000 events. Shortening history removes older events on save.</small>
+        <button class="btn hc-soft" name="action" value="preferences">Save preferences</button>
+    </form>
+</section>
+<section class="hc-panel">
+    <h2>Shared content</h2>
+    <p>Find past shopping items, meal plans, recipes and bulletins from the shared Den TV program.</p>
+    <a class="btn hc-soft" href="{% url 'control_library' %}">Browse content library →</a>
+</section>
+</div>
+<section id="activity" class="hc-panel">
+    <div class="hc-row"><h2>Recent activity</h2><a href="{% url 'control_admin' %}#activity">Refresh</a></div>
+    {% for event in events %}
+    <div class="hc-event"><small>{{ event.at|date:"M j, g:i:s a" }}</small><strong>{{ event.actor }}</strong><span>{{ event.detail }}</span><b>{{ event.status|capfirst }}</b></div>
+    {% empty %}<p>Saved changes, routine decisions and light commands will appear here.</p>{% endfor %}
+</section>
+{% endtimezone %}
+{% endblock %}

@@ -1,0 +1,12 @@
+interface,field,type,constraints,meaning
+render,events,list,1 to 40 dictionaries with only at and group and samples,Source order determines review order
+event,at,string,Unique local YYYY-MM-DDTHH:MM:SS.sss with a valid calendar date,Time of candidate sound
+event,group,string,Printable nonblank 1 to 100 characters,Window description shown on screen
+event,samples,bytes,8000 through 80000 bytes in whole 16-bit little-endian signed mono samples at 8 kHz,Short audio excerpt
+render,result,string,Standalone HTML to save privately as UTF-8,Includes WAV audio and 96 relative waveform bars per clip
+render,errors,ValueError,Invalid event shape or field or duplicate timestamp,No partial worksheet or private data in message
+browser,playback,local data URI,Manual start only and navigation ends audio,No network access or microphone input
+browser,edits,in-memory map,Keyed by timestamp until reload or close,No persistent local storage
+door-labels.json,root,array,Explicit download with 1 through 40 labeled entries in input order,Unmarked clips omitted
+entry,at,string,Unmodified local candidate timestamp,Join key for local review
+entry,label,string,open or close or other or unsure,Reviewer judgment for the selected sound

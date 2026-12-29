@@ -12,15 +12,15 @@ The hardened deployment's access boundary and shared limits are in `security.md`
 
 ## Data contract
 
-`HouseholdProject` stores the six entry fields plus completion state and creation
+`HouseholdProject` stores the entry fields, assignees, due date, completion state and creation
 time in `myapp_householdproject`. See `schema/household_projects.csv` for field
 types, defaults, choices, and limits. Type means the project category;
 both small tasks and larger projects use the same record. Choices are Maintenance,
 Repair, Cleaning, Organization, App/Tech Idea, AMA, and Other. App/Tech Idea and
 AMA replace the retired Home improvement and Yard & garden options.
 
-Records sort by active before completed, urgency descending, scheduled start
-ascending with unscheduled records last, then creation time and ID descending.
+The projects table initially orders records by scheduled start descending with
+unscheduled records last. Ties use creation time and ID descending.
 Scheduled start is a date, without a time or timezone. Estimated days is a manual
 estimate, supports tenths of a day, and does not calculate an end date.
 
@@ -28,7 +28,7 @@ estimate, supports tenths of a day, and does not calculate an end date.
 
 The projects home screen shows only the project list, with Active selected by
 default. Completed and All remain explicit filters. A full-width table shows
-name, type, urgency, scheduled start, estimated time, and comment count. Project
+name, type, urgency, scheduled start, estimated time, assignees, due date, overdue status and comment count. Project
 names and row clicks open the detail page; comment links open its comments.
 On narrow screens the table scrolls horizontally within its own region, with
 a hint explaining how to reach every column. Shared layout and modal behavior
@@ -45,8 +45,45 @@ values until navigation or a successful submission.
 The detail page shows the description, schedule, estimate, category, urgency,
 completion state, and comment thread. Edit, completion/reopening, and confirmed
 deletion are available there. These actions no longer appear on list rows.
-The existing data, ordering, write endpoints, and comment attribution are unchanged.
 See `schema/project_screens.csv` for the screen and form-state contract.
+
+## Assignments
+
+The add and edit forms accept any combination of household members, including
+everyone or nobody. A project stores a distinct list of display names. The
+detail page shows the same assignments. The protected device-map refresh
+publishes member names from household owners and their configured device
+assignments, including people with no currently online device. The list is
+available on LAN too. Choosing an assignee does not establish the submitter's identity.
+An existing assignment stays selectable if the person's name leaves the roster.
+Development can read a private owner file or use the two synthetic demo names.
+
+A project is overdue when incomplete and its optional due date precedes today
+in the household time zone. A project due today, a completed project, or one
+without a deadline shows No. Migration 0014 leaves existing projects unassigned
+with an empty due date.
+
+## Table controls
+
+The filter bar searches displayed values and opens the same type, urgency,
+schedule, estimate, assignee, due date and overdue menus as the headers.
+Assignee choices match individual people on shared projects. Choosing
+Unassigned matches an empty assignment list. Search intersects all applied filters.
+
+Click a column name to sort ascending, then click again to reverse it. The arrow
+marks the current sort. Urgency follows Low, Normal, High, Urgent. Estimates and
+comment counts sort numerically, dates chronologically, and project names and
+types by their displayed text. Missing dates and estimates go last in either
+direction. Equal values retain the initial schedule order.
+
+Each heading has a separate filter dropdown. Search the distinct values,
+select any combination, and choose Apply. Search limits Apply to the matching
+checked values. Select all affects the visible choices. Within a column any
+selected value matches. Across columns a project must match every active filter.
+Unscheduled and unestimated values can be selected directly. Cancel, Escape, or
+clicking outside dismisses the draft. Applied filters are marked on their buttons.
+Clear all filters restores every row in the current status view and keeps its sort.
+Controls operate on the loaded status view. A new page load starts with the default sort.
 
 ## Request flow
 
@@ -149,8 +186,8 @@ service verification are recorded separately in `hardening-verification.md`.
 
 ## Validation
 
-`HouseholdProjectForm` accepts only the six entry fields. Name, type, and urgency
-are required; description, scheduled start, and estimated days can be blank.
+`HouseholdProjectForm` accepts the documented entry fields. Name, type and urgency
+are required. Description, assignees, scheduled start, due date and estimated days can be blank.
 Descriptions are limited to 10,000 characters and stored projects to 2,000.
 Creation checks capacity in an IMMEDIATE SQLite transaction; editing and deletion
 remain available at the cap. Global POST budgets also apply.

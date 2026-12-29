@@ -1,0 +1,10 @@
+interface,field,type,constraints,meaning
+sample,fields,collection,Only requested recognized keys,One latest sample with unknown readings omitted
+sample,diagnostic,optional callback,Channel key and elapsed seconds and availability and error class or empty string,No raw values
+sample,display,string,on or off or locked,Session lock takes priority and dimmed counts as on
+sample,audio,string,playing or silent,Default multimedia output peak reaches 0.001 over up to nine samples at 25 ms
+sample,fullscreen,string,yes or no,Foreground client bounds within one pixel of monitor
+sample,gaming,string,yes or no,Case insensitive foreground image base name match
+sample,den_tv,string,running or stopped,Static Den TV player signature or both local connections refused
+game_path,games.txt,Path,LOCALAPPDATA/Den/games.txt or ValueError,Private UTF-8 list up to 16384 bytes with exact exe names and optional hash comments
+station,GET /,HTTP,127.0.0.1 on 8765 then 18765 with 2.5 second timeout and no redirects and at most 1024 bytes,Static shell only with unknown replies omitted

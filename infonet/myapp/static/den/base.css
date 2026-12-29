@@ -285,6 +285,16 @@ img { max-width: 100%; }
     .navbar { max-height: 100vh; max-height: 100dvh; overflow-y: auto; }
 }
 
+@media (min-width: 992px) {
+    .navbar-collapse { min-width: 0; }
+    .navbar-nav { flex-wrap: wrap; justify-content: flex-end; }
+    .navbar-nav .nav-link { white-space: nowrap; }
+}
+
+@media (min-width: 992px) and (max-width: 1199.98px) {
+    .navbar-nav .nav-link { padding-inline: .625rem !important; }
+}
+
 @media (pointer: coarse), (max-width: 991.98px) {
     .btn, .nav-link { min-height: 44px; }
     input, select, textarea, .form-control { font-size: 1rem; }

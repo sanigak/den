@@ -16,6 +16,8 @@
             <h1>{{ project.name }}</h1>
             {% if project.description %}<p class="project-description">{{ project.description }}</p>{% endif %}
             <dl class="project-meta">
+                <div><dt>Assignees</dt><dd>{{ project.assignees|join:", "|default:"Unassigned" }}</dd></div>
+                <div><dt>Due date</dt><dd>{{ project.due_date|date:"M j, Y"|default:"No due date" }}</dd></div>
                 <div>
                     <dt>Scheduled start</dt>
                     <dd>{% if project.scheduled_start %}<time datetime="{{ project.scheduled_start|date:'Y-m-d' }}">{{ project.scheduled_start|date:"M j, Y" }}</time>{% else %}Not scheduled{% endif %}</dd>

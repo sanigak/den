@@ -1,0 +1,7 @@
+component,field,type,constraints,meaning
+tv_trivia.json,root,array,nonempty UTF-8 JSON list of trivia objects,Local question bank for Den TV
+trivia,category,string,1 to 30 printable characters,Topic label
+trivia,question,string,1 to 107 printable characters and unique ignoring case,Question for first 15 seconds
+trivia,answer,string,1 to 53 printable characters,Short answer in second half
+trivia,detail,string,1 to 144 printable characters,Explanation or additional fact in second half
+trivia,source,optional string,absolute HTTPS URL with hostname and no credentials or whitespace,Reference for a fact or further reading

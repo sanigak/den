@@ -1,0 +1,64 @@
+<form action="{{ update }}" method="post" class="gym-entry" data-ajax>
+    {% include 'workouts/fields.html' %}
+    {% if edit %}<input type="hidden" name="number" value="{{ edit }}">{% endif %}
+    <table class="gym-sheet" aria-label="Working sets for {{ current.exercise.name }}">
+        <thead>
+            <tr>
+                <th scope="col">Set</th>
+                <th scope="col">Weight (lb)</th>
+                <th scope="col">Reps</th>
+                <th scope="col">Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for row in sheet %}
+                {% if row.active %}
+                    <tr class="gym-now">
+                        <th scope="row">{{ row.number }}</th>
+                        <td>
+                            <label class="gym-load{% if weight == None or edit %} gym-blank{% endif %}">
+                                <span class="sr-only">Weight ({{ current.exercise.unit }})</span>
+                                <input id="lb" name="lb" type="number" min="0" max="{{ max_lb }}" step="0.5" inputmode="decimal" placeholder="lb" required {% if weight != None %}value="{{ weight|floatformat:'-1' }}"{% endif %}>
+                                <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 16 16 4a2.8 2.8 0 0 1 4 4L8 20l-5 1zM14 6l4 4"/></svg>
+                            </label>
+                        </td>
+                        <td>
+                            <label class="sr-only" for="reps">Reps completed for set {{ row.number }}{% if not edit %}. Leave blank for {{ current.reps }} reps.{% endif %}</label>
+                            <input id="reps" name="reps" type="number" min="1" max="{{ max_reps }}" inputmode="numeric" {% if edit %}value="{{ row.entry.reps }}" required{% else %}placeholder="{{ current.reps }}"{% endif %}>
+                        </td>
+                        <td>{% if edit %}Edit{% else %}Now{% endif %}</td>
+                    </tr>
+                {% elif row.entry %}
+                    <tr class="gym-saved">
+                        <th scope="row">{{ row.number }}{% if row.entry.awards.one_rm %} <b class="gym-star" aria-label="Estimated 1RM record">★</b>{% elif row.entry.awards.prior_reps %} <small>PR</small>{% endif %}</th>
+                        <td>{{ row.entry.lb|floatformat:"-1" }}</td>
+                        <td>{{ row.entry.reps }}</td>
+                        <td><a href="?slot={{ current.slot }}&amp;edit={{ row.number }}" aria-label="Edit set {{ row.number }}">Edit</a></td>
+                    </tr>
+                {% else %}
+                    <tr class="gym-later">
+                        <th scope="row">{{ row.number }}</th>
+                        <td>{{ current.lb|floatformat:"-1"|default:"—" }}</td>
+                        <td>{{ current.reps }}</td>
+                        <td></td>
+                    </tr>
+                {% endif %}
+            {% endfor %}
+        </tbody>
+    </table>
+    {% if edit %}
+        <button class="gym-button" name="action" value="edit">Save set {{ edit }}</button>
+        <div class="gym-line">
+            <a href="?slot={{ current.slot }}">Cancel</a>
+            <button class="gym-link" formnovalidate name="action" value="remove" data-confirm="Remove this set?">Remove set</button>
+        </div>
+    {% elif active_number %}
+        <div class="gym-goals" data-bests="{{ best_reps }}" data-loads="{{ winning_loads }}" aria-live="polite" hidden>
+            <div><span>For a rep PR</span><strong id="rep-goal"></strong><small id="rep-best"></small></div>
+            <div><span><b class="gym-star" aria-hidden="true">★</b> For a 1RM PR</span><strong id="max-goal"></strong><small id="max-best" data-best="Best · {{ personal_best.estimate|floatformat:'-1' }} lb"></small></div>
+        </div>
+        <button class="gym-button" name="action" value="log">
+            {% if current.complete %}Log extra set{% else %}Log set {{ active_number }} of {{ work_sets }}{% endif %}
+        </button>
+    {% endif %}
+</form>

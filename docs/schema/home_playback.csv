@@ -1,0 +1,16 @@
+interface,field,type,constraints,meaning
+play,client,object,HueBridge with selected lights,Read restorable state and send lamp commands
+play,keys,sequence,1 to 8 unique configured light keys,Defines the order of each frame's looks
+play,frames,sequence,1 to 24 frames and at most 36000 ms total holds,Validate all before making requests
+frame,hold,integer,1000 to 36000 ms,Minimum time from acknowledged setting to next setting per lamp including fade
+frame,fade,integer,0 to 30000 ms and no longer than hold,Zero gives an immediate change
+frame,looks,sequence,One color and brightness pair per lamp in key order,Individual settings for this step
+look and apply,color,string or integer or null,Hex RGB #rrggbb except black or 2000 to 6500 kelvin or null,Null changes brightness without selecting a new color
+look and apply,brightness,integer,1 to 100,Percent brightness with power on
+apply,duration,integer,0 to 30000 ms default 0,Transition time for this setting
+apply,result,none,Raises HomeAssistantError on invalid setting or adapter failure,One static command without batch pacing
+play,cancelled,callable,Zero arguments returns true to stop,Checked before reads and effect writes and during waits
+play,pace,seconds,At least 0.125 between write starts including cleanup,No catch-up steps
+play,budget,seconds,50 including estimated restoration time,Stop new steps early if the remaining budget is low
+play,snapshot,object,Starting on and brightness and xy and kelvin from read_look,In memory only and restored once per attempted light
+play,result,string,sent or cancelled or failed or partial,Partial on uncertain delivery or restoration failure

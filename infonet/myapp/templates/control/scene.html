@@ -1,0 +1,26 @@
+{% extends 'control/shell.html' %}
+{% block panel %}
+<div class="hc-narrow">
+    <a href="{% url 'control_admin' %}">← Den Admin</a>
+    <h1>{% if scene.pk %}Edit{% else %}Create{% endif %} scene</h1>
+    <form class="hc-panel hc-stack" method="post">{% csrf_token %}
+        <label>Scene name<input class="form-control" maxlength="48" name="name" value="{{ scene.name }}" required></label>
+        <p>Set brightness from 1 to 100%. Use 0 to turn a light off. Blank leaves it alone.</p>
+        {% if color_enabled %}<small>Pick a different color for each light, or keep its current color. Saving a scene leaves the lights alone.</small>{% endif %}
+        {% for light in lights %}
+        <div>
+        <label class="hc-level"><span>{{ light.name }} · {{ light.room }}</span>
+            <input class="form-control" type="number" name="level_{{ light.key }}" min="0" max="100" step="1" inputmode="numeric" placeholder="–" value="{{ light.level }}"> %</label>
+        {% if color_enabled %}
+        <select class="form-control" name="color_{{ light.key }}" aria-label="Color for {{ light.name }}">
+            <option value="">Keep current color</option>
+            {% if light.other_color %}<option value="{{ light.color }}" selected>{{ light.color }}</option>{% endif %}
+            {% for value, name in colors %}<option value="{{ value }}"{% if light.color == value %} selected{% endif %}>{{ name }}</option>{% endfor %}
+        </select>
+        {% endif %}
+        </div>
+        {% endfor %}
+        <button class="btn hc-main">Save scene</button>
+    </form>
+</div>
+{% endblock %}

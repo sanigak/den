@@ -1,0 +1,13 @@
+interface,field,type,constraints,meaning
+parse_draft,text,string,1 to 200 printable characters,Match one complete supported sentence
+parse_draft,triggers,object,Current trigger key to display name,Requires clock or one matching phone or sunset sensor
+parse_draft,scenes,object,Current scene key to display name,Requires one exact label after case and space normalization
+initial,name,string,Current scene label,Suggested editable routine name
+initial,trigger,string,Existing clock or phone:source or sensor:source key,Only sunset is recognized among sensors
+initial,days,array,Strings 0 Monday through 6 Sunday,Weekdays or weekends or all seven by default
+initial,start,string,HH:MM,Exact clock time or inclusive window start
+initial,end,string,HH:MM or empty for clock,Exclusive same-day end with sunset default 23:59
+initial,scene,string,Existing scene key,Only the selected scene
+initial,mode,string,observe,Watch only on every draft
+initial,door,string,Empty,No implicit door selection
+failure,error,ValueError,Generic fixed message,Unknown ambiguous malformed or unsupported sentence returns no draft

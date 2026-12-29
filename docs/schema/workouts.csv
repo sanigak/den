@@ -1,0 +1,55 @@
+record,field,type,constraints,description
+Workout,athlete,string,1 to 64 printable characters,Verified display name or local development Demo
+Workout,focus,string,push or pull or legs for new sessions,Legacy full upper and lower retained on stored workouts
+Workout,mix,integer,0 to 3 for current plans and 0 to 2 for legacy,Separate zero-based rotation per workout type
+Workout,started_at,datetime,UTC required,Server time on start
+Workout,finished_at,datetime,UTC or null,At most one null per athlete
+Workout,revision,integer,Starts at 1,Incremented on each persisted change
+Workout,lifts,JSON array,3 to 13 unique exercises in odd counts,Ordered plan and actual sets with fixed list length determining planned minutes
+lift,key,string,Stable training.CATALOG key,Selects exercise name and equipment and rep range
+lift,lb,number or null,0 to 2000 in steps of 0.5,Target pounds or initial calibration
+lift,reps,integer,Within exercise range,Target reps per working set
+lift,reason,string,Server generated,Explanation of target at planning or swap
+lift,skipped,boolean,Initially false,Advance past uncompleted sets
+lift,sets,JSON array,0 to 8,Logged working sets in entry order
+set,at,integer,UTC epoch milliseconds,Server time of initial log preserved on edit
+set,lb,number,0 to 2000 in steps of 0.5,Actual pounds per dumbbell or total bar or displayed load
+set,reps,integer,1 to 100,Actual repetitions per side where indicated
+preview,focus and mix,query or form,push pull legs and 1-based mix 1 to 4,Default to the next day and its next mix
+preview,minutes,query or start form,30 to 180 in steps of 30 with default 90,Select duration and rebuild the same planned lifts on start
+active,timing,derived,3 5 7 9 11 or 13 lifts,Map to 30 60 90 120 150 or 180 minutes independently of elapsed time
+start,last,form,Latest completed ID or empty,Protects against replay after completion
+update,revision,form,Current revision required,Reject stale changes with 409
+update,action,form,log edit remove swap skip finish discard,Finish requires sets and discard requires none
+update,slot,integer,1 through saved lift count up to 13,Required except finish and discard
+update,number,integer,1 to logged count,Required for edit and remove
+update,key,string,Any unused catalog key,Required for swap before logging any set in the slot
+update,lb,form,Same as set,Required for log and edit
+update,reps,form,1 to 100 when provided,New sets use lift.reps if blank or omitted and edits require explicit reps
+dashboard,slot and edit,query,Optional 1-based lift and logged set,Show lift or edit form
+history,page,query,10 completed sessions per page,Newest first
+history,lift,query,Optional catalog key,All-time records and recent 1RM and heaviest-set charts
+history,records,query,1,All-time personal records for each exercise with completed sets
+suggestion,lb,derived,0 to 2000 lb or null,Latest exact sets or reduced comparable load or calibration
+swap,groups,derived,Unused catalog keys,Similar muscles first then everything else
+record,best,derived,Per athlete and exercise with positive weight and 1 to 15 reps,Highest unrounded estimated 1RM with source set and first workout date
+record,by_weight,derived,Per athlete and exercise and exact half-pound load,Highest reps and first workout date including zero load
+set_display,awards,derived,Recomputed in session order,First or improved estimated 1RM and independent improvements at each weight
+dashboard,summary,query,1 with a 1-based slot,Show summary for complete or partially skipped lift unless editing
+active,sheet,derived,Up to eight numbered rows,Recommended pounds or calibration and optional rep override on new sets
+exercise,unit,derived,By equipment,Barbells display lb and other equipment retains its load qualifier
+active,best_reps,derived,Exact weight to highest completed rep count,One more rep wins until the 100 rep limit
+active,winning_loads,derived,Empty or 15 minimum half-pound loads by rep count,First threshold met at the entered weight beats the unrounded 1RM
+summary,extra set,derived,After recommended sets and below eight logged sets,Separate card with one active row for the next set before Workout overview
+fitness,route,path,/fitness/ or legacy /workouts/,Generated links use /fitness/ and both prefixes share the same views
+summary,upcoming,derived,Next unskipped incomplete slot or null,Continue manually or review workout
+trend,points,derived,Up to eight qualifying sessions per athlete and exercise,Best estimated 1RM with date and source set in chronological order
+trend,current,boolean,True only for an eligible active session,Compare the latest estimate with the preceding qualifying session
+form_guide,key,path,One training.CATALOG key,Look up the same key in lift_guides.GUIDES and the animation poses
+form_guide,back,derived,Validated Fitness return path,Back to workout at both ends of each guide preserves the source context
+form_guide,slot and edit,query,Slot 1 to 13 and optional set 1 to 8,Return to the selected lift or edit screen
+form_guide,summary,query,1 with a slot when not editing,Return to the exercise summary
+form_guide,focus and mix and minutes,query,Current focus and mix 1 to 4 with optional valid duration without a slot,Return to the same preview
+guide,setup and move and check,text,Nonempty for each key,Exercise-specific technique and form check
+guide,source and url,text,Named HTTPS example,Opened explicitly without sending referrer or workout fields
+guide,position,client,0 to 1000,Local loop progress shared between angles with manual pause and half speed

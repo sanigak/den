@@ -26,11 +26,14 @@ pip; environments and cached wheels are not committed to the source repository.
 | anyio | 4.15.1 | MIT | [License](docs/third-party/anyio/licenses/LICENSE) |
 | asgiref | 3.12.1 | BSD-3-Clause | [License](docs/third-party/asgiref/licenses/LICENSE) |
 | certifi | 2026.7.22 | MPL-2.0 | [License](docs/third-party/certifi/licenses/LICENSE) |
+| charset-normalizer | 3.5.3 | MIT | [License](docs/third-party/charset-normalizer/licenses/LICENSE) |
 | django | 6.0.8 | BSD-3-Clause | [License](docs/third-party/django/licenses/LICENSE) |
 | h11 | 0.16.0 | MIT | [License](docs/third-party/h11/licenses/LICENSE.txt) |
 | httpcore | 1.0.9 | BSD-3-Clause | [License](docs/third-party/httpcore/licenses/LICENSE.md) |
 | httpx | 0.28.1 | BSD-3-Clause | [License](docs/third-party/httpx/licenses/LICENSE.md) |
 | idna | 3.19 | BSD-3-Clause | [License](docs/third-party/idna/licenses/LICENSE.md) |
+| Pillow | 13.0.0 | MIT-CMU and bundled library notices | [License](docs/third-party/pillow/licenses/LICENSE) |
+| ReportLab | 5.1.0 | BSD | [License](docs/third-party/reportlab/licenses/LICENSE) |
 | sqlparse | 0.6.0 | BSD-3-Clause | [License](docs/third-party/sqlparse/licenses/LICENSE) |
 | typing-extensions | 4.16.0 | PSF-2.0 | [License](docs/third-party/typing-extensions/licenses/LICENSE) |
 | tzdata | 2026.3 | Apache-2.0 | [License](docs/third-party/tzdata/licenses/LICENSE) |

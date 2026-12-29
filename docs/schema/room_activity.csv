@@ -1,0 +1,26 @@
+interface,field,type,constraints,meaning
+levels,samples,ndarray,1D mono int16 at 8000 Hz,Trailing fraction of a second discarded
+levels,result,ndarray,One row per complete second and five columns,Ascending frame ranks 5 25 45 50 in dBFS then mean absolute adjacent change in dB
+classify,rows,ndarray,Five columns from levels,Uses zero-based column 2
+classify,result,float array,1 if at least 6 of 15 seconds at or above -34 dBFS else 0,One decision per second and NaN for incomplete or nonfinite loudness windows
+minutes,states,float array,One dimension with length divisible by 60,Trailing activity decisions
+minutes,result,list of int or None,0 through 60 per observed minute,Any missing second makes the entire minute missing
+timeline,root,Path,Absolute local recorder archive directory,Completed recordings only
+timeline,start and end,datetime,Increasing naive whole seconds up to eight days,Inclusive start and exclusive end
+timeline,workers,int,1 through 8 default 4,Local FFmpeg decode workers
+timeline,result,tuple,float32 matrix with five columns and failed file count,Gap or unreadable seconds padded with NaN
+timeline,errors,ValueError,Invalid interval or directory or overlap or missing FFmpeg,No partial matrix on setup failure
+main,--recorder,Path,Local project default sibling audio_recorder,Requires recorder.py and recordings directory and bin/ffmpeg.exe
+main,--origin,string,Validated agent origin exclusive with --test-den,Optional only for sending to Den
+main,--test-den,flag,Private HTTPS origin ending in .ts.net from deploy/live-url.txt,Two-minute test used by Test Room Sound.cmd
+main,--seconds,int,10 through 3600 default 120 and overridden to 120 by --test-den,Time budget in seconds
+main,errors,exit code,2 for bad arguments or project or private address,Ctrl+C stops watching
+growing,root and now,Path and datetime,Current and preceding six minutes of local dates,One regular in-progress Ogg with start from 315 seconds ago to 8 seconds ahead
+growing,result,tuple or None,Start timestamp and path for one candidate,Missing or ambiguous files yield None
+audio,path and exe,Paths,At most 3 MiB with OggS signature,Local read then decode via pipe with four-second timeout
+audio,result,ndarray,Mono 8000 Hz signed little-endian int16 up to 307 seconds,Decode failure raises ValueError or OS or subprocess error
+recent,root and exe and now,Paths and datetime,1 through 305 complete seconds in current file,Use one contiguous previous chunk if needed for a full window
+recent,result,tuple or None,Whole-second end within 8 seconds of local clock and state active or quiet,Unavailable window yields None
+watch,root and exe and seconds and origin,Paths and int and optional string,Local output by default,Poll after approximately three seconds and skip failed reads
+watch,delivery,single form field,First fresh reading then changes or fresh heartbeat after 10 seconds,Only room_activity reaches Den and failed samples are discarded
+watch,stopping,monotonic time or interrupt,No startup registration or replay,No changes to underlying recorder

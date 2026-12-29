@@ -1,0 +1,24 @@
+component,field_or_input,contract
+MealPlan,date,Calendar date with at most one active assignment
+MealPlan,recipe,Nullable recipe link retained when a recipe is archived in the app
+MealPlan,recipe_name,Recipe name at entry or migration up to 200 characters; blank for a skip or unavailable recipe
+MealPlan,plan_type,Generated or manual meal or skip day
+MealPlan,shifted_from,Previous archived assignment ID for a skip-induced shift or two-date exchange; otherwise null
+MealPlan,created_at,Server UTC entry time; null for rows predating history
+MealPlan,added_via,generate or swap or skip or shift or exchange; blank for legacy entries
+MealPlan,added_by,Verified household name at entry up to 64 characters; blank when unknown
+MealPlan,added_device_id,Verified enrolled device ID at entry up to 64 characters; blank when unknown
+MealPlan,removed_at,First removal in server UTC; null means active
+MealPlan,removed_via,range or future or all or regenerate or swap or shift or exchange or recipe_delete; blank while active
+MealPlan,removed_by,Verified household name at removal up to 64 characters; blank when unknown
+MealPlan,removed_device_id,Verified enrolled device ID at removal up to 64 characters; blank when unknown
+POST /planner/clear/,scope,Explicit range or future or all; invalid input returns 400 without archival
+POST /planner/clear/,start_date and end_date,Required inclusive ISO dates for range; shortcuts ignore these fields
+POST /planner/clear/,calendar_month,Optional ISO date for redirect to displayed month; invalid value returns 400 before archival
+scheduler,identity,Optional verified actor for generation and manual selection and skip; one transaction per action
+migration 0013,existing plans,Active with original IDs and available recipe names; unknown entry details; preserved by backup fingerprints
+GET /planner/,weeks,First or last five-week window; defaults to first unless today falls in the final week of this month
+POST /planner/swap/,target_date and entry_id,Exchange two scheduled meals from today onward; stale source or invalid pair returns 400
+POST /planner/swap/,recipe_id,Legacy single-date selection pins a manual overwrite
+calendar writes,calendar_month and weeks,Optional validated return month and window on skip or swap or clear
+calendar badges,protein and plan_type,Generated uses protein; manual uses yellow; skip uses red; exchange retains plan type

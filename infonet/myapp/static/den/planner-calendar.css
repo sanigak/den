@@ -144,18 +144,28 @@
     margin-top: 0.25rem;
 }
 
-.meal-badge.generated {
-    background: var(--den-secondary);
-    color: white;
-}
+.meal-legend { display: flex; flex-wrap: wrap; gap: .35rem; margin-bottom: .6rem; }
+.meal-legend .meal-badge { margin: 0; }
+.calendar-window { margin-bottom: .6rem; }
+.calendar-day.outside-month { background: #ececed; }
+.outside-month .day-number { color: #646468; }
+.meal-badge { color: #302932; }
+.protein-beef { background: #e5aac9; }
+.protein-chicken { background: #ffcd9d; }
+.protein-pork { background: #d3b7e9; }
+.protein-fish { background: #a4d5ed; }
+.protein-veggie { background: #afe2b8; }
+.protein-tofu { background: #d2cbac; }
+.exchange-form { padding: 1rem; border-top: 1px solid var(--den-border); }
+.exchange-form .btn { margin-top: .5rem; }
 
 .meal-badge.manual {
-    background: var(--den-accent);
-    color: var(--den-text);
+    background: #ffe000;
+    color: #382c00;
 }
 
 .meal-badge.skip {
-    background: var(--den-warm-gray);
+    background: #dc143c;
     color: white;
     font-style: italic;
 }
@@ -200,7 +210,7 @@
 }
 
 .btn-skip {
-    background: var(--den-warm-gray);
+    background: #dc143c;
     color: white;
 }
 
