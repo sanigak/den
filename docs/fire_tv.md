@@ -77,6 +77,11 @@ for Android API 28 or newer. Vega OS cannot run this APK.
    If needed, highlight the first device row inside **About**, press the
    center Select button seven times and go Back once. Look for
    **Developer Options** in the parent menu.
+   If the row stays hidden, try [Amazon's Developer Tools Menu](https://developer.amazon.com/docs/fire-tv/developer-tools).
+   Hold Select for one second, keep it down, add Down for three to four
+   seconds, release both, then press Menu (☰). Look for Developer Options.
+   If the overlay offers only a switch, return to the normal settings
+   after enabling it and check there for ADB. Leave unrelated tools alone.
 2. Turn on **ADB Debugging** on a trusted network. Find the device's
    address under **About → Network**. Keep the display awake.
 3. Run `connect`, approve this computer on the display and retry if needed.
