@@ -1,0 +1,40 @@
+component,field,type,constraints,meaning
+build.py,host and peers,arguments,Distinct RFC 1918 IPv4 addresses with one or more peers,PC Wi-Fi and selected displays
+build.py,--jdk --tools --platform,paths,Windows JDK 17 and Android Build Tools 35 directory and SDK android.jar,Override local build tools
+build.py,--preview,flag,Off by default,Build DenTV-preview.apk for ADB loopback only
+build.py,prepare(folder host peers),mapping,Reuse matching config and refuse network changes,Private initial configuration
+build.py,certificates(folder host),files,Private CA and leaf with host and loopback IP addresses,Write relay_ca.crt tls.crt and tls.key
+build.py,build(folder config jdk tools platform temporary),file,Signed and verified APK before replacing prior file,DenTV.apk or DenTV-preview.apk
+private folder,LOCALAPPDATA,absolute path,Den/FireTV in user profile,Stores config TLS signing files device backups and APKs
+signing,signing.p12 and signing.pass,files,Private PKCS12 and random password,Reuse for package updates
+config.json,host,string,Single private IPv4,LAN binding
+config.json,peers,array,Explicit private IPv4 list required for LAN,Permitted display addresses
+config.json,port,integer,8767,HTTPS on one interface
+config.json,token,string,64 lowercase hexadecimal characters,Shared private screen credential
+host.ps1,Action,Install or Remove,Elevated Windows PowerShell under intended account,Manage only the Fire screens task and firewall rule
+host.ps1,Pythonw,absolute path,Installed pythonw.exe with relay dependencies,Limited interactive sign-in task
+host.ps1,DenTV-Fire,Windows firewall,Wi-Fi only and explicit peers PC address port and program,Block edge traversal
+relay.py,--lan,flag,Loopback by default and no proxy trust,Select exact configured address and peer list
+relay.py,listener(config lan),tuple,Strict configuration,Host port peer set and token
+relay.py,Relay(config origin lan transport),ASGI application,Private HTTPS ts.net origin from deploy/live-url.txt and optional synthetic HTTPX transport,Read-only channel
+relay.py,authorized(scope),boolean,HTTPS GET from configured peer with exact Host and sole __Host-DenTV cookie,Reject forwarded identity and request bodies
+relay.py,fetch(target types),tuple,Verified upstream HTTPS 200 within 8 seconds and 8 MiB and expected MIME type,Return MIME type and content without upstream cookies
+relay.py,GET /tv/ and /tv/library/ and /tv/program/?v=2,HTML or JSON,Exact paths and query,Channel page decks and clock
+relay.py,GET /static/den/tv.js?v=3 and /static/den/tv.css?v=3,JavaScript or CSS,Exact current version,Player assets
+relay.py,GET /static/images/favicon.ico and /static/den/tv/ images,images,Allowlisted image names and optional meals venues cats scenery directories,Channel art
+relay.py,status,HTTP,200 success 403 refusal 502 upstream failure,No-store responses without private error detail
+device.py,action and address,arguments,connect status install preview enable restore and one private IPv4 address,Only the selected ADB target on TCP 5555
+device.py,--adb and --apk,paths,Override ADB tool or install package path,APK override only for install
+device.py,--disable-ambient,flag,Enable only and requires restore before switching profiles,Optional Ambient opt-out
+device.py,exit code,integer,0 success 1 device or file failure 2 invalid usage,Failure leaves task incomplete
+Device,identity(),tuple,Fire TV model or feature plus stable secure Android ID,Model and SHA256 device key
+Device,preview(exit_when_ready),ADB,Fresh marker and matching PID and ready within 45 seconds,Gate selection on live rendering
+Device,configure(folder restore ambient),settings,Exclusive per-device lock and readback validation,Save originals before selection and attempt rollback on failure
+backup,device and original,JSON,Device key and allowlisted secure settings including null for missing,Private per-device recovery until verified restore
+secure settings,screensaver_components and screensaver_default_component,component,org.den.tv/org.den.tv.DenDream,Select the service
+secure settings,screensaver_enabled,integer,1,Enable normal idle activation
+secure settings,ambient_experience_enabled and amazon_ambient_enabled,integers,0 only when explicitly requested,Optional firmware-specific override
+Android,org.den.tv/.Preview,activity,Optional boolean exitWhenReady,Manual app or temporary setup check
+Android,org.den.tv/.DenDream,DreamService,Requires BIND_DREAM_SERVICE,Noninteractive system screensaver
+Android,Screen and assets/screen.js,WebView,One second probes with two advancing live samples,Report DenScreen ready or preview without content
+Android,unresponsive player,retry,20 missed samples then ten second delay or ten seconds after renderer loss,Recreate the WebView while attached
