@@ -1,23 +1,42 @@
 {% extends 'control/shell.html' %}
+{% load static %}
+{% block lighting_css %}<link rel="stylesheet" href="{% static 'den/home-devices.css' %}">{% endblock %}
 {% block title %}Sound &amp; TV · Den Admin{% endblock %}
 {% block panel %}
 <header class="hc-row"><h1>Sound &amp; TV</h1><a href="{% url 'control_admin' %}">← Den Admin</a></header>
 <section class="hc-band">
     <strong>{% if demo %}Practice only{% else %}Manual tests use real devices{% endif %}</strong>
     <p>Enable an output under <a href="{% url 'control_admin' %}#devices">Listener permissions</a>, then open <strong>Den Output.cmd</strong> on that PC and choose what to allow. Refresh this page to see it. Close the helper to stop.</p>
-    <p>Check your volume before playing a chime. Manual tests can run even when routines are paused.</p>
+    <p>Check the Windows default output and volume first. Choose <strong>T</strong> for a local left-then-right test or <strong>4 / 5</strong> to enable stereo requests. Manual tests work even during a routine pause.</p>
 </section>
-<nav class="hc-actions"><a href="{% url 'control_outputs' %}">Refresh</a><a href="{% url 'control_overview' %}#timeline">View results in the timeline</a></nav>
+<nav class="hc-actions"><a href="{% url 'control_outputs' %}">Refresh</a><a href="{% url 'control_devices' %}">Device inventory</a><a href="{% url 'control_overview' %}#timeline">View results in the timeline</a></nav>
 {% for device in devices %}
-<section class="hc-panel">
+<section class="hc-panel dv-card">
     <h2>{{ device.name }}</h2>
+    {% if device.speakers %}
+    <div class="hc-grid dv-speakers">
+    {% for speaker in device.speakers %}
+        <div>
+            <strong class="dv-label">{{ speaker.channel|title }}{% if speaker.channel == 'full' %} output{% endif %}</strong>
+            <a href="{% url 'control_device' speaker.pk %}">{{ speaker.name }}</a>
+            <p>{{ speaker.position|default:'Position unknown' }}</p>
+            <p>{% if speaker.direction %}Faces {{ speaker.direction }}{% else %}Direction unknown{% endif %}</p>
+            {% if speaker.status == 'review' %}<strong class="dv-review">Check placement</strong>{% endif %}
+        </div>
+    {% endfor %}
+    </div>
+    {% endif %}
     <form method="post" class="hc-row hc-line" data-confirm-home="Play one audible chime on this PC now?">{% csrf_token %}
         <input type="hidden" name="key" value="{{ device.pk }}">
         <div><strong>Speaker</strong>
-            <p>{% if 'speaker' not in device.scopes %}Permission off{% elif 'speaker' in device.live %}Ready{% else %}Waiting for the helper{% endif %}</p>
+            <p>{% if 'speaker' not in device.scopes %}Permission off{% elif device.stereo %}Stereo ready{% elif 'speaker' in device.live %}Ready · full output only{% else %}Waiting for the helper{% endif %}</p>
         </div>
         {% if 'speaker' in device.scopes %}
         <div class="hc-actions"><label>Chime<select class="form-select" name="cue">{% for key, label in chimes %}<option value="{{ key }}">{{ label }}</option>{% endfor %}</select></label>
+        <label>Channel<select class="form-select" name="channel">
+            <option value="">Full output</option>
+            {% for key, label in channels %}<option value="{{ key }}"{% if not device.stereo and not demo %} disabled{% endif %}>{{ label }}</option>{% endfor %}
+        </select></label>
         <button name="output" value="speaker" class="btn hc-main"{% if 'speaker' not in device.live and not demo %} disabled{% endif %}>Play once</button></div>
         {% endif %}
     </form>

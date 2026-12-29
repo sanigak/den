@@ -65,10 +65,31 @@ class ConditionTests(TestCase):
         rule.refresh_from_db()
         self.assertEqual(rule.options, {})
 
+    def test_channel_round_trip_and_return_to_full_output(self):
+        data = dict(self.data, scene='', speaker=self.pc.pk, chime='bell', channel='left')
+        self.assertEqual(self.client.post(self.new, data).status_code, 302)
+        rule = HomeRule.objects.get()
+        self.assertEqual(rule.options, dict(speaker=self.pc.pk, chime='bell', channel='left'))
+        self.assertEqual(conditions.describe(rule), 'Bell chime on Study · Left only')
+        edit = reverse('control_rule_edit', args=[rule.pk])
+        response = self.client.get(edit)
+        self.assertContains(response, 'value="left" selected')
+        self.assertContains(response, 'stereo mode in Den Output')
+        self.assertEqual(self.client.post(edit, dict(data, channel='right')).status_code, 302)
+        preview = self.client.get(reverse('control_simulate', args=[rule.pk]))
+        self.assertContains(preview, 'Bell chime on Study · Right only')
+        self.assertEqual(self.client.post(edit, dict(data, channel='')).status_code, 302)
+        rule.refresh_from_db()
+        self.assertEqual(rule.options, dict(speaker=self.pc.pk, chime='bell'))
+        self.assertEqual(conditions.describe(rule), 'Bell chime on Study')
+
     def test_invalid_submissions_are_not_saved(self):
         for change in [dict(scene=''), dict(scene='', fade=1, tv=self.pc.pk), dict(fade=0), dict(fade=31),
                        dict(fade=[3, 4]), dict(tv=self.phone.pk), dict(speaker=self.phone.pk, chime='soft'),
                        dict(speaker=self.pc.pk), dict(chime='soft'), dict(speaker=self.pc.pk, chime='noise'),
+                       dict(channel='left'), dict(tv=self.pc.pk, channel='right'),
+                       dict(speaker=self.pc.pk, chime='bell', channel=['left', 'right']),
+                       dict(speaker=self.pc.pk, chime='bell', channel='rear'),
                        dict(conditions=self.keys + [self.lighting + '=bright']),
                        dict(conditions=[self.lighting + '=unclear']), dict(conditions=['desk_occupancy@0=clear']),
                        dict(conditions=[f'gaming@{self.phone.pk}=no']), dict(conditions=self.keys * 2)]:
@@ -81,6 +102,8 @@ class ConditionTests(TestCase):
     def test_malformed_options_cannot_reach_actions(self):
         for options in [None, [], {'unknown': True}, {'conditions': 'bad'}, {'conditions': [['bad']]},
                         {'conditions': ['battery@1=10']}, {'fade': True}, {'tv': True},
+                        {'channel': 'left'}, dict(self.options, channel=[]), dict(self.options, channel=''),
+                        dict(self.options, channel='rear'), dict(self.options, channel=None),
                         {'speaker': self.pc.pk, 'chime': []}, {'speaker': '1', 'chime': 'soft'}]:
             with self.subTest(options=options), self.assertRaises(InputError):
                 conditions.options_for('welcome', options)

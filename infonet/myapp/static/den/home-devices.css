@@ -1,0 +1,26 @@
+/* DOC: home_devices#inventory */
+.dv-card, .dv-grid, .dv-speakers { overflow-wrap: anywhere; }
+.hc .form-select {
+    display: block; padding: .5rem .65rem; width: 100%; margin-top: .25rem; min-height: 46px;
+    border: 2px solid var(--den-border); border-radius: 10px; background-color: white;
+    font-size: 1rem; color: inherit; text-overflow: ellipsis;
+}
+.hc .form-control { min-height: 46px; }
+.hc label small { display: block; font-weight: 400; margin-top: .35rem; }
+.dv-grid { align-items: stretch; gap: 1rem; }
+.dv-card h3 { font-size: 1.2rem; margin: .7rem 0 0; }
+.dv-label { color: var(--forest); font-weight: 800; letter-spacing: .055em; font-size: .81rem; text-transform: uppercase; }
+.dv-review { color: #893e10; }
+.dv-card dl { display: grid; gap: .45rem 1rem; grid-template-columns: auto 1fr; margin: .85rem 0; }
+.dv-card dt { color: var(--muted); }
+.dv-card dd { margin: 0; }
+.dv-card dl + .hc-row { padding-top: .65rem; border-top: 1px solid var(--den-border); }
+.dv-speakers { margin: 0 0 1rem; gap: .65rem; }
+.dv-speakers > div { padding: .8rem; border-radius: 10px; background: #eef3ef; }
+.dv-speakers .dv-label { display: block; margin-bottom: .15rem; }
+.dv-card .hc-actions { align-items: end; }
+.dv-card .hc-actions label { flex: 1 1 9rem; }
+@media (max-width: 480px) {
+    .dv-card dl { grid-template-columns: 1fr; gap: .1rem; }
+    .dv-card dd { margin-bottom: .4rem; }
+}

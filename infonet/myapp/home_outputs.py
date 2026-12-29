@@ -11,7 +11,7 @@ from django.views.decorators.http import require_GET, require_http_methods
 
 from . import home_conditions, home_engine as engine
 from .home_debug import trace
-from .models import HomeEvent, HomeListener
+from .models import HomeDevice, HomeEvent, HomeListener
 from .security import InputError, error_response, positive_int
 
 
@@ -19,12 +19,21 @@ OUTPUTS = {'speaker': 'Play a chime', 'tv_output': 'Resume Den TV'}
 PENDING = ('pending', 'claimed')
 
 
-def live(device, now, current):
+def _readiness(device, now, current):
     key = f'output@{device.pk}'
     value = current.signals.get(key)
     if not engine.current_signal(key, value, now):
-        return set()
-    return set(value['enabled']).intersection(device.scopes, OUTPUTS)
+        return set(), False
+    enabled = set(value['enabled']).intersection(device.scopes, OUTPUTS)
+    return enabled, 'speaker' in enabled and value.get('stereo') is True
+
+
+def live(device, now, current):
+    return _readiness(device, now, current)[0]
+
+
+def _valid_channel(output, channel):
+    return output == 'speaker' and isinstance(channel, str) and channel in home_conditions.CHANNELS
 
 
 def expire(now):
@@ -42,23 +51,31 @@ def cancel(number, scopes=OUTPUTS):
 
 
 @transaction.atomic
-def queue(device, output, cue, actor, now, rule=None):
+def queue(device, output, cue, actor, now, rule=None, *, channel=None):
     if (output not in OUTPUTS or output not in device.scopes or 'presence' in device.scopes
+            or channel is not None and not _valid_channel(output, channel)
             or cue not in (home_conditions.CHIMES if output == 'speaker' else ('resume',))):
         raise InputError('Choose an enabled PC and a supported action.')
     expire(now)
     label = home_conditions.CHIMES[cue] + ' chime' if output == 'speaker' else 'Resume Den TV'
     detail = f'{label} · {device.name}'
+    if channel:
+        detail += ' · ' + home_conditions.CHANNELS[channel]
     command = {}
+    enabled, stereo = _readiness(device, now, engine.state())
     if engine.demo():
         status = 'simulated'
-    elif output not in live(device, now, engine.state()):
+    elif output not in enabled:
         status, detail = 'skipped', detail + ' · Output offline'
+    elif channel and not stereo:
+        status, detail = 'skipped', detail + ' · Stereo unavailable'
     elif HomeEvent.objects.filter(status__in=PENDING).count() >= 8:
         status = 'busy'
     else:
         status = 'pending'
         command = dict(listener=device.pk, output=output, cue=cue, **engine.delivery_context(rule))
+        if channel:
+            command['channel'] = channel
     event = engine.record(actor, detail, status, command, now)
     trace('output.queue', listener=device.pk, rule=rule.pk if rule else None,
           event=event.pk, result=status, scope=output)
@@ -71,22 +88,26 @@ def queue_rule(rule, now):
         if field in rule.options:
             device = HomeListener.objects.get(pk=rule.options[field])
             cue = rule.options['chime'] if field == 'speaker' else 'resume'
-            event = queue(device, output, cue, rule.name, now, rule)
+            channel = rule.options.get('channel') if field == 'speaker' else None
+            event = queue(device, output, cue, rule.name, now, rule, channel=channel)
             accepted |= event.status in ('simulated', 'pending')
     return accepted
 
 
-def poll(device, enabled, now):
+def poll(device, enabled, now, *, stereo=False):
     current = engine.state()
     key = f'output@{device.pk}'
-    previous = live(device, now, current)
-    current.signals[key] = dict(seen=now.timestamp(), binding=engine.binding(), enabled=sorted(enabled))
+    previous, was_stereo = _readiness(device, now, current)
+    current.signals[key] = dict(seen=now.timestamp(), binding=engine.binding(), enabled=sorted(enabled), stereo=stereo)
     current.save()
-    trace('output.poll', listener=device.pk, count=len(enabled), changed=previous != enabled)
+    trace('output.poll', listener=device.pk, count=len(enabled), changed=previous != enabled or was_stereo != stereo)
     jobs = HomeEvent.objects.filter(status='pending', command__listener=device.pk).order_by('pk')
     for job in jobs:
         output = job.command['output']
-        if output not in enabled or output not in previous or not engine.authorized(job, now):
+        directional = 'channel' in job.command
+        if (output not in enabled or output not in previous
+                or directional and not (stereo and was_stereo and _valid_channel(output, job.command['channel']))
+                or not engine.authorized(job, now)):
             job.status, job.command = 'cancelled', {}
             job.save(update_fields=['status', 'command'])
             trace('output.cancel', event=job.pk, listener=device.pk, scope=output)
@@ -95,7 +116,10 @@ def poll(device, enabled, now):
         job.save(update_fields=['status'])
         trace('output.claim', event=job.pk, listener=device.pk, scope=output,
               age_ms=int((now - job.at).total_seconds() * 1000))
-        return dict(event=job.pk, output=output, cue=job.command['cue'])
+        command = dict(event=job.pk, output=output, cue=job.command['cue'])
+        if directional:
+            command['channel'] = job.command['channel']
+        return command
     return None
 
 
@@ -133,8 +157,10 @@ def receiver(request):
     action = data.pop('action', None)
     now = timezone.now()
     expire(now)
-    if action == 'poll' and data and set(data) <= scopes and set(data.values()) == {'1'}:
-        return JsonResponse({'ok': True, 'command': poll(device, set(data), now)})
+    if action == 'poll' and data and set(data.values()) == {'1'}:
+        stereo = data.pop('stereo', None) == '1'
+        if set(data) <= scopes and (not stereo or 'speaker' in data):
+            return JsonResponse({'ok': True, 'command': poll(device, set(data), now, stereo=stereo)})
     if action == 'ack' and set(data) == {'event', 'result'}:
         ack(device, positive_int(data['event'], 9223372036854775807), data['result'], now)
         return JsonResponse({'ok': True})
@@ -147,21 +173,27 @@ def receiver(request):
 def outputs(request):
     if request.method == 'POST':
         post = request.POST
-        if (set(post) - {'key', 'output', 'cue', 'csrfmiddlewaretoken'} or
-                any(len(v) != 1 for _, v in post.lists())):
+        if (set(post) - {'key', 'output', 'cue', 'channel', 'csrfmiddlewaretoken'}
+                or 'channel' in post and post.get('output') != 'speaker'
+                or any(len(v) != 1 for _, v in post.lists())):
             raise InputError('Choose one test.')
         device = get_object_or_404(HomeListener, pk=positive_int(post.get('key'), 9223372036854775807))
-        event = queue(device, post.get('output'), post.get('cue'), request.home_user.author, timezone.now())
+        event = queue(device, post.get('output'), post.get('cue'), request.home_user.author, timezone.now(),
+                      channel=post.get('channel') or None)
         messages.info(request, f'{event.detail} · {event.status}')
         return redirect('control_outputs')
     now, current = timezone.now(), engine.state()
     devices = []
+    speakers = {}
+    for item in HomeDevice.objects.filter(kind='speaker', listener__isnull=False).order_by('channel'):
+        speakers.setdefault(item.listener_id, []).append(item)
     for device in HomeListener.objects.order_by('name'):
         if 'presence' not in device.scopes:
-            device.live = live(device, now, current)
+            device.live, device.stereo = _readiness(device, now, current)
+            device.speakers = speakers.get(device.pk, [])
             devices.append(device)
     return render(request, 'control/outputs.html', dict(devices=devices, chimes=home_conditions.CHIMES.items(),
-                                                        demo=engine.demo()))
+                                                        channels=home_conditions.CHANNELS.items(), demo=engine.demo()))
 
 
 @require_GET

@@ -1,16 +1,24 @@
 component,field,type,constraints,meaning
 GET /control/admin/checks/,checks,HTML,Verified administrator,Guided manual checks and latest readings
-GET /control/admin/outputs/,outputs,HTML,Verified administrator,Ready PCs and test forms
+GET /control/admin/outputs/,outputs,HTML,Verified administrator,Ready PCs and test forms with device.stereo and available channels
+GET /control/admin/outputs/,device.speakers,list,Linked HomeDevice speakers for each PC,Private placement and review notes for admin only
 POST /control/admin/outputs/,key and output and cue,form,Admin CSRF and one authorized PC key,One manual chime or TV request
+POST /control/admin/outputs/,channel,optional enum,Speaker only and exactly left or right or blank,Omit or leave blank for ordinary speaker playback
 GET /control/output/,csrfToken and scopes,JSON,Verified PC with speaker or tv_output,CSRF token and permitted outputs only
 POST /control/output/,action=poll,URL encoded form,CSRF and at least one enabled speaker=1 or tv_output=1,Update output readiness and claim at most one command
+POST /control/output/,stereo,optional flag,Only 1 on poll with speaker=1,Opt in to one-sided chimes for this poll
 POST /control/output/,action=ack,URL encoded form,CSRF and event and result,Single terminal acknowledgment by claiming PC
 POST /control/output/,result,enum,played for speaker or resumed for tv_output or failed for either,Client receipt only
-receiver,reply,JSON,ok true with command on poll only,Command null or event number and output and cue
+receiver,reply,JSON,ok true with command on poll only,Command null or event number and output and cue with optional channel
 receiver,failures,HTTP,400 malformed or unmatched and 403 unverified or unapproved and 405 unsupported method,Shared 429 and 503 limits
-HomeState,signals.output@listenerID,JSON,enabled array and binding and server seen,Independent readiness under 30 seconds
-HomeEvent,command,JSON,listener and output and cue and rule or null plus optional arrival until terminal,No text or file paths or addresses
+HomeState,signals.output@listenerID,JSON,enabled array and binding and server seen and stereo boolean,Independent readiness under 30 seconds with missing stereo treated as false
+HomeEvent,command,JSON,listener and output and cue and rule or null plus optional arrival and channel until terminal,No text or file paths or addresses
 HomeEvent,command.output and cue,enum,speaker with welcome soft or bell and tv_output with resume,Fixed actions only
+HomeEvent and poll reply,command.channel,optional enum,left or right on speaker only,Require stereo at queue and on both current and previous fresh poll
 HomeEvent,status,enum,pending claimed played resumed failed expired cancelled busy skipped simulated,Maximum eight pending plus claimed and 25 seconds total
 home_outputs,cancel,listener number and optional scopes,All matching open output requests by default,Clear payloads on revocation
 home_outputs,live,device and now and current,Authorized fresh intersection,Enabled outputs by listener
+home_outputs,_readiness,device and now and current,Fresh permission and helper selection,Enabled outputs and stereo flag
+home_outputs,_valid_channel,output and channel,Only left or right for speaker,Validate before queue and claim
+home_outputs,queue,device and output and cue and actor and now with optional rule and keyword channel,Skip unready outputs and unsupported stereo,Record the side in the timeline and queue only authorized commands
+home_outputs,poll,device and enabled and now with keyword stereo default false,Cancel if required stereo unavailable,Claim one authorized command at most

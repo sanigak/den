@@ -6,6 +6,7 @@ options,conditions,array,0 to 8 unique scope@listener=value strings,All selected
 options,fade,integer,1 to 30 seconds on non-preset Hue or demo scene,Lighting transition
 options,speaker,integer,PC listener with speaker permission and chime key,One chime target
 options,chime,string,welcome or soft or bell with speaker key,Fixed chime selection
+options,channel,string,left or right with speaker and chime only,Requires stereo mode for delivery and omission uses full output
 options,tv,integer,PC listener with tv_output permission,Resume shared Den TV
 condition,presence,string,home or away and sole presence scope,Bound mobile@id signal at most 86400 seconds old
 condition,ambient_light,string,dark or dim or bright or dark_or_dim,Bound ambient_light@id signal under 30 seconds with context_rules
@@ -21,7 +22,7 @@ condition,power,string,ac or battery,Latest PC sample under 180 seconds
 condition,battery,string,low up to 20 percent or ok above,Latest PC sample under 180 seconds
 condition,disk_free,string,low up to 10 percent or ok above,Latest PC sample under 180 seconds
 RuleForm,conditions,repeated string,Blank rows ignored and other values validated against current grants,Condition selection
-RuleForm,fade speaker chime tv,optional single fields,Validated and normalized as options,Action selection
+RuleForm,fade speaker chime channel tv,optional single fields,Validated and normalized as options with blank channel omitted,Action selection
 simulate,when,local datetime,YYYY-MM-DDTHH:MM in configured time zone and year 1900 through 2100,Example event time
 simulate,case,string,both or phone or door,Signals for paired arrivals
 simulate,gap,integer,-600 through 600,Seconds from phone arrival to door signal

@@ -17,6 +17,8 @@ Planner generation and shopping range,365,inclusive days,400 without mutation
 Planner clear range,1900-01-01 through 2100-12-31,ordered inclusive endpoints,400 without mutation for invalid range
 Global POST budget,60,per UTC-aligned minute,429 with Retry-After
 Home listeners,32,enrolled rows,400 on adding beyond limit
+Home device inventory,160,physical records,400 at capacity with edits and removal still available
+Home device import,64,records per POST,400 on invalid records with full rollback
 Home scenes,24,custom scenes,400 on adding beyond limit
 Home routines,32,rules,400 on adding beyond limit
 Home command queue,8,pending commands,Busy status without issuing a new command

@@ -10,7 +10,7 @@ import sqlite3
 
 OPTIONAL_TABLES = ('myapp_projectcomment', 'myapp_categorychange', 'myapp_workout', 'myapp_workouttvshare',
                    'myapp_homestate', 'myapp_homelight', 'myapp_homescene', 'myapp_homerule',
-                   'myapp_homelistener', 'myapp_homeevent', 'myapp_homehuelight')
+                   'myapp_homelistener', 'myapp_homeevent', 'myapp_homehuelight', 'myapp_homedevice')
 TABLES = ('myapp_item', 'myapp_recipe', 'myapp_mealplan', 'myapp_householdproject', *OPTIONAL_TABLES)
 
 # DOC: meal_planner#recipe-history

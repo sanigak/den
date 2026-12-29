@@ -28,7 +28,7 @@ for (const form of document.querySelectorAll('[data-rule]')) {
         form.elements.trigger.addEventListener('change', showArrivalNote);
         showArrivalNote();
     }
-    const {scene, fade, speaker, chime} = form.elements;
+    const {scene, fade, speaker, chime, channel} = form.elements;
     if (fade) {
         const updateFade = () => {
             const preset = scene.value.startsWith('preset:');
@@ -38,9 +38,10 @@ for (const form of document.querySelectorAll('[data-rule]')) {
         scene.addEventListener('change', updateFade);
         updateFade();
     }
-    if (speaker && chime) {
+    if (speaker && chime && channel) {
         const updateChime = () => {
-            form.querySelector('[data-chime]').hidden = chime.disabled = !speaker.value;
+            for (const row of form.querySelectorAll('[data-chime]')) row.hidden = !speaker.value;
+            chime.disabled = channel.disabled = !speaker.value;
             if (speaker.value && !chime.value) chime.value = 'welcome';
         };
         speaker.addEventListener('change', updateChime);

@@ -136,6 +136,79 @@ class HomeLoopTests(TestCase):
         self.assertEqual(self.client.post(path, data, **self.admin).status_code, 302)
         self.assertEqual(self.poll()['cue'], 'soft')
 
+    def test_manual_channel_requires_stereo_and_preserves_default(self):
+        path = '/control/admin/outputs/'
+        data = dict(key=self.device.pk, output='speaker', cue='soft')
+        self.poll()
+        self.assertFalse(self.client.get(path, **self.admin).context['devices'][0].stereo)
+        self.assertEqual(self.client.post(path, dict(data, channel='right'), **self.admin).status_code, 302)
+        skipped = HomeEvent.objects.get()
+        self.assertEqual((skipped.status, skipped.command), ('skipped', {}))
+        self.assertIn('Right only', skipped.detail)
+        stereo = dict(action='poll', speaker='1', stereo='1')
+        self.assertIsNone(self.send(stereo)['command'])
+        page = self.client.get(path, **self.admin)
+        self.assertTrue(page.context['devices'][0].stereo)
+        self.assertEqual(set(dict(page.context['channels'])), {'left', 'right'})
+        for side in ['left', 'right', '']:
+            self.assertEqual(self.client.post(path, dict(data, channel=side), **self.admin).status_code, 302)
+            job = HomeEvent.objects.get(status='pending')
+            expected = dict(event=job.pk, output='speaker', cue='soft')
+            if side:
+                expected['channel'] = side
+            self.assertEqual(self.send(stereo)['command'], expected)
+            self.send(dict(action='ack', event=job.pk, result='played'))
+            job.refresh_from_db()
+            self.assertEqual((job.status, job.command), ('played', {}))
+
+    def test_stereo_readiness_must_be_fresh_and_continuous(self):
+        stereo = dict(action='poll', speaker='1', stereo='1')
+        self.send(stereo)
+        rule = self.rule()
+        rule.options['channel'] = 'left'
+        rule.save()
+        self.assertTrue(home_outputs.queue_rule(rule, timezone.now()))
+        self.assertIsNone(self.poll())
+        self.assertEqual(HomeEvent.objects.get().status, 'cancelled')
+        self.send(stereo)
+        ordinary = self.queue()
+        self.assertTrue(home_outputs.queue_rule(rule, timezone.now()))
+        self.assertEqual(self.poll()['event'], ordinary.pk)
+        self.assertIsNone(self.send(stereo)['command'])
+        self.assertEqual(HomeEvent.objects.filter(status='cancelled', command={}).count(), 2)
+        later = timezone.now() + timedelta(seconds=30)
+        with patch('django.utils.timezone.now', return_value=later):
+            page = self.client.get('/control/admin/outputs/', **self.admin)
+            self.assertFalse(page.context['devices'][0].stereo)
+            self.assertFalse(home_outputs.queue_rule(rule, later))
+        self.assertEqual(HomeEvent.objects.get(status='skipped').command, {})
+
+    def test_rule_channel_never_reaches_tv(self):
+        stereo = dict(action='poll', speaker='1', tv_output='1', stereo='1')
+        self.send(stereo)
+        rule = self.rule()
+        rule.options.update(channel='right', tv=self.device.pk)
+        rule.save()
+        self.assertTrue(home_outputs.queue_rule(rule, timezone.now()))
+        first = self.send(stereo)['command']
+        self.assertEqual((first['output'], first['channel']), ('speaker', 'right'))
+        second = self.send(stereo)['command']
+        self.assertEqual(second, dict(event=second['event'], output='tv_output', cue='resume'))
+
+    def test_stereo_is_neither_a_scope_nor_a_free_form_command(self):
+        for data in [dict(action='poll', stereo=1), dict(action='poll', tv_output=1, stereo=1),
+                     dict(action='poll', speaker=1, stereo=0), dict(action='poll', speaker=1, channel='left'),
+                     [('action', 'poll'), ('speaker', 1), ('stereo', 1), ('stereo', 1)]]:
+            self.send(data, 400)
+        path = '/control/admin/outputs/'
+        data = dict(key=self.device.pk, output='speaker', cue='bell')
+        for bad in [dict(data, channel='center'), dict(data, channel=['left', 'right']),
+                    dict(data, output='tv_output', cue='resume', channel='left'),
+                    dict(data, output='tv_output', cue='resume', channel='')]:
+            self.assertEqual(self.client.post(path, bad, **self.admin).status_code, 400)
+        self.assertFalse(HomeEvent.objects.exists())
+        self.assertNotIn(f'output@{self.device.pk}', engine.state().signals)
+
     def test_sensor_and_pc_history_are_separate_and_deduplicated(self):
         device = self.device
         device.scopes.extend(['ambient_light', 'room_activity', 'audio', 'gaming', 'fullscreen', 'den_tv'])

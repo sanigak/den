@@ -1,0 +1,70 @@
+{% extends 'control/shell.html' %}
+{% load static tz %}
+{% block title %}Device inventory · Den Admin{% endblock %}
+{% block lighting_css %}<link rel="stylesheet" href="{% static 'den/home-devices.css' %}">{% endblock %}
+{% block panel %}
+<header class="hc-row">
+    <div><a href="{% url 'control_admin' %}">← Den Admin</a><h1>Device inventory</h1></div>
+    <a class="btn hc-main" href="{% url 'control_device_new' %}">Add device</a>
+</header>
+<div class="hc-row">
+    <span>{{ devices|length }} private record{{ devices|length|pluralize }} · Placement is recorded by hand.</span>
+    <nav class="hc-actions"><a href="{% url 'control_outputs' %}">Sound &amp; TV</a><a href="{% url 'control_checks' %}">Device checks</a></nav>
+</div>
+{% if missing or unlinked %}
+<section class="hc-band">
+    <h2>Missing records</h2>
+    <p>Add details for an enrollment or light already in Den.</p>
+    <div class="hc-actions">
+        {% for pc in missing %}<a class="btn hc-soft" href="{% url 'control_device_new' %}?listener={{ pc.pk }}">{{ pc.name }} · #{{ pc.pk }}</a>{% endfor %}
+        {% for lamp in unlinked %}<a class="btn hc-soft" href="{% url 'control_device_new' %}?light={{ lamp.key|urlencode }}">{{ lamp.name }} · {{ lamp.room }}</a>{% endfor %}
+    </div>
+</section>
+{% endif %}
+{% regroup devices by room as rooms %}
+{% timezone zone %}
+{% for room in rooms %}
+<section class="hc-stack">
+    <h2>{{ room.grouper|default:'No fixed room' }} · {{ room.list|length }}</h2>
+    <div class="hc-grid dv-grid">
+    {% for device in room.list %}
+    <article class="hc-panel dv-card" id="device-{{ device.code }}">
+        <div class="hc-row">
+            <span class="dv-label">{{ device.type_name }}{% if device.route %} · {{ device.route }}{% endif %}</span>
+            <span class="{% if device.state == 'Needs review' %}dv-review{% endif %}">{{ device.state }}</span>
+        </div>
+        <h3><a href="{% url 'control_device' device.pk %}">{{ device.name }}</a></h3>
+        <small>{{ device.code }}{% if device.listener %} · {{ device.listener.name }} #{{ device.listener_id }}{% elif device.light %} · {{ device.lamp.name|default:"Light link unavailable" }}{% elif device.channel %} · No linked PC{% endif %}</small>
+        <dl>
+            <dt>Specs</dt><dd>{{ device.specs|default:'Unknown' }}</dd>
+            <dt>Position</dt><dd>{{ device.position|default:'Unknown' }}</dd>
+            <dt>Facing</dt><dd>{{ device.direction|default:'Unknown' }}</dd>
+            {% if device.x_cm != None or device.y_cm != None or device.z_cm != None %}
+            <dt>X, Y, Z</dt><dd>{{ device.x_cm|default_if_none:'?' }}, {{ device.y_cm|default_if_none:'?' }}, {{ device.z_cm|default_if_none:'?' }} cm</dd>
+            {% endif %}
+            {% if device.yaw != None or device.pitch != None %}
+            <dt>Angles</dt><dd>Heading {{ device.yaw|default_if_none:'?' }}° · Tilt {{ device.pitch|default_if_none:'?' }}°</dd>
+            {% endif %}
+            {% if device.notes %}<dt>Notes</dt><dd>{{ device.notes }}</dd>{% endif %}
+        </dl>
+        <div class="hc-row">
+            <small>{% if device.as_of %}Observed {{ device.as_of|date:'M j, Y' }}{% else %}Observation date unknown{% endif %} · Edited {{ device.modified|date:'M j, Y' }}</small>
+            <a href="{% url 'control_device' device.pk %}" aria-label="Edit {{ device.name }}">Edit</a>
+        </div>
+    </article>
+    {% endfor %}
+    </div>
+</section>
+{% empty %}
+<div class="hc-panel">Start with a computer, then link its camera, microphone and speakers. Each can face a different direction.</div>
+{% endfor %}
+{% endtimezone %}
+<details class="hc-panel">
+    <summary>Import new records</summary>
+    <p>Paste a private JSON list of up to 64 new records. Existing records stay unchanged. Check listener numbers first. Use <code>"light": "@match"</code> to link a lamp by exact name and room.</p>
+    <form method="post" class="hc-stack">{% csrf_token %}
+        <label>Device records<textarea name="records" class="form-control" rows="5" required spellcheck="false"></textarea></label>
+        <button class="btn hc-soft">Add records</button>
+    </form>
+</details>
+{% endblock %}

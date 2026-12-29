@@ -12,6 +12,8 @@ from .security import InputError
 
 LIMIT = 8
 CHIMES = {'welcome': 'Welcome', 'bell': 'Bell', 'soft': 'Soft'}
+CHANNELS = {'left': 'Left only', 'right': 'Right only'}
+OPTION_KEYS = ('conditions', 'speaker', 'chime', 'channel', 'tv', 'fade')
 CONTEXT = {'ambient_light', 'desk_occupancy', 'room_activity'}
 STATES = {
     'presence': ('Phone', {'home': 'Home', 'away': 'Away'}),
@@ -92,7 +94,7 @@ def parse(values):
 
 
 def options_for(scene, options):
-    if not isinstance(options, dict) or set(options) - {'conditions', 'speaker', 'chime', 'tv', 'fade'}:
+    if not isinstance(options, dict) or set(options).difference(OPTION_KEYS):
         raise InputError('Review the routine settings.')
     requirements = parse(options.get('conditions', []))
     if not scene and 'speaker' not in options and 'tv' not in options:
@@ -105,6 +107,9 @@ def options_for(scene, options):
     if ('speaker' in options) != ('chime' in options) or (
             'chime' in options and (not isinstance(options['chime'], str) or options['chime'] not in CHIMES)):
         raise InputError('Choose both a speaker and a chime.')
+    if 'channel' in options and ('speaker' not in options or not isinstance(options['channel'], str)
+                                 or options['channel'] not in CHANNELS):
+        raise InputError('Choose a speaker and a valid chime channel.')
     if not requirements and 'speaker' not in options and 'tv' not in options:
         return requirements, {}
     devices = {device.pk: device for device in HomeListener.objects.all()}
@@ -139,7 +144,8 @@ def output_labels(options, devices):
     if 'fade' in options:
         labels.append(f"Fade over {options['fade']} s")
     if 'speaker' in options:
-        labels.append(f"{CHIMES[options['chime']]} chime on {devices[options['speaker']].name}")
+        channel = ' · ' + CHANNELS[options['channel']] if 'channel' in options else ''
+        labels.append(f"{CHIMES[options['chime']]} chime on {devices[options['speaker']].name}{channel}")
     if 'tv' in options:
         labels.append(f"Resume Den TV on {devices[options['tv']].name}")
     return labels

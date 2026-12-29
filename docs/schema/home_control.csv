@@ -3,7 +3,7 @@ HomeState,id,integer,1,Singleton created on write
 HomeState,paused and hold_until,boolean and UTC timestamp,False and null initially,Admin pause and one-hour member hold
 HomeState,retention,integer,7 or 30 or 90 days,Completed activity retention capped at 1000 rows
 HomeState,worker_seen,UTC timestamp,Nullable,Latest clock cycle
-HomeState,signals,JSON object,Source to on or camera value or enabled outputs with seen and binding plus rise for routine signals only,Latest reading per signal
+HomeState,signals,JSON object,Source to on or camera value or enabled outputs with stereo capability and seen and binding plus rise for routine signals only,Latest reading per signal
 HomeLight,key,string,Unique selected slug up to 32 characters,Configured bulb
 HomeLight,name and room,text,48 and 40 printable characters,Shared controls and grouping
 HomeLight,is_on and brightness,boolean and integer,Nullable and 1 to 100 when present,Controller reading or Bluetooth sent level
@@ -82,4 +82,5 @@ GET /control/admin/overview/,dashboard,HTML,Verified administrator,See home_over
 GET /control/admin/diagnostics/,traces,HTML,Verified administrator,See home_debug.csv
 GET /control/admin/checks/,device checks,HTML,Verified administrator,See home_outputs.csv
 GET or POST /control/admin/outputs/,outputs,HTML,Verified administrator,See home_outputs.csv
+GET or POST /control/admin/devices/ and subpaths,inventory,HTML,Verified administrator,See home_devices.csv
 GET or POST /control/output/,delivery,JSON,Verified authorized PC,See home_outputs.csv

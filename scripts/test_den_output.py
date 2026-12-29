@@ -7,7 +7,7 @@ from pathlib import Path
 import struct
 from tempfile import TemporaryDirectory
 import unittest
-from unittest.mock import MagicMock, patch
+from unittest.mock import MagicMock, call, patch
 import wave
 
 if __package__:
@@ -56,6 +56,54 @@ class OutputTest(unittest.TestCase):
         self.play.assert_not_called()
         self.assertEqual(list(self.temp.iterdir()), [])
 
+    def test_stereo_has_original_samples_and_silence_on_the_other_side(self):
+        for cue in output.CHIMES:
+            with wave.open(BytesIO(output.chime(cue)), 'rb') as mono:
+                count = mono.getnframes()
+                expected = mono.readframes(count)
+            for index, side in enumerate(('left', 'right')):
+                with wave.open(BytesIO(output.chime(cue, side)), 'rb') as stereo:
+                    self.assertEqual(stereo.getparams()[:4], (2, 2, 22050, count))
+                    raw = stereo.readframes(count)
+                    channels = [b''.join(raw[k:k+2] for k in range(start, len(raw), 4)) for start in (0, 2)]
+                    self.assertEqual(channels[index], expected)
+                    self.assertEqual(channels[1-index], bytes(len(expected)))
+        with self.assertRaises(ValueError):
+            output.chime('soft', 'center')
+        self.play.assert_not_called()
+
+    def test_stereo_check_is_local_confirmed_and_stops_on_failure(self):
+        with (patch.object(output.sys, 'platform', 'win32'),
+              patch.object(output.den_agent, 'private_origin') as origin,
+              patch('builtins.input', side_effect=['T', 'no', 't', 'YES', 't', 'yes'])):
+            self.assertEqual(output.main(), 0)
+            self.play.assert_not_called()
+            self.assertEqual(output.main(), 0)
+            self.assertEqual(self.play.call_args_list, [call('soft', 'left'), call('soft', 'right')])
+            self.play.reset_mock()
+            self.play.side_effect = RuntimeError()
+            self.assertEqual(output.main(), 1)
+            self.play.assert_called_once_with('soft', 'left')
+            origin.assert_not_called()
+        self.remote.assert_not_called()
+        self.local.assert_not_called()
+        self.launch.assert_not_called()
+        self.assertEqual(list(self.temp.iterdir()), [])
+
+    def test_stereo_is_an_explicit_session_choice(self):
+        with (patch.object(output.sys, 'platform', 'win32'),
+              patch.object(output.den_agent, 'private_origin', return_value=ORIGIN),
+              patch('builtins.input', side_effect=['4', 'no', '1', 'yes', '4', 'yes', '5', 'yes']),
+              patch.object(output.Receiver, 'watch', autospec=True, return_value=0) as watch):
+            self.assertEqual(output.main(), 0)
+            watch.assert_not_called()
+            for stereo, scopes in [(False, {'speaker'}), (True, {'speaker'}), (True, {'speaker', 'tv_output'})]:
+                self.assertEqual(output.main(), 0)
+                receiver = watch.call_args.args[0]
+                self.assertIs(receiver.stereo, stereo)
+                self.assertEqual(receiver.enabled, scopes)
+        self.play.assert_not_called()
+
     def test_manual_selection_and_confirmation(self):
         with (patch.object(output.sys, 'platform', 'win32'),
               patch.object(output.den_agent, 'private_origin', return_value=ORIGIN),
@@ -80,7 +128,7 @@ class OutputTest(unittest.TestCase):
             receiver.once()
         receiver.once()
         receiver.once()
-        self.play.assert_called_once_with('soft')
+        self.play.assert_called_once_with('soft', None)
         self.local.assert_not_called()
         for request in client.request.call_args_list:
             self.assertEqual(request.args[1], '/control/output/')
@@ -89,6 +137,39 @@ class OutputTest(unittest.TestCase):
         self.assertEqual(calls[3].kwargs['body'], b'action=ack&event=6&result=played')
         self.assertEqual(calls[3].kwargs['headers']['X-CSRFToken'], 't'*64)
         self.assertEqual(calls[3].kwargs['headers']['Origin'], ORIGIN)
+
+    def test_stereo_poll_and_delivery_with_and_without_channel(self):
+        receiver = output.Receiver(ORIGIN, ['speaker'], stereo=True)
+        client = self.remote.return_value
+        for number, channel in enumerate(('left', 'right', None), start=1):
+            job = dict(CHIME, event=number)
+            if channel:
+                job['channel'] = channel
+            client.getresponse.side_effect = [
+                response(GRANT), response({'ok': True, 'command': job}), response(GRANT), response({'ok': True})]
+            receiver.once()
+            self.play.assert_called_with('soft', channel)
+            calls = client.request.call_args_list
+            self.assertEqual(calls[-3].kwargs['body'], b'action=poll&speaker=1&stereo=1')
+            self.assertEqual(calls[-1].kwargs['body'], f'action=ack&event={number}&result=played'.encode())
+        self.assertEqual(self.play.call_count, 3)
+
+    def test_channel_is_strictly_limited_to_stereo_speaker_sessions(self):
+        with self.assertRaises(ValueError):
+            output.Receiver(ORIGIN, ['tv_output'], stereo=True)
+        client = self.remote.return_value
+        receiver = output.Receiver(ORIGIN, ['speaker', 'tv_output'], stereo=True)
+        invalid = [dict(CHIME, channel=side) for side in (None, 'Left', 'both', '', [], {}, 1, True)]
+        for job in [*invalid, dict(TV, channel='left'), dict(CHIME, channel='right', extra='x')]:
+            client.getresponse.side_effect = [response(GRANT), response({'ok': True, 'command': job})]
+            with self.assertRaises(ValueError):
+                receiver.once()
+        client.getresponse.side_effect = [
+            response(GRANT), response({'ok': True, 'command': dict(CHIME, channel='left')})]
+        with self.assertRaises(ValueError):
+            output.Receiver(ORIGIN, ['speaker']).once()
+        self.play.assert_not_called()
+        self.local.assert_not_called()
 
     def test_refuse_malformed_scopes_commands_and_redirects(self):
         receiver = output.Receiver(ORIGIN, ['speaker'])

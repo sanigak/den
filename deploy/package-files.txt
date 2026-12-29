@@ -293,6 +293,11 @@ myapp/migrations/0020_project_completion.py
 myapp/migrations/0021_workout_tv_share.py
 myapp/home_conditions.py
 myapp/home_debug.py
+myapp/migrations/0022_home_device.py
+myapp/home_devices.py
+myapp/templates/control/devices.html
+myapp/templates/control/device.html
+myapp/static/den/home-devices.css
 myapp/home_outputs.py
 myapp/home_overview.py
 myapp/home_signals.py

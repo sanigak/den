@@ -317,6 +317,9 @@ Migration 0015 adds workout sessions. Fingerprints include every target and
 logged set. Backups from earlier releases treat the missing workout table as empty.
 Use the pre-upgrade backup to roll back meal history migration 0013.
 Device maps regenerate separately.
+Migration 0022 adds the private [device inventory](home_devices.md) to
+database fingerprints. Earlier backups compare as an empty inventory.
+Review physical placement and enrollment links after restoring a backup.
 
 `recovery-check.ps1` exercises restore, scheduled execution, and service recovery
 only before production cutover. It refuses to terminate a live production service.

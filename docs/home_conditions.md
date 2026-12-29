@@ -22,6 +22,14 @@ uses a phone and an enrolled PC.
    this mode. Possible door sounds remain limited to Watch only or Disabled.
 5. Choose **Test** to try example readings before enabling the routine.
 
+For a PC chime, **Channel** defaults to **Full output**, including on existing
+routines. Choose **Left only** or **Right only** to send the chime to one side
+of that PC's default output. Enable stereo mode in [Den Output](den_output.md)
+on the PC and check the channels in [Sound & TV](home_outputs.md). If the
+helper lacks stereo mode at dispatch, Den skips that chime. Other selected
+actions can still run. Clearing the channel by choosing **Full output**
+removes it from the saved options.
+
 The editor is admin-only. POSTs require CSRF protection. Blank condition
 rows are ignored. A duplicate reading on one device, duplicate single-value
 field, missing action or invalid choice prevents saving. The editor
@@ -43,14 +51,16 @@ object is shown below.
   "fade": 5,
   "speaker": 2,
   "chime": "soft",
+  "channel": "left",
   "tv": 2
 }
 ```
 
-`options_for(scene, options)` validates types, available grants and
-compatible actions. It returns ordered requirements and a listener lookup
-or raises `InputError`. `describe(rule)` produces an admin summary of the
-conditions and extra actions. `depends(rule, listener_id)` identifies
+A stored `channel` requires both `speaker` and `chime` and accepts only
+`left` or `right`. `options_for(scene, options)` validates types, available
+grants and compatible actions. It returns ordered requirements and a
+listener lookup or raises `InputError`. `describe(rule)` produces an admin
+summary of the conditions and extra actions. `depends(rule, listener_id)` identifies
 references from direct triggers, doors, conditions or PC actions.
 The shared arrival trigger has no fixed listener ID.
 
@@ -88,14 +98,14 @@ initially a matching value. **Dark or dim** starts with **Dim**. Each
 dropdown can supply a different value, uncertainty where supported or
 **No fresh reading**. Unknown or repeated reading fields return HTTP 400.
 The test calls the engine with only these examples as overrides. It checks
-current permissions, pause state and prior matches, and assumes the
-selected output devices can receive commands. It never queues an action,
-stores a match or changes a device.
+current permissions, pause state and prior matches. It assumes output
+devices can receive the selected commands, including single-channel
+chimes. It never queues an action, stores a match or changes a device.
 
 ## Verification
 
 Run `myapp.test_home_conditions` with the isolated Django test settings.
-The tests exercise form validation and editing, legacy scenes, simulation,
-permissions, expiry, structured diagnostics, delayed sensor checks,
+The tests exercise form validation, channel selection and clearing,
+legacy scenes, simulation, permissions, expiry, diagnostics, delayed sensor checks,
 departures, duplicate suppression and a combined dispatch in practice mode.
 No physical devices are needed.

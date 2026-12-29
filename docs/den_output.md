@@ -11,7 +11,10 @@ Use Python 3.14 and keep the launcher, `den_output.py` and `den_agent.py`
 together in the project’s scripts folder.
 
 1. Double-click **Den Output.cmd** on that computer.
-2. Pick **1** for chimes, **2** for the shared TV program or **3** for both.
+2. Pick **1** for regular chimes, **2** for the shared TV program or **3**
+   for both. For a stereo pair, use [the local check](#chimes) first.
+   Choose **4** for chimes with optional left or right playback or **5**
+   to also allow the shared TV program.
 3. Check the displayed Den address. Type **YES** to allow those actions
    while the window stays open. Any other answer exits.
 4. Leave the window open. Press Ctrl+C to stop. A locally started station
@@ -52,11 +55,31 @@ own localhost cannot reach the station on Windows.
 
 ## Chimes
 
-The only speaker cues are Welcome, Soft and Bell. The client synthesizes a
-brief mono 22,050 Hz 16-bit WAV in memory with a gradual attack and decay.
-Windows plays it synchronously on the default output. The existing device
-volume and mute state are left alone. A successful playback call cannot
-establish that anyone heard the sound.
+Use one helper session per PC. The helper always follows the current
+default Windows output, even if it changes during a session. For a single
+speaker or an unverified pair, use **1** or **3**. For separate left and
+right playback, select the intended stereo output in Windows first.
+
+1. Check the volume and let anyone nearby know. Open **Den Output.cmd**
+   and choose **T**. Type **YES** to play Soft once on the left, then
+   once on the right. The helper exits after the check. This works without
+   a bookmark, device enrollment or network connection.
+2. Listen by each speaker and match the sequence to its physical location.
+   If both sides sound together or the order is reversed, check mono audio,
+   speaker wiring and any audio processing before enabling stereo.
+3. Reopen the launcher and choose **4** or **5**. Test each side in
+   [Sound & TV](home_outputs.md). Repeat after moving equipment or
+   changing the output. A successful playback call alone cannot establish
+   audibility, channel separation or physical speaker identity.
+
+The only cues are Welcome, Soft and Bell. `chime(cue, channel=None)`
+synthesizes a brief 22,050 Hz signed 16-bit WAV in memory with a gradual
+attack and decay. Omitting the channel preserves ordinary mono playback.
+`left` and `right` use interleaved stereo with the original samples on one
+side and digital silence on the other. Invalid channels raise `ValueError`.
+`_play(cue, channel)` sends the bytes to Windows for synchronous playback
+at the existing volume and mute state. During a local test, `_check_stereo()`
+stops and returns 1 on playback failure. It returns 0 on success or cancellation.
 
 ## TV
 
@@ -92,6 +115,17 @@ to that same route. Only the selected scopes can act. The client rejects
 redirects, extra keys, duplicate JSON keys, unrecognized cues, invalid
 event numbers and mismatched output types.
 
+`Receiver(origin, enabled, *, stereo=False)` accepts stereo only with the
+speaker scope. When enabled, it adds `stereo=1` to polls alongside
+`speaker=1`. This capability lets a speaker command include an optional
+`channel` of `left` or `right`. A channel on TV commands or in a regular
+session, or any other value including null, stops the client before the
+action. Commands without a channel work in either mode. Use **1** or **3**
+with a server that predates stereo support. `_command(data, enabled, stereo)`
+returns an event number, output, cue and channel (or `None` for an omitted
+channel). It returns `None` for an empty queue and raises `ValueError`
+for malformed commands.
+
 Each poll claims at most one command. The helper discards replies older
 than ten seconds and ignores previously seen or lower event numbers in
 the same session. It records the event number before performing the action.
@@ -114,6 +148,7 @@ data as private.
 
 Run `python -B -m unittest scripts.test_den_output scripts.test_den_agent`
 from the source root and `python -B -m unittest test_playback` in the
-sibling station folder. Synthetic tests exercise generated WAV data, mocked
-receivers, local handshakes and failure handling. They play no audio and
-do not launch the station. See [the contract](schema/den_output.csv).
+sibling station folder. Synthetic tests exercise generated WAV data, exact
+channel isolation, launcher consent, mocked receivers, local handshakes
+and failure handling. They play no audio and do not launch the station.
+See [the contract](schema/den_output.csv).

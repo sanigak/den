@@ -22,7 +22,8 @@ This file records the project's supplied documentation conventions.
 | `workouts.md` | Fitness session planning, form guides, swaps, lift targets, logging, ownership and personal records |
 | `home_control.md` | Home Control and Den Admin, roles, rules, phone check-ins, activity, delivery and preview |
 | `home_overview.md`, `home_conditions.md` | Household estimates, timeline, routines and simulation |
-| `home_outputs.md`, `den_output.md` | Guided checks, manual PC output, shared Den TV and chimes |
+| `home_devices.md` | Private hardware inventory, speaker channels, placement, coverage and review after moves |
+| `home_outputs.md`, `den_output.md` | Guided checks, manual PC output, shared Den TV and stereo chimes |
 | `den_tv.md`, `den_tv_player.md` | Web channel, running order, household data and playback controls |
 | `den_tv_export.md`, `den_tv_photos.md` | Private station export and bundled photo credits |
 | `den_tv_scenery.md`, `den_tv_trivia.md`, `den_tv_forest_hills.md` | Field trips, quiz bank and neighborhood guide sources |

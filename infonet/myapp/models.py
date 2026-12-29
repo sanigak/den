@@ -341,3 +341,33 @@ class HomeHueLight(models.Model):
         constraints = [
             models.UniqueConstraint(fields=['binding', 'identifier'], name='home_hue_resource'),
         ]
+
+
+# DOC: home_devices#records
+class HomeDevice(models.Model):
+    code = models.SlugField(max_length=48, unique=True)
+    name = models.CharField(max_length=64)
+    kind = models.CharField(max_length=16)
+    listener = models.ForeignKey(HomeListener, null=True, blank=True, on_delete=models.SET_NULL)
+    channel = models.CharField(max_length=8, blank=True)
+    light = models.CharField(max_length=32, blank=True)
+    binding = models.CharField(max_length=64, blank=True)
+    specs = models.CharField(max_length=240, blank=True)
+    room = models.CharField(max_length=40, blank=True)
+    position = models.CharField(max_length=200, blank=True)
+    direction = models.CharField(max_length=120, blank=True)
+    notes = models.CharField(max_length=320, blank=True)
+    x_cm = models.IntegerField(null=True, blank=True)
+    y_cm = models.IntegerField(null=True, blank=True)
+    z_cm = models.IntegerField(null=True, blank=True)
+    yaw = models.IntegerField(null=True, blank=True)
+    pitch = models.IntegerField(null=True, blank=True)
+    status = models.CharField(max_length=12)
+    as_of = models.DateField(null=True, blank=True)
+    modified = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(fields=['listener', 'channel'], condition=models.Q(kind='speaker'),
+                                    name='home_speaker_channel'),
+        ]

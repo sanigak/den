@@ -502,6 +502,8 @@ class RuleForm(forms.Form):
     fade = forms.TypedChoiceField(label='Fade duration', required=False, coerce=int, empty_value=None)
     speaker = forms.TypedChoiceField(label='Play a chime on', required=False, coerce=int, empty_value=None)
     chime = forms.ChoiceField(label='Chime', required=False)
+    channel = forms.ChoiceField(label='Channel', required=False,
+                                choices=[('', 'Full output'), *home_conditions.CHANNELS.items()])
     tv = forms.TypedChoiceField(label='Den TV player', required=False, coerce=int, empty_value=None)
     mode = forms.ChoiceField(label='Mode', choices=engine.MODES.items())
 
@@ -554,7 +556,7 @@ class RuleForm(forms.Form):
         if not data.get('name', '').isprintable():
             self.add_error('name', 'Use a printable routine name.')
         if not self.errors:
-            options = {key: data[key] for key in ('conditions', 'speaker', 'chime', 'tv', 'fade') if data[key]}
+            options = {key: data[key] for key in home_conditions.OPTION_KEYS if data[key]}
             try:
                 home_conditions.options_for(data['scene'], options)
             except InputError as exc:
@@ -574,7 +576,7 @@ def rule_editor(request, number=None):
         initial = dict(name=rule.name, trigger=engine.trigger_value(rule), days=rule.days, start=rule.start,
                        end=rule.end, scene=rule.scene, mode=rule.mode, door=rule.door)
         if isinstance(rule.options, dict):
-            initial.update({key: rule.options[key] for key in ('conditions', 'speaker', 'chime', 'tv', 'fade')
+            initial.update({key: rule.options[key] for key in home_conditions.OPTION_KEYS
                             if key in rule.options})
     draft = not number and request.method == 'POST' and 'draft' in request.POST
     draft_error = ''

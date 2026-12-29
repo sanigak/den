@@ -1,0 +1,31 @@
+component,field,type,constraints,meaning
+GET /control/admin/devices/,inventory,HTML,Admin only and no hardware access,Records grouped by room and missing enrollments or lamp links
+POST /control/admin/devices/,records,form,CSRF and one JSON array of 1 to 64 new flat objects,Atomic add only with same field validation as editor
+POST /control/admin/devices/,light=@match,import only,Exactly one configured lamp with matching name and room,Resolve once and save local key with controller binding
+GET /control/admin/devices/new/,listener or light,optional query,Current enrollment number or light key,Prefill identity fields only
+GET or POST /control/admin/devices/new/,editor,HTML form,Admin with CSRF on writes and one value per field,Create one device
+GET or POST /control/admin/devices/<id>/,editor,HTML form,Admin with CSRF on writes and no code changes,Replace editable fields or remove with remove=1 alone
+HomeDevice,id,integer,Server assigned positive primary key,Editor address
+HomeDevice,code,slug,Required unique permanent ID up to 48 ASCII letters digits underscores or hyphens,Physical device identifier
+HomeDevice,name,string,Required printable text up to 64 characters,Display label
+HomeDevice,kind,enum,computer phone speaker camera microphone display player light bridge sensor other,Device type
+HomeDevice,listener,optional integer,Existing enrollment ID and only phones link to presence and lights cannot link,Linked self or host with one computer or phone per enrollment and null on revoke
+HomeDevice,channel,enum,Only speakers require full or left or right and full excludes separate sides on a PC,One record per linked speaker channel
+HomeDevice,light,optional string,Light kind only and unique current Den lamp key up to 32 characters per binding,Local light link
+HomeDevice,binding,string,Server assigned controller binding up to 64 characters for lamp links,Review after controller change
+HomeDevice,specs,optional string,Printable text up to 240 characters,Observed model and capabilities
+HomeDevice,room,optional string,Printable text up to 40 characters,Shared reference frame
+HomeDevice,position,optional string,Printable text up to 200 characters,Placement relative to room features
+HomeDevice,direction,optional string,Printable text up to 120 characters,Descriptive aim point
+HomeDevice,notes,optional string,Printable text up to 320 characters,Coverage limits and provenance
+HomeDevice,x_cm and y_cm,optional integers,-10000 to 10000 each,Right and forward from center of entrance
+HomeDevice,z_cm,optional integer,0 to 10000,Height from floor
+HomeDevice,yaw,optional integer,0 to 359 degrees,Clockwise from forward
+HomeDevice,pitch,optional integer,-90 to 90 degrees,Positive upward
+HomeDevice,status,enum,reported measured review unknown,Measured requires XYZ and observation date
+HomeDevice,as_of,optional date,YYYY-MM-DD through current household date,Last observation
+HomeDevice,modified,UTC timestamp,Automatic on save and linked equipment review,Last edit
+home_devices,DeviceForm,editor data and lights,Only declared form fields and approved links,Shared validation for edits and import
+home_devices,_save,validated form,Called in transaction,Changes to computer placement mark associated peripherals for review
+home_devices,_import,POST data,Scalar strings or null and integers for numeric fields only,Reject duplicate keys or invalid records without any writes
+home_devices,errors,HTTP,400 invalid or over capacity and 403 denied and 404 missing and 405 wrong method,Standard 429 and 503 limits

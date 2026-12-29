@@ -29,7 +29,8 @@
 </section>
 <section class="hc-panel">
     <h2>5 · Speaker &amp; shared TV</h2>
-    <p>When the household is ready, turn the volume down and run <strong>Den Output.cmd</strong> on the intended PC. Use <a href="{% url 'control_outputs' %}">Sound &amp; TV</a> to test one action at a time. Check the timeline for a receipt.</p>
+    <p>Check the Windows output and volume. In <strong>Den Output.cmd</strong>, choose <strong>T</strong> to hear left, then right. Confirm which speaker plays each sound and where it points in the <a href="{% url 'control_devices' %}">device inventory</a>.</p>
+    <p>Start the helper again for <a href="{% url 'control_outputs' %}">Sound &amp; TV</a>. Choose 4 or 5 for individual channels. Test one action at a time and check the timeline for a receipt.</p>
     {% for item in pcs %}<div class="hc-row hc-line"><strong>{{ item.name }}</strong><span>{{ item.outputs|join:" · "|default:"No outputs ready" }}</span></div>{% endfor %}
 </section>
 {% endblock %}

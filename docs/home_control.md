@@ -71,6 +71,7 @@ share the same programming. Export eligibility is separate from playback.
 ## Permissions
 
 Open **Household & timeline** for the [overview](home_overview.md),
+**Device inventory** for [placement and coverage](home_devices.md),
 **Device checks** for guided testing, **Sound & TV** for [manual actions](home_outputs.md)
 and **Diagnostics** for [private traces](home_debug.md).
 
@@ -321,6 +322,7 @@ pages remain usable. Check Recent activity for the last 50 decisions.
 
 Migration 0017 adds six tables and 0018 adds admin-selected Hue lights.
 Migration 0019 adds listener history and rule options with compatible defaults.
+Migration 0022 adds the private device inventory and optional enrollment links.
 All start empty, so legacy backup
 fingerprints remain comparable. The singleton is created on a write.
 The protected credentials stay outside the database. A digest of the

@@ -3,7 +3,7 @@ from .converters import RecordIdConverter
 
 register_converter(RecordIdConverter, "record")
 from . import home_control, home_discovery, home_library, home_lighting, views, workouts
-from . import home_debug, home_outputs, home_overview, tv
+from . import home_debug, home_devices, home_outputs, home_overview, tv
 
 fitness_patterns = [
     path('', workouts.dashboard, name='workouts'),
@@ -41,6 +41,9 @@ urlpatterns = [
     path('control/admin/overview/status/', home_control.admin_only(home_overview.status), name='control_overview_status'),
     path('control/admin/checks/', home_control.admin_only(home_outputs.checks), name='control_checks'),
     path('control/admin/outputs/', home_control.admin_only(home_outputs.outputs), name='control_outputs'),
+    path('control/admin/devices/', home_control.admin_only(home_devices.inventory), name='control_devices'),
+    path('control/admin/devices/new/', home_control.admin_only(home_devices.editor), name='control_device_new'),
+    path('control/admin/devices/<record:number>/', home_control.admin_only(home_devices.editor), name='control_device'),
     path('control/admin/diagnostics/', home_control.admin_only(home_debug.diagnostics), name='control_diagnostics'),
     path('control/admin/room-status/', home_control.room_status, name='control_room_status'),
     path('control/admin/lights/', home_discovery.discovery, name='control_discovery'),

@@ -1,0 +1,58 @@
+{% extends 'control/shell.html' %}
+{% load static %}
+{% block title %}Device record · Den Admin{% endblock %}
+{% block lighting_css %}<link rel="stylesheet" href="{% static 'den/home-devices.css' %}">{% endblock %}
+{% block panel %}
+<header class="hc-row dv-card"><h1>{% if item %}Edit {{ item.name }}{% else %}Add device{% endif %}</h1>
+    <a href="{% url 'control_devices' %}">← Device inventory</a></header>
+<div class="hc-band">Only Den admins can see these notes. Leave unknowns blank. Saving changes no device permissions and starts no hardware.</div>
+<form class="hc-stack" method="post" action="{% if item %}{% url 'control_device' item.pk %}{% else %}{% url 'control_device_new' %}{% endif %}">{% csrf_token %}
+    {{ form.non_field_errors }}
+    <section class="hc-panel hc-stack">
+        <h2>Identity</h2>
+        <div class="hc-grid">
+            <label>{{ form.name.label }}{{ form.name }}{{ form.name.errors }}</label>
+            <label>{{ form.code.label }}{{ form.code }}{{ form.code.errors }}
+                <small>Use a short, unique ID such as studio-camera. Keep it when the device moves.</small>
+            </label>
+            <label>{{ form.kind.label }}{{ form.kind }}{{ form.kind.errors }}</label>
+            <label>{{ form.listener.label }}{{ form.listener }}{{ form.listener.errors }}</label>
+            <label>{{ form.channel.label }}{{ form.channel }}{{ form.channel.errors }}
+                <small>Use full output for a built-in speaker or a separate record for each stereo channel.</small>
+            </label>
+            <label>{{ form.light.label }}{{ form.light }}{{ form.light.errors }}</label>
+        </div>
+        <label>{{ form.specs.label }}{{ form.specs }}{{ form.specs.errors }}</label>
+    </section>
+    <section class="hc-panel hc-stack">
+        <h2>Placement</h2>
+        <div class="hc-grid">
+            <label>{{ form.room.label }}{{ form.room }}{{ form.room.errors }}</label>
+            <label>{{ form.direction.label }}{{ form.direction }}{{ form.direction.errors }}</label>
+        </div>
+        <label>{{ form.position.label }}{{ form.position }}{{ form.position.errors }}</label>
+        <div class="hc-grid">
+            <label>{{ form.status.label }}{{ form.status }}{{ form.status.errors }}</label>
+            <label>{{ form.as_of.label }}{{ form.as_of }}{{ form.as_of.errors }}</label>
+        </div>
+        <label>{{ form.notes.label }}{{ form.notes }}{{ form.notes.errors }}</label>
+        <small>Moving a computer flags its linked equipment for review. Check the view or sound again after a move.</small>
+        <details{% if form.errors or item.x_cm != None or item.y_cm != None or item.z_cm != None or item.yaw != None or item.pitch != None %} open{% endif %}>
+            <summary>Measurements and angles</summary>
+            <p>Stand at the center of the room entrance facing in. Measure right and forward from the threshold and height from the floor. Use negative numbers for left or behind.</p>
+            <p>Heading runs clockwise from straight ahead (0°) to right (90°), back (180°) and left (270°). Tilt is positive upward. Use the same entrance for the whole room.</p>
+            <div class="hc-actions">
+                {% for field in form %}{% if field.field.widget.input_type == 'number' %}
+                <label>{{ field.label }}{{ field }}{{ field.errors }}</label>
+                {% endif %}{% endfor %}
+            </div>
+        </details>
+    </section>
+    <div class="hc-actions"><button class="btn hc-main">Save device</button><a class="btn hc-soft" href="{% url 'control_devices' %}">Cancel</a></div>
+</form>
+{% if item %}
+<form method="post" data-confirm-home="Remove this record? The device will stay enrolled.">{% csrf_token %}
+    <button class="btn hc-delete" name="remove" value="1">Remove inventory record</button>
+</form>
+{% endif %}
+{% endblock %}

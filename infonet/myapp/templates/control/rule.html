@@ -1,7 +1,7 @@
 {% extends 'control/shell.html' %}
 {% load static %}
 {% block lighting_css %}<link rel="stylesheet" href="{% static 'den/home-conditions.css' %}?v=1">{% endblock %}
-{% block lighting_js %}<script defer src="{% static 'den/home-conditions.js' %}?v=1"></script>{% endblock %}
+{% block lighting_js %}<script defer src="{% static 'den/home-conditions.js' %}?v=2"></script>{% endblock %}
 {% block panel %}
 <div class="hc-narrow">
     <a href="{% url 'control_admin' %}">← Den Admin</a>
@@ -77,9 +77,11 @@
             <div class="hc-actions">
                 <label>{{ form.speaker.label }}{{ form.speaker }}</label>
                 <label data-chime>{{ form.chime.label }}{{ form.chime }}</label>
+                <label data-chime>{{ form.channel.label }}{{ form.channel }}</label>
             </div>
+            <small data-chime>Left and right require stereo mode in Den Output. Without it, Den skips single-channel chimes.</small>
             {% endif %}
-            {{ form.speaker.errors }}{{ form.chime.errors }}
+            {{ form.speaker.errors }}{{ form.chime.errors }}{{ form.channel.errors }}
             {% if form.has_tv %}<label>Resume Den TV on{{ form.tv }}</label>{% endif %}
             {{ form.tv.errors }}
             {% if form.has_speaker or form.has_tv %}<small>Choose one or more actions. Offline PCs skip their part.</small>{% endif %}
