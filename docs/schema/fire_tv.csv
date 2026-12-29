@@ -23,13 +23,19 @@ relay.py,GET /tv/ and /tv/library/ and /tv/program/?v=2,HTML or JSON,Exact paths
 relay.py,GET /static/den/tv.js?v=3 and /static/den/tv.css?v=3,JavaScript or CSS,Exact current version,Player assets
 relay.py,GET /static/images/favicon.ico and /static/den/tv/ images,images,Allowlisted image names and optional meals venues cats scenery directories,Channel art
 relay.py,status,HTTP,200 success 403 refusal 502 upstream failure,No-store responses without private error detail
-device.py,action and address,arguments,connect status install preview enable restore and one private IPv4 address,Only the selected ADB target on TCP 5555
+device.py,action and address,arguments,connect status install preview enable keep-awake restore-sleep restore and one private IPv4 address,Only the selected ADB target on TCP 5555
 device.py,--adb and --apk,paths,Override ADB tool or install package path,APK override only for install
 device.py,--disable-ambient,flag,Enable only and requires restore before switching profiles,Optional Ambient opt-out
 device.py,exit code,integer,0 success 1 device or file failure 2 invalid usage,Failure leaves task incomplete
 Device,identity(),tuple,Fire TV model or feature plus stable secure Android ID,Model and SHA256 device key
 Device,preview(exit_when_ready),ADB,Fresh marker and matching PID and ready within 45 seconds,Gate selection on live rendering
-Device,configure(folder restore ambient),settings,Exclusive per-device lock and readback validation,Save originals before selection and attempt rollback on failure
+Device,configure(folder restore ambient sleep_action),settings,Exclusive per-device lock and readback validation,Save originals before selection and attempt rollback on failure
+Device,effective_sleep(),string,Read Sleep timeout from dumpsys power in milliseconds or unknown,Status reports the effective value separately from secure settings
+device.py,keep-awake,action,Den selected and matching screensaver backup required,Disable device-wide idle sleep without starting a preview or changing screen_off_timeout
+device.py,restore-sleep,action,Matching timer backup required,Recover only the original timer and remove its backup after readback
+device.py,restore,action,Check for external changes before restoring the timer then the screensaver,Keep unfinished backups for retry
+sleep backup,<device>.sleep.json,JSON,Private device digest and original.sleep_timeout under the same lock,Save once before changing the timer and reject unrelated edits
+secure settings,sleep_timeout,milliseconds,Original null or -1 or integer 0 through 2147483647,Set 0 and verify effective -1 on keep-awake or attempt rollback and retain backup
 backup,device and original,JSON,Device key and allowlisted secure settings including null for missing,Private per-device recovery until verified restore
 secure settings,screensaver_components and screensaver_default_component,component,org.den.tv/org.den.tv.DenDream,Select the service
 secure settings,screensaver_enabled,integer,1,Enable normal idle activation

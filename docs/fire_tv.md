@@ -136,7 +136,8 @@ and manual preview share a full-screen WebView. The display hides navigation
 and transport controls, gently shifts the header and footer and scrolls tall
 cards. It preserves the server clock, program warnings, QR codes and credits.
 Select or Back closes the preview. Fire OS controls dream dismissal and power.
-No remote buttons are synthesized and no sleep timers are changed.
+The app sends no remote button presses. Installation and screensaver
+selection leave the sleep timer unchanged.
 
 The first two distinct live progress samples confirm playback. A stalled or
 missing player triggers a new WebView after about 30 seconds. A running
@@ -145,11 +146,54 @@ Offline slides cannot authorize a screensaver change. If preview never
 starts, check the PC task, the Wi-Fi addresses, the certificate dates,
 the deployed player asset versions and WebView compatibility.
 
+## Continuous display
+
+Fire OS has separate timers for starting the screensaver and putting the
+device to sleep. Both count from the last activity. A five-minute start
+and a twenty-minute sleep timer can leave only fifteen minutes of Den TV.
+Keep the screensaver start time enabled.
+
+After [setup](#setup), use these commands from the project root for each
+selected display. Replace the example address with that display's address.
+Enable ADB debugging for setup and turn it off after verification.
+
+```powershell
+$screen = '192.168.50.12'
+python -B scripts/fire_tv/device.py keep-awake $screen
+python -B scripts/fire_tv/device.py status $screen
+```
+
+The [Fire TV idle sleep setting](https://stb-tester.com/manual/firetv#waking-from-sleep)
+affects the entire Fire device, including idle time outside Den TV. Expect
+more power use and longer exposure of household information. You can still
+use the remote to sleep the device. A separate TV connected to a Stick
+may have its own power timer. This command leaves a sleeping display asleep
+and leaves any current app, input and screensaver start time alone.
+
+The helper requires the enabled Den screensaver and a matching setup
+backup. It saves the original timer once in a separate private file,
+sets `sleep_timeout` to `0` and checks that the power manager reports
+an effective sleep timeout of `-1` ms. It attempts rollback on failure.
+Unexpected external changes block overwriting the timer. Retain the
+backup if a check fails. No APK update, background ADB task or recurring
+remote input is required.
+
+To test, wake the device and leave it idle on Fire TV Home. Check for
+advancing cards after the old sleep deadline. Run `status` again if
+the display goes black or after a firmware update.
+
+To restore just the original idle timer and keep Den TV selected, run
+
+```powershell
+python -B scripts/fire_tv/device.py restore-sleep $screen
+```
+
 ## Restore
 
 Re-enable debugging as needed. Restore each device before uninstalling
-the app or removing the PC relay. Successful restore removes the settings
-backup for that display. Keep it after any error. Confirm the original
+the app or removing the PC relay. Full restore first restores any saved
+sleep timer, then the original screensaver. Each verified step removes
+its own backup. Keep remaining backups after any error. Confirm the original
 idle display before removing the app through Fire TV's application settings.
 
 ```powershell

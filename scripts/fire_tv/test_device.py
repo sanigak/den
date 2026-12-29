@@ -41,6 +41,7 @@ class MockFireTV(unittest.TestCase):
         self.pid = "234"
         self.refuse = None
         self.swap = False
+        self.ignores_sleep = False
 
     def run_adb(self, command, **kwargs):
         self.assertTrue(kwargs["check"])
@@ -70,14 +71,20 @@ class MockFireTV(unittest.TestCase):
                 return self.settings.get(key, "null")
             case ["shell", "settings", op, "secure", key, *values]:
                 self.assertIn(op, ("put", "delete"))
-                self.assertIn(key, device.ALLOWED)
-                self.assertTrue(any(self.folder.glob("*.json")))
+                self.assertIn(key, {*device.ALLOWED, "sleep_timeout"})
+                pattern = "*.sleep.json" if key == "sleep_timeout" else "*.json"
+                self.assertTrue(any(self.folder.glob(pattern)))
                 self.writes.append(key)
                 if key != self.refuse:
                     self.settings[key] = values[0] if op == "put" else "null"
                 if self.swap:
                     self.device_id = "1111222233334444"
                 return ""
+            case ["shell", "dumpsys", "power"]:
+                timeout = self.settings.get("sleep_timeout", "null")
+                if self.ignores_sleep or timeout == "null":
+                    timeout = "1200000"
+                return f"Sleep timeout: {-1 if timeout == '0' else timeout} ms"
             case ["shell", "dumpsys", "dreams"]:
                 return "mCurrentDreamName=ComponentInfo{org.den.tv/.DenDream}"
             case ["install", "-r", apk]:
@@ -159,6 +166,91 @@ class MockFireTV(unittest.TestCase):
         self.assertEqual(self.settings, device.ALLOWED)
         self.invoke("restore")
         self.assertEqual(self.settings, ORIGINAL)
+
+    def test_keep_awake_is_reversible_without_restarting_den(self):
+        self.settings["sleep_timeout"] = "840000"
+        self.invoke("enable")
+        original, = self.folder.glob("*.json")
+        saved = original.read_bytes()
+        self.writes.clear()
+        self.commands.clear()
+        self.invoke("keep-awake")
+        self.invoke("keep-awake")
+        self.assertEqual(self.settings["sleep_timeout"], "0")
+        backup, = self.folder.glob("*.sleep.json")
+        self.assertEqual(json.loads(backup.read_text())["original"], {"sleep_timeout": "840000"})
+        self.invoke("restore-sleep")
+        self.assertEqual(self.settings, ORIGINAL | device.STANDARD | {"sleep_timeout": "840000"})
+        self.assertEqual(self.writes, ["sleep_timeout", "sleep_timeout"])
+        self.assertFalse(any(cmd[:2] == ["shell", "am"] for cmd in self.commands))
+        self.assertFalse(backup.exists())
+        self.assertEqual(original.read_bytes(), saved)
+
+    def test_restore_recovers_absent_sleep_setting_and_ambient(self):
+        self.invoke("enable", "--disable-ambient")
+        self.invoke("keep-awake")
+        self.invoke("restore")
+        self.assertEqual(self.settings, ORIGINAL | {"sleep_timeout": "null"})
+        self.assertFalse(any(self.folder.glob("*.json")))
+
+    def test_keep_awake_requires_own_setup_and_selected_den(self):
+        self.invoke("enable")
+        self.writes.clear()
+        self.settings["screensaver_components"] = ORIGINAL["screensaver_components"]
+        self.invoke("keep-awake", expected=1)
+        self.settings.update(device.STANDARD)
+        self.device_id = "1111222233334444"
+        self.invoke("keep-awake", expected=1)
+        self.assertFalse(self.writes)
+
+    def test_full_restore_checks_both_profiles_before_writing(self):
+        self.settings["sleep_timeout"] = "840000"
+        self.invoke("enable")
+        self.invoke("keep-awake")
+        self.writes.clear()
+        self.settings["screensaver_components"] = "org.example/.Another"
+        self.invoke("restore", expected=1)
+        self.settings.update(device.STANDARD)
+        self.settings["sleep_timeout"] = "600000"
+        self.invoke("restore", expected=1)
+        self.assertFalse(self.writes)
+        self.assertEqual(len(list(self.folder.glob("*.json"))), 2)
+        self.settings["sleep_timeout"] = "0"
+        self.invoke("restore")
+        self.assertEqual(self.settings, ORIGINAL | {"sleep_timeout": "840000"})
+
+    def test_external_sleep_edit_or_invalid_backup_blocks_timer_writes(self):
+        self.settings["sleep_timeout"] = "840000"
+        self.invoke("enable")
+        self.invoke("keep-awake")
+        self.writes.clear()
+        self.settings["sleep_timeout"] = "600000"
+        self.invoke("keep-awake", expected=1)
+        self.invoke("restore-sleep", expected=1)
+        self.settings["sleep_timeout"] = "0"
+        backup, = self.folder.glob("*.sleep.json")
+        data = json.loads(backup.read_text())
+        data["original"]["sleep_timeout"] = "bad input"
+        backup.write_text(json.dumps(data))
+        self.invoke("restore-sleep", expected=1)
+        self.assertTrue(backup.exists())
+        self.assertFalse(self.writes)
+
+    def test_ignored_sleep_change_rolls_back_and_refused_restore_can_retry(self):
+        self.settings["sleep_timeout"] = "1200000"
+        self.invoke("enable")
+        self.ignores_sleep = True
+        self.invoke("keep-awake", expected=1)
+        self.assertEqual(self.settings["sleep_timeout"], "1200000")
+        backup, = self.folder.glob("*.sleep.json")
+        self.ignores_sleep = False
+        self.invoke("keep-awake")
+        self.refuse = "sleep_timeout"
+        self.invoke("restore-sleep", expected=1)
+        self.assertTrue(backup.exists())
+        self.refuse = None
+        self.invoke("restore-sleep")
+        self.assertEqual(self.settings["sleep_timeout"], "1200000")
 
     def test_refused_setting_rolls_back_and_restore_can_retry(self):
         self.refuse = "screensaver_enabled"

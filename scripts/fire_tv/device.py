@@ -24,6 +24,8 @@ STANDARD = {
 }
 AMBIENT = {"ambient_experience_enabled": "0", "amazon_ambient_enabled": "0"}
 ALLOWED = STANDARD | AMBIENT
+SLEEP = {"sleep_timeout": "0"}
+SLEEP_ACTIONS = ("keep-awake", "restore-sleep")
 COMPONENT = r"[A-Za-z0-9_.]+/[A-Za-z0-9_.]+"
 LAN = tuple(map(ipaddress.IPv4Network, ("10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16")))
 
@@ -40,10 +42,27 @@ def private_ip(value):
 
 
 def validate(key, value):
-    pattern = rf"{COMPONENT}(,{COMPONENT})*" if ALLOWED[key] == DREAM else "[01]"
+    if key in SLEEP:
+        pattern = r"-1|0|[1-9][0-9]{0,9}"
+    else:
+        pattern = rf"{COMPONENT}(,{COMPONENT})*" if ALLOWED[key] == DREAM else "[01]"
     if not isinstance(value, str) or (value != "null" and not re.fullmatch(pattern, value)):
         raise DeviceError(f"Unexpected setting for {key}.")
+    if key in SLEEP and value != "null" and int(value) > 2147483647:
+        raise DeviceError(f"Unexpected setting for {key}.")
     return value
+
+
+def load_backup(path, digest, profiles):
+    backup = json.loads(path.read_text(encoding="utf-8"))
+    if not isinstance(backup, dict) or backup.get("device") != digest:
+        raise DeviceError("Wrong device backup.")
+    original = backup.get("original")
+    if not isinstance(original, dict) or original.keys() not in profiles:
+        raise DeviceError("Invalid settings backup.")
+    for key, old in original.items():
+        validate(key, old)
+    return original
 
 
 class Device:
@@ -88,6 +107,11 @@ class Device:
         if self.identity()[1] != self.digest:
             raise DeviceError("Device changed. Reconnect to the original device.")
 
+    def effective_sleep(self):
+        power = self.shell("dumpsys", "power")
+        match = re.search(r"^\s*Sleep timeout:\s*(-?[0-9]+) ms\s*$", power, re.M)
+        return match[1] if match else "unknown"
+
     def status(self):
         for key in ALLOWED:
             value = self.read(key)
@@ -97,7 +121,8 @@ class Device:
         for group, key in (("system", "screen_off_timeout"), ("secure", "contextual_screen_off_timeout"),
                            ("secure", "sleep_timeout"), ("global", "stay_on_while_plugged_in")):
             value = self.shell("settings", "get", group, key)
-            print(f"{key} = {value if value.isdecimal() else 'unknown'}")
+            print(f"{key} = {value if value.isdecimal() or value == '-1' else 'unknown'}")
+        print(f"Effective sleep timeout (ms) = {self.effective_sleep()}")
         dreams = self.shell("dumpsys", "dreams")
         active = re.search(r"mCurrentDream(?:Name)?=.*org\.den\.tv/(?:org\.den\.tv)?\.DenDream\b", dreams)
         print("Active Den dream confirmed." if active else "Active Den dream unconfirmed.")
@@ -147,15 +172,18 @@ class Device:
         if self.read(key) != value:
             raise DeviceError(f"Could not verify {key}.")
 
-    def configure(self, folder, *, restore=False, ambient=False):
-        if not restore:
+    def configure(self, folder, *, restore=False, ambient=False, sleep_action=None):
+        if sleep_action is not None and (sleep_action not in SLEEP_ACTIONS or restore or ambient):
+            raise DeviceError("Choose a single sleep action.")
+        if not restore and not sleep_action:
             self.preview(exit_when_ready=True)
         if folder.parent.is_symlink() or folder.parent.is_junction():
             raise DeviceError("Unexpected link at backup location.")
         folder.mkdir(parents=True, exist_ok=True, mode=0o700)
         path = folder / f"{self.digest}.json"
         lock = path.with_suffix(".lock")
-        if folder.is_symlink() or folder.is_junction() or path.is_symlink() or lock.is_symlink():
+        if (folder.is_symlink() or folder.is_junction() or path.is_symlink() or lock.is_symlink()
+                or path.with_suffix(".sleep.json").is_symlink()):
             raise DeviceError("Unexpected link at backup location.")
         with lock.open("a+b") as handle:
             try:
@@ -167,38 +195,81 @@ class Device:
                     fcntl.flock(handle, fcntl.LOCK_EX | fcntl.LOCK_NB)
             except OSError:
                 raise DeviceError("Could not lock backup. Wait for other setup commands to finish.") from None
-            self._update(path, restore, ambient)
+            if sleep_action:
+                self._sleep(path, restore=sleep_action == "restore-sleep")
+            else:
+                self._update(path, restore, ambient)
+
+    def _save(self, path, original):
+        self.check_identity()
+        with path.open("x", encoding="utf-8") as stream:
+            json.dump({"device": self.digest, "original": original}, stream)
+            stream.flush()
+            os.fsync(stream.fileno())
+
+    # DOC: fire_tv#continuous-display
+    def _sleep(self, path, *, restore):
+        self.check_identity()
+        timer = path.with_suffix(".sleep.json")
+        if not restore:
+            if not path.is_file():
+                raise DeviceError("Enable the Den TV screensaver first.")
+            load_backup(path, self.digest, (STANDARD.keys(), ALLOWED.keys()))
+            if any(self.read(key) != value for key, value in STANDARD.items()):
+                raise DeviceError("Den TV must be the selected screensaver.")
+        if timer.exists():
+            original = load_backup(timer, self.digest, (SLEEP.keys(),))
+        elif restore:
+            raise DeviceError("No saved sleep timer for this display.")
+        else:
+            original = {"sleep_timeout": self.read("sleep_timeout")}
+            self._save(timer, original)
+
+        self._apply(original, SLEEP, restore)
+        if restore:
+            timer.unlink()
+            print("Original idle sleep setting restored.")
+        else:
+            print("Device-wide idle sleep disabled. Effective sleep timeout = -1 ms.")
 
     def _update(self, path, restore, ambient):
         desired = ALLOWED if ambient else STANDARD
         self.check_identity()
         if path.exists():
-            backup = json.loads(path.read_text(encoding="utf-8"))
-            if not isinstance(backup, dict) or backup.get("device") != self.digest:
-                raise DeviceError("Wrong device backup.")
-            original = backup.get("original")
-            if not isinstance(original, dict) or original.keys() not in (STANDARD.keys(), ALLOWED.keys()):
-                raise DeviceError("Invalid settings backup.")
+            original = load_backup(path, self.digest, (STANDARD.keys(), ALLOWED.keys()))
             if not restore and original.keys() != desired.keys():
                 raise DeviceError("Restore the current settings before switching Ambient profiles.")
-            for key, old in original.items():
-                validate(key, old)
         elif restore:
             raise DeviceError("No backup for this device.")
         else:
             original = {key: self.read(key) for key in desired}
             if any(PACKAGE + "/" in value for value in original.values()):
                 raise DeviceError("Den TV already selected without a matching backup.")
-            self.check_identity()
-            with path.open("x", encoding="utf-8") as stream:
-                json.dump({"device": self.digest, "original": original}, stream)
-                stream.flush()
-                os.fsync(stream.fileno())
+            self._save(path, original)
 
+        if restore:
+            desired = {key: ALLOWED[key] for key in original}
+            if path.with_suffix(".sleep.json").exists():
+                self._current(original, desired)
+                self._sleep(path, restore=True)
+        self._apply(original, desired, restore)
+        if restore:
+            path.unlink()
+            print("Original settings restored. Den TV remains installed.")
+        else:
+            print("Den TV selected. Check natural idle activation from Home and remote exit.")
+        if "amazon_ambient_enabled" in original:
+            print("Ambient changes may require a manual restart.")
+
+    def _current(self, original, desired):
+        before = {key: self.read(key) for key in original}
+        if any(value not in (original[key], desired[key]) for key, value in before.items()):
+            raise DeviceError("Settings changed outside Den. Check the device and remaining backups.")
+        return before
+
+    def _apply(self, original, desired, restore):
         target = original if restore else desired
-        before = {key: self.read(key) for key in target}
-        if any(value not in (original[key], ALLOWED[key]) for key, value in before.items()):
-            raise DeviceError("Settings changed outside Den. Backup retained, no changes applied.")
+        before = self._current(original, desired)
         changes = []
         try:
             for key, value in target.items():
@@ -208,6 +279,14 @@ class Device:
             self.check_identity()
             if any(self.read(key) != value for key, value in target.items()):
                 raise DeviceError("Settings did not persist.")
+            if desired == SLEEP and not restore:
+                for _ in range(5):
+                    if self.effective_sleep() == "-1":
+                        break
+                    time.sleep(0.4)
+                else:
+                    raise DeviceError("The power manager did not confirm disabled idle sleep.")
+                self.check_identity()
         except (DeviceError, KeyboardInterrupt):
             if not restore:
                 for key in reversed(changes):
@@ -216,19 +295,14 @@ class Device:
                             self.write(key, before[key])
                     except DeviceError:
                         continue
-            raise DeviceError("Settings update failed. Backup retained. Run restore on the original TV.") from None
-        if restore:
-            path.unlink()
-            print("Original settings restored. Den TV remains installed.")
-        else:
-            print("Den TV selected. Check natural idle activation from Home and remote exit.")
-        if "amazon_ambient_enabled" in target:
-            print("Ambient changes may require a manual restart.")
+            action = "restore-sleep" if desired == SLEEP else "restore"
+            raise DeviceError(f"Settings update unverified. Backup retained. Run {action} on the original TV.") from None
 
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=("connect", "status", "install", "preview", "enable", "restore"))
+    actions = ("connect", "status", "install", "preview", "enable", "restore", *SLEEP_ACTIONS)
+    parser.add_argument("action", choices=actions)
     parser.add_argument("address", type=private_ip)
     parser.add_argument("--adb", type=Path, default=ADB)
     parser.add_argument("--apk", type=Path)
@@ -243,7 +317,7 @@ def main(argv=None):
         device.connect()
         if args.action == "status":
             device.status()
-        if args.action in ("install", "enable", "restore"):
+        if args.action in ("install", "enable", "restore", *SLEEP_ACTIONS):
             if not os.environ.get("LOCALAPPDATA"):
                 raise DeviceError("LOCALAPPDATA is required.")
             folder = Path(os.environ["LOCALAPPDATA"]) / "Den" / "FireTV"
@@ -251,6 +325,8 @@ def main(argv=None):
             device.install(args.apk or folder / "DenTV.apk")
         if args.action in ("install", "preview"):
             device.preview()
+        if args.action in SLEEP_ACTIONS:
+            device.configure(folder, sleep_action=args.action)
         if args.action in ("enable", "restore"):
             device.configure(folder, restore=args.action == "restore", ambient=args.disable_ambient)
         return 0
