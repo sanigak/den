@@ -61,7 +61,10 @@ The LAN process never trusts a proxy. Shopping actions through it retain their
 time and method with blank identity fields. Comment posting requires verified identity.
 Fitness requires verified identity for both reading and writing. Histories are
 scoped to protected display names. Shared or reassigned names grant the same
-access. See [workout storage](workouts.md#storage) and [requests](workouts.md#requests).
+access. A verified athlete can [share recent gym wins](workouts.md#sharing-gym-wins)
+on other verified household screens. This leaves workout history restricted to
+the athlete and keeps all gym wins off the LAN listener. See
+[workout storage](workouts.md#storage) and [requests](workouts.md#requests).
 
 This listener uses unencrypted HTTP and non-Secure SameSite=Strict cookies.
 CSRF tokens and same-origin checks still apply to every POST. It does not trust

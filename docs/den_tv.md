@@ -45,14 +45,14 @@ player still has its own playback clock.
    Skips show as Night off and empty dates as Open dinner.
 2. Discovery rotates eligible local events, places and deals. If only
    professional stories or reminders qualify, they fill this slot.
-3. Show a cat portrait with its credit and a short story or observation.
+3. Show a cat portrait with its credit and a short story or observation. On odd laps an eligible [gym win](#wins) takes this turn.
 4. Show a Forest Hills first visit or one of the current guide bulletins.
 5. Show [up to three active projects](#next-projects) on one slide.
 6. Headlines carries professional stories or reminders when both desks have
    material. A single pool with multiple stories fills both slots with
    different entries, advancing by two each lap.
 7. Show a trivia question for 15 seconds and its answer for 15 seconds.
-8. Show a different National Park Service destination with a visual clue or fact.
+8. Show a National Park Service destination with a visual clue or fact. On even laps an eligible [project win](#wins) takes this turn.
 
 Each empty bulletin slot becomes a field trip at a different position in the
 photo rotation. The eight-slot clock stays fixed even as stories come and go.
@@ -76,10 +76,46 @@ group prefer higher urgency and then newer entries. Past starts and
 unscheduled work have explicit labels. An empty list says so.
 
 The feed includes each selected project's detail link, type, urgency,
-assignees, dates and estimate. Comments, descriptions and completed items
-stay out of the program. The private export still validates completion
+assignees, dates and estimate. The open docket omits comments, descriptions and completed items. The private export still validates completion
 history for compatibility. The web channel no longer uses it to build
 weekly recap pages.
+
+## Wins
+
+The v2 program attaches optional display cards to two existing breaks.
+The web player alternates them with the original breaks to keep every
+screen on the same clock. An empty list leaves the original break in
+place every lap. Legacy tabs ignore the additions. Reload the web player
+or reopen the Fire TV channel once after upgrading. The desktop station
+uses the same highlights in its own running order.
+
+### Project wins
+
+One project per appearance, most recent closure first. Include only
+currently closed projects with a [recorded close time](household_projects.md#completion-records)
+from local Monday midnight through the request instant. The project name,
+description and up to three most recent comments are shortened to 90,
+155 and 120 characters respectively. Whitespace is collapsed. A comment
+excerpt keeps its author and rotates after a pass through all projects.
+Follow the project link for the full description and thread.
+
+The closer is the verified device owner who marked it complete. Without
+that identity a separate assignment line can show up to 80 characters
+of assignee names. Undated completions, planned dates, earlier comments
+and snapshot observations cannot establish a closure this week. Reopening
+removes the win on refresh.
+
+### Gym wins
+
+The request's [Fitness identity](workouts.md#storage) selects the viewer.
+The cat slot can include that profile's [recent achievements](workouts.md#gym-wins)
+and highlights from athletes who [enabled sharing](workouts.md#sharing-gym-wins).
+The Fire relay uses the host's verified profile. Unverified and LAN requests
+receive no gym wins. The server interleaves athletes' cards in order,
+starting with the viewer. A malformed workout skips that athlete and
+records a generic audit warning. No raw sets, private goals, device IDs
+or detailed history enter the program. Neither type of win goes into the
+scheduled bulletin export or static library.
 
 ## Dinner photos
 

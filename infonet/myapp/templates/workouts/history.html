@@ -83,6 +83,20 @@
         </section>
         <a href="{% url 'workout_history' %}">&larr; All sessions</a>
     {% else %}
+    <details class="gym-guide">
+        <summary>Den TV &middot; {% if sharing_wins %}Sharing my gym wins{% else %}Share my gym wins{% endif %}</summary>
+        <p>Screens linked to {{ athlete }} can show your gym wins.
+            Sharing lets other verified household screens show your name, recent records,
+            attendance and workout times. Your full log stays private.</p>
+        <form method="post" action="{% url 'workout_share_wins' %}">
+            {% csrf_token %}
+            {% if sharing_wins %}
+                <button class="gym-button gym-soft" name="share" value="off">Stop sharing my wins</button>
+            {% else %}
+                <button class="gym-button" name="share" value="on">Share my wins on Den TV</button>
+            {% endif %}
+        </form>
+    </details>
     {% for workout in page %}
         {% if saved == workout.pk|stringformat:"s" %}
             <p class="gym-note" role="status"><strong>Workout saved.</strong> Your next targets are ready.</p>

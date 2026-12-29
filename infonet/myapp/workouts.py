@@ -14,7 +14,7 @@ from django.views.decorators.http import require_POST, require_safe
 
 from .device_identity import comment_identity
 from .lift_guides import GUIDES
-from .models import Workout
+from .models import Workout, WorkoutTVShare
 from .security import InputError, positive_int
 from .training import (CATALOG, DEFAULT_MINUTES, MAX_LB, MAX_REPS, MAX_SETS, PLANS, TIMING_BY_SIZE,
                        TIMINGS, WORK_SETS, next_slot, plan_keys, plan_lift, plan_summary, recent_lifts,
@@ -296,6 +296,21 @@ def lift_progress(finished, key):
                 personal_best=record.best if record else None, weights=weights, chart=performance_chart(record))
 
 
+# DOC: workouts#sharing-gym-wins
+@require_POST
+@transaction.atomic
+def share_wins(request):
+    athlete = require_athlete(request)
+    choice = request.POST.getlist('share')
+    if choice == ['on']:
+        WorkoutTVShare.objects.get_or_create(athlete=athlete)
+    elif choice == ['off']:
+        WorkoutTVShare.objects.filter(athlete=athlete).delete()
+    else:
+        raise InputError('Choose whether to share gym wins.')
+    return redirect('workout_history')
+
+
 @require_safe
 def history(request):
     athlete = athlete_name(request)
@@ -325,4 +340,5 @@ def history(request):
             for item in workout.entries:
                 lb, reps, reason = target(item['exercise'], item['sets'], workout.finished_at)
                 item.update(next_lb=lb, next_reps=reps, next_reason=reason)
+    context['sharing_wins'] = WorkoutTVShare.objects.filter(athlete=athlete).exists()
     return render(request, 'workouts/history.html', dict(context, page=page))

@@ -15,7 +15,7 @@ from django.test import Client, SimpleTestCase, TestCase, TransactionTestCase
 from django.utils import timezone
 
 from .lift_guides import GUIDES
-from .models import Workout
+from .models import Workout, WorkoutTVShare
 from .test_comments import identity_map, person_headers
 from .training import (CATALOG, FOCUS_GROUPS, LOAD_FAMILIES, MAX_SETS, PLANS, TIMINGS, plan_keys,
                        plan_lift, swap_groups, target)
@@ -725,14 +725,56 @@ class SessionTests(TestCase):
                                      fetch_redirect_response=False)
 
 
+class SharingTests(TestCase):
+    def setUp(self):
+        directory = self.enterContext(tempfile.TemporaryDirectory())
+        registry = Path(directory) / 'devices.json'
+        registry.write_text(json.dumps(identity_map()))
+        self.enterContext(self.settings(DEN_DEVICE_MAP_FILE=str(registry)))
+        self.history = '/fitness/history/'
+        self.url = self.history + 'share/'
+        self.alex, self.sam = person_headers(), person_headers('sam')
+
+    def test_only_my_setting_can_change(self):
+        self.assertContains(self.client.get(self.history, secure=True, **self.alex), 'Share my wins on Den TV')
+        self.assertFalse(WorkoutTVShare.objects.exists())
+        for _ in range(2):
+            response = self.client.post(self.url, {'share': 'on', 'athlete': 'Sam'}, secure=True, **self.alex)
+            self.assertRedirects(response, self.history, fetch_redirect_response=False)
+        self.assertEqual(WorkoutTVShare.objects.get().athlete, 'Alex')
+        self.assertContains(self.client.get(self.history, secure=True, **self.alex), 'Stop sharing my wins')
+        self.assertContains(self.client.get(self.history, secure=True, **self.sam), 'Share my wins on Den TV')
+        self.client.post(self.url, {'share': 'off', 'athlete': 'Alex'}, secure=True, **self.sam)
+        self.assertEqual(WorkoutTVShare.objects.get().athlete, 'Alex')
+        with self.assertRaises(CommandError):
+            call_command('seed_demo')
+        for _ in range(2):
+            self.client.post(self.url, {'share': 'off'}, secure=True, **self.alex)
+        self.assertFalse(WorkoutTVShare.objects.exists())
+
+    def test_invalid_or_unverified_changes_fail(self):
+        data = {'share': 'on'}
+        self.assertEqual(self.client.get(self.url, secure=True, **self.alex).status_code, 405)
+        self.assertEqual(self.client.post(self.url, data).status_code, 403)
+        with self.settings(DEN_ENV='lan'):
+            self.assertEqual(self.client.post(self.url, data, secure=True, **self.alex).status_code, 403)
+        csrf = Client(enforce_csrf_checks=True)
+        self.assertEqual(csrf.post(self.url, data, secure=True, **self.alex).status_code, 403)
+        for body in ({}, {'share': 'maybe'}, {'share': ['off', 'on']}):
+            self.assertEqual(self.client.post(self.url, body, secure=True, **self.alex).status_code, 400)
+        self.assertFalse(WorkoutTVShare.objects.exists())
+
+
 class BackupTests(TransactionTestCase):
     def test_backup_includes_sessions_and_legacy_defaults(self):
         maintenance = run_path(str(settings.BASE_DIR.parent / 'deploy/maintenance.py'))
         with tempfile.TemporaryDirectory() as directory:
             snapshot = Path(directory) / 'snapshot.sqlite3'
             Workout.objects.create(athlete='Demo', lifts=[], focus='upper', mix=1)
+            WorkoutTVShare.objects.create(athlete='Demo')
             result = maintenance['copy_database'](connection.settings_dict['NAME'], snapshot)
             self.assertEqual(result['myapp_workout']['count'], 1)
+            self.assertEqual(result['myapp_workouttvshare']['count'], 1)
             with closing(sqlite3.connect(snapshot)) as db:
                 db.execute("UPDATE myapp_workout SET revision=2")
                 db.commit()
@@ -741,4 +783,9 @@ class BackupTests(TransactionTestCase):
                 db.commit()
                 empty = maintenance['fingerprint'](snapshot)
                 db.execute('DROP TABLE myapp_workout')
+                self.assertEqual(empty, maintenance['fingerprint'](snapshot))
+                db.execute('DELETE FROM myapp_workouttvshare')
+                db.commit()
+                empty = maintenance['fingerprint'](snapshot)
+                db.execute('DROP TABLE myapp_workouttvshare')
                 self.assertEqual(empty, maintenance['fingerprint'](snapshot))

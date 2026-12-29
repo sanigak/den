@@ -92,6 +92,17 @@ to the next variant. If no image loads or the recipe is unmatched, the
 recipe text stays visible without an image. A failed story photo leaves the text and attribution to
 the story source available.
 
+## Wins
+
+On a zero-based lap count, a [project win](den_tv.md#wins) can take
+the field trip on even laps. A gym win can take the cat break on odd
+laps. Each populated slot advances its wins and original photo deck
+independently every other lap. Project comments rotate after a full
+pass through the projects. Next titles use the same selection as the
+current slide. Both screens use local SVG illustrations and text nodes.
+Reduced motion disables the star animation. All eight time slots and
+the Fire TV relay routes stay unchanged.
+
 ## Privacy and recovery
 
 The player displays household details. Use screens appropriate for those

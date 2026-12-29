@@ -15,6 +15,7 @@ myapp/views.py
 myapp/urls.py
 myapp/tv.py
 myapp/tv_program.py
+myapp/tv_gym.py
 myapp/tv_meal_photos.json
 myapp/templates/tv.html
 myapp/static/den/tv.js
@@ -288,6 +289,8 @@ myapp/static/den/lift-guide.css
 myapp/migrations/0017_home_control.py
 myapp/migrations/0018_home_hue_light.py
 myapp/migrations/0019_homerule_options.py
+myapp/migrations/0020_project_completion.py
+myapp/migrations/0021_workout_tv_share.py
 myapp/home_conditions.py
 myapp/home_debug.py
 myapp/home_outputs.py

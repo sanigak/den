@@ -53,3 +53,11 @@ form_guide,focus and mix and minutes,query,Current focus and mix 1 to 4 with opt
 guide,setup and move and check,text,Nonempty for each key,Exercise-specific technique and form check
 guide,source and url,text,Named HTTPS example,Opened explicitly without sending referrer or workout fields
 guide,position,client,0 to 1000,Local loop progress shared between angles with manual pause and half speed
+WorkoutTVShare,athlete,string,Unique verified display name up to 64 characters,Presence opts in to sharing highlights with other verified household TV viewers
+POST /fitness/history/share/,share,form,Exactly one on or off value and verified identity,Set own preference and return to History
+history,sharing_wins,boolean,Sessions view of current athlete only,Reflect the current sharing preference
+tv_gym,"gym_wins(athlete, now, zone)",array,One authorized display name and aware time and ZoneInfo,Zero to eleven gym-win cards for the last seven local dates
+gym-win,award,string,strength reps streak early late attendance,Strict record improvements and current runs and start times and weekly totals
+gym-win,athlete and date,string,Verified display name and ISO household start date,Streaks and attendance use the most recent training day
+gym-win,metric and unit,text,Number or local h:mm with unit,Estimated pounds or repetitions or days or weeks or AM or PM
+gym-win,kind and label and title and detail,text,Display fields only,Gym wins category and achievement with context including equipment when applicable

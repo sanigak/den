@@ -296,3 +296,56 @@ chart selection and legacy backup comparison. In a
 separate development database, verify the phone layout, rest timer, edits,
 swap, finish, reload, network interruption and the next plan. Use synthetic
 data only. Keep production deployment evidence private.
+
+## Sharing gym wins
+
+In **Fitness > History > Sessions**, expand **Den TV** to share your recent
+gym wins with other verified household screens. Sharing starts off. Screens
+linked to your own athlete name can already show your wins. Sharing adds
+your name, recent records, attendance and workout times to the highlights
+available to other verified Den TV viewers. Your workout history stays
+private. Choose **Stop sharing my wins** to withdraw those highlights from
+other viewers on their next successful refresh.
+
+Migration 0021 stores one unique display name per opt-in. Devices assigned
+the same display name share this choice. Review the setting when reassigning
+a device or restoring a backup. The control sends a CSRF-protected POST to
+`/fitness/history/share/` with one `share` value, either `on` or `off`.
+The server takes the name from the verified device. Invalid choices return
+400 and unverified writes return 403. A successful write, including a repeat,
+redirects to History. The usual write limits and transaction rules apply.
+
+## Gym wins
+
+Den TV builds [gym highlights](den_tv.md) for one authorized athlete at a
+time. A workout counts after it finishes and has at least one saved set.
+Its start date in the household time zone places it on a particular day,
+including when the workout crosses midnight. The window covers today and
+the previous six calendar dates. With no recent workouts the athlete has
+no cards.
+
+* **Strength and rep PRs** use the [record book](#records) rules. The
+  player shows improvements over an existing record. A first estimate,
+  a new weight's initial rep count and ties earn no card. Improving an
+  earlier set in the same session can qualify. A set can earn both
+  cards. For each type, the three most recent distinct lifts qualify,
+  with the latest winning set per lift. Estimated one-rep maximums show
+  one decimal place or two when rounding would hide an improvement.
+  The detail gives the actual load and its equipment qualifier.
+* **Daily streaks** require at least two consecutive training dates
+  ending today or yesterday. **Weekly streaks** require at least two
+  consecutive Monday–Sunday weeks including the current week. Streaks
+  can extend beyond the seven-day window. Several sessions on a single
+  day count as one training date.
+* **Early starts** feature the earliest local start before 7 am.
+  **Late sessions** feature the latest start at or after 9 pm. The
+  session's set and rep totals accompany the start time.
+* **Attendance** counts distinct training dates and totals sessions,
+  saved sets and logged reps across the seven dates. Counts use reps as
+  entered, including per-side entries.
+
+The builder checks for a recent finish before streaming that athlete's
+completed sessions in record-book order, in batches of 100. The tracker
+allows up to 5,000 sessions per athlete. There is no persistent cache,
+extra workout write or export of raw sets. Use `myapp.test_tv_gym` for
+isolated checks.

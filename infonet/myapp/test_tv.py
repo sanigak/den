@@ -10,7 +10,8 @@ from unittest.mock import patch
 from django.test import TestCase, override_settings
 from django.urls import reverse
 
-from .models import HomeEvent, HouseholdProject, Item, MealPlan, Recipe
+from .models import HomeEvent, HouseholdProject, Item, MealPlan, ProjectComment, Recipe, Workout, WorkoutTVShare
+from .test_comments import identity_map, person_headers
 from .tv import LIMIT
 
 
@@ -193,6 +194,64 @@ class ChannelTests(TestCase):
         updated = self.client.get(self.url, {'v': 2}).json()
         self.assertEqual(len(updated['cards']), 8)
         self.assertEqual(updated['warnings'], ['Story updates unavailable'])
+
+    def test_project_wins_use_this_local_week_only_with_separate_credits(self):
+        def close(name, stamp, **attributes):
+            return HouseholdProject.objects.create(name=name, completed_at=stamp, is_completed=True, **attributes)
+        monday = datetime(2026, 7, 6, 4, tzinfo=UTC)
+        close('Old', monday - timedelta(microseconds=1))
+        close('Unknown', None)
+        close('Future', self.now + timedelta(seconds=1))
+        close('First', monday, assignees=['Alex'])
+        item = close('Window box', self.now, completed_by='Sam', assignees=['Alex'],
+                     description='Fill  with\n' + 'basil ' * 40)
+        for i in range(4):
+            ProjectComment.objects.create(project=item, author='Alex', body=str(i) + ' roots ' * 35,
+                                          device_id='never-shown')
+        cards = self.client.get(self.url, {'v': 2}).json()['cards']
+        self.assertEqual(len(cards), 8)
+        self.assertEqual(cards[-1]['kind'], 'scenery')
+        wins = cards[-1]['wins']
+        self.assertEqual([win['title'] for win in wins], ['Window box', 'First'])
+        latest, first = wins
+        self.assertEqual((first['closed_by'], first['assigned']), ('', 'Alex'))
+        self.assertEqual((latest['date'], latest['closed_by'], latest['assigned']), ('2026-07-06', 'Sam', ''))
+        self.assertTrue(latest['detail'].startswith('Fill with basil'))
+        self.assertLessEqual(len(latest['detail']), 155)
+        self.assertEqual(latest['comment_count'], 4)
+        self.assertEqual([c['text'][0] for c in latest['comments']], list('321'))
+        self.assertTrue(all(c['author'] == 'Alex' and len(c['text']) <= 120 for c in latest['comments']))
+        self.assertNotIn('never-shown', str(wins))
+        self.assertNotIn('Window box', str(self.feed()))
+        self.client.post(f'/projects/{item.pk}/completion/', {'is_completed': 'false'})
+        updated = self.client.get(self.url, {'v': 2}).json()['cards']
+        self.assertNotIn('Window box', str(updated[-1]))
+        self.assertEqual(updated[4]['rows'][0]['name'], 'Window box')
+
+    def test_gym_wins_follow_device_and_sharing_on_every_refresh(self):
+        registry = self.file.with_name('registry.json')
+        registry.write_text(json.dumps(identity_map()))
+        self.enterContext(override_settings(DEN_DEVICE_MAP_FILE=str(registry)))
+        for name in ['Alex', 'Sam']:
+            Workout.objects.create(athlete=name, focus='push', started_at=self.now - timedelta(hours=1),
+                                   finished_at=self.now, mix=0,
+                                   lifts=[dict(key='bench', sets=[dict(lb=120, reps=5)], reason='private-plan')])
+
+        def highlights(**headers):
+            feed = self.client.get(self.url, {'v': 2, 'athlete': 'Sam'}, secure=True, **headers).json()
+            self.assertNotIn('private-plan', str(feed))
+            self.assertEqual(feed['cards'][2]['kind'], 'cat')
+            return [card['athlete'] for card in feed['cards'][2].get('wins', [])]
+
+        self.assertEqual(set(highlights(**person_headers())), {'Alex'})
+        WorkoutTVShare.objects.create(athlete='Sam')
+        self.assertEqual(highlights(**person_headers()), ['Alex', 'Sam', 'Alex', 'Sam'])
+        self.assertEqual(set(highlights(**person_headers('sam'))), {'Sam'})
+        self.assertEqual(highlights(), [])
+        with self.settings(DEN_ENV='lan'):
+            self.assertEqual(highlights(**person_headers()), [])
+        WorkoutTVShare.objects.all().delete()
+        self.assertEqual(set(highlights(**person_headers())), {'Alex'})
 
     def test_two_local_stories_get_separate_turns(self):
         self.publish([self.story(), self.story(key='second')])

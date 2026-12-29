@@ -11,6 +11,7 @@ fitness_patterns = [
     path('start/', workouts.start, name='workout_start'),
     path('<record:workout_id>/', workouts.update, name='workout_update'),
     path('history/', workouts.history, name='workout_history'),
+    path('history/share/', workouts.share_wins, name='workout_share_wins'),
 ]
 
 urlpatterns = [

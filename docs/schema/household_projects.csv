@@ -9,6 +9,8 @@ HouseholdProject,due_date,DateField,no,NULL,ISO YYYY-MM-DD form value,Incomplete
 HouseholdProject,assignees,JSONField,no,[],Distinct household display names or existing assignments,Zero or more assigned members from the multiselect
 HouseholdProject,estimated_days,DecimalField,no,NULL,max_digits=5; decimal_places=1; 0.1 to 9999.9,Manual duration estimate in days
 HouseholdProject,is_completed,BooleanField,automatic,false,true|false,Set by completion endpoint; excluded from entry form
+HouseholdProject,completed_at,DateTimeField,automatic,NULL,server-assigned UTC timestamp,Set when an active project closes and cleared when reopened. Unknown for legacy completions.
+HouseholdProject,completed_by,CharField,automatic,empty string,max_length=64,Verified device owner at closure. Empty for unknown devices or legacy completions and on reopening.
 HouseholdProject,created_at,DateTimeField,automatic,current timestamp,auto_now_add; immutable through form,Creation time for stable ordering
 ProjectComment,id,BigAutoField,automatic,generated,primary key,Stable comment identifier
 ProjectComment,project,ForeignKey,yes,,CASCADE delete; related_name=comments,Owning household project

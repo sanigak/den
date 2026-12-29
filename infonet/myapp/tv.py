@@ -1,6 +1,7 @@
 """DOC: den_tv#feed"""
 import base64
-from datetime import date, timedelta
+from datetime import date, datetime, time, timedelta
+from itertools import zip_longest
 from functools import cache
 import io
 import json
@@ -12,6 +13,7 @@ from urllib.parse import urlsplit
 from zoneinfo import ZoneInfo
 
 from django.conf import settings
+from django.db.models import Count, Prefetch
 from django.http import JsonResponse
 from django.shortcuts import render
 from django.urls import reverse
@@ -21,7 +23,9 @@ from PIL import Image
 from reportlab.graphics.barcode.qrencoder import QRCode, QRErrorCorrectLevel
 
 from .home_library import bulletin
-from .models import HouseholdProject, Item, MealPlan
+from .models import HouseholdProject, Item, MealPlan, ProjectComment, WorkoutTVShare
+from .tv_gym import gym_wins
+from .workouts import athlete_name
 from .tv_program import make_program
 
 
@@ -176,7 +180,46 @@ def _schedule(meals, project, stories):
             dict(kind='trivia'), dict(kind='scenery')]
 
 
-def lineup(now, *, expanded=False):
+# DOC: den_tv#wins
+def _excerpt(value, limit):
+    text = ' '.join(value.split())
+    if len(text) <= limit:
+        return text
+    prefix = text[:limit - 1]
+    boundary = prefix.rfind(' ')
+    return (prefix[:boundary] if boundary > limit // 2 else prefix) + '…'
+
+
+def _project_wins(now, zone):
+    today = now.astimezone(zone).date()
+    monday = datetime.combine(today - timedelta(days=today.weekday()), time.min, zone)
+    comments = ProjectComment.objects.only('project_id', 'body', 'author').order_by('-created_at', '-pk')[:3]
+    closed = HouseholdProject.objects.filter(is_completed=True, completed_at__range=(monday, now))
+    closed = closed.annotate(comment_count=Count('comments')).order_by('-completed_at', '-pk')
+    closed = closed.prefetch_related(Prefetch('comments', queryset=comments, to_attr='recent'))
+    return [dict(kind='project-win', label='Project wins', title=_excerpt(item.name, 90),
+                 detail=_excerpt(item.description, 155), category=item.get_project_type_display(),
+                 date=item.completed_at.astimezone(zone).date().isoformat(), closed_by=item.completed_by,
+                 assigned=_excerpt(', '.join(item.assignees), 80) if not item.completed_by else '',
+                 comments=[dict(author=c.author, text=_excerpt(c.body, 120)) for c in item.recent],
+                 comment_count=item.comment_count, link=reverse('project_detail', args=[item.pk]))
+            for item in closed]
+
+
+def _gym_wins(viewer, now, zone):
+    if not viewer:
+        return []
+    shared = WorkoutTVShare.objects.exclude(athlete=viewer).order_by('athlete').values_list('athlete', flat=True)
+    decks = []
+    for athlete in [viewer, *shared]:
+        try:
+            decks.append(gym_wins(athlete, now, zone))
+        except (ValueError, TypeError, KeyError, IndexError, OverflowError):
+            logging.getLogger('den.audit').warning('tv_gym_unavailable')
+    return [win for group in zip_longest(*decks) for win in group if win]
+
+
+def lineup(now, *, expanded=False, viewer=None):
     zone = settings.DEN_DISPLAY_TIME_ZONE
     today = now.astimezone(ZoneInfo(zone)).date()
     warnings, stories, rules = [], [], []
@@ -194,6 +237,10 @@ def lineup(now, *, expanded=False):
     cards = [meals, project, cat, cactus]
     if expanded:
         cards = _schedule(meals, project, stories)
+        highlights = {'scenery': _project_wins(now, ZoneInfo(zone)), 'cat': _gym_wins(viewer, now, ZoneInfo(zone))}
+        for slot in cards:
+            if wins := highlights.get(slot['kind']):
+                slot['wins'] = wins
     elif stories:
         local = [card for card in stories if card['desk'] in ('event', 'place', 'deal')]
         other = [card for card in stories if card['desk'] not in ('event', 'place', 'deal')]
@@ -215,5 +262,7 @@ def player(request):
 
 @require_safe
 def program(request):
-    return JsonResponse(lineup(timezone.now(), expanded=request.GET.get('v') == '2'),
+    expanded = request.GET.get('v') == '2'
+    viewer = athlete_name(request) if expanded else None
+    return JsonResponse(lineup(timezone.now(), expanded=expanded, viewer=viewer),
                         json_dumps_params={'separators': (',', ':')})

@@ -107,6 +107,23 @@ All forms include Django CSRF protection. Completion and deletion reject GET
 with 405; list and edit accept only GET and POST. Missing IDs return 404.
 Project comments additionally use the protected Tailscale device map described below.
 
+## Completion records
+
+The completion endpoint records the server's UTC time in `completed_at`
+when an active project closes. It uses the same [device attribution](#device-attribution)
+as comments to save the display name in `completed_by`. A LAN request or
+unrecognized device can still close a project with an empty name. The name
+reflects the device's registered owner. Whoever performed the work or held
+the device may differ. Assignees and comment authors are separate credits.
+
+The status check and write share one IMMEDIATE transaction. Repeated requests
+preserve the first timestamp and name. Edits and submitted metadata cannot
+change them. Reopening clears both fields so a later closure records new details.
+
+Migration 0020 keeps existing completed items undated and unattributed. An
+already closed item stays that way on repeat completion. Older backups use
+the same null time and blank name for comparisons during recovery.
+
 ## Comments
 
 Project titles and comment-count links open `/projects/<project_id>/`. This page

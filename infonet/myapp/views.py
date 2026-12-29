@@ -132,14 +132,21 @@ def project_add_comment(request, project_id):
     return redirect(reverse('project_detail', args=[project.pk]) + f'?page={page}#comment-{comment.pk}')
 
 
+# DOC: household_projects#completion-records
 @require_POST
+@transaction.atomic
 def project_set_completion(request, project_id):
     project = get_object_or_404(HouseholdProject, pk=project_id)
     completed = request.POST.get('is_completed')
     if completed not in ('true', 'false'):
         return HttpResponseBadRequest('is_completed must be true or false.')
-    project.is_completed = completed == 'true'
-    project.save(update_fields=['is_completed'])
+    closing = completed == 'true'
+    if project.is_completed != closing:
+        identity = comment_identity(request) if closing else None
+        project.is_completed = closing
+        project.completed_at = timezone.now() if closing else None
+        project.completed_by = identity.author if identity else ''
+        project.save(update_fields=['is_completed', 'completed_at', 'completed_by'])
     messages.success(request, 'Project completed.' if project.is_completed else 'Project reopened.')
     return redirect('household_projects')
 

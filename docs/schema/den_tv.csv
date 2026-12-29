@@ -3,7 +3,7 @@ GET or HEAD /tv/,player(request),HTML,household access and no-store,Standalone t
 GET or HEAD /tv/program/,program(request),JSON,household access and no-store,Current lineup for this server clock
 GET or HEAD /tv/library/,library(request),JSON,household access and no-store,Static metadata for cat guide scenery and trivia decks
 GET or HEAD /tv/program/,v,query,2 selects expanded channel and all other values preserve original,Player protocol selector
-tv,"lineup(now, *, expanded=False)",mapping,aware datetime,Household date zone server_time mode warnings seconds cards
+tv,"lineup(now, *, expanded=False, viewer=None)",mapping,aware datetime and optional verified athlete,Household date zone server_time mode warnings seconds cards
 tv,_qr(url),PNG data URL,HTTPS source up to 480 characters,Generate a local guide QR matching the source
 tv,_library(),mapping,each of four local JSON lists has at least three entries,Cached per process with generated guide QR images
 tv,"_schedule(meals, project, stories)",eight slots,eligible broadcast cards only,Split guides from the two bulletin pools
@@ -51,3 +51,11 @@ Den TV - web stories,trigger,interval,PT5M while signed in with PT2M execution l
 Den TV - web stories,initial run,45 second wait,Changed snapshot mtime and task completion,Report timeout if the first refresh cannot be confirmed
 Den TV - web stories,Install and Verify result,JSON,success stories updated next,Snapshot count including upcoming stories with UTC mtime and local next run
 Den TV - web stories,Stop result,no output,disable and stop only the matching task,Keep the last snapshot and its existing expiry times
+tv,"_project_wins(now, zone)",list,Household Monday midnight through aware now,Currently closed projects ordered by completion then ID descending
+tv,"_excerpt(value, limit)",text,Collapse whitespace and truncate with ellipsis,Readable plain text for the screen
+tv,"_gym_wins(viewer, now, zone)",list,Verified profile and athletes sharing with it,Interleaved display highlights or empty if unverified
+v2 scenery,wins,optional list,project-win cards,Rotate with field trips
+project-win,title detail category,strings,Up to 90 and 155 characters plus category,Project name and brief description
+project-win,date closed_by assigned,strings,ISO household close date and verified name or blank,Separate assignment fallback up to 80 characters
+project-win,comments comment_count link,array integer URL,Up to three latest author and text pairs with 120 character excerpts,Total comment count and same-origin project detail link
+v2 cat,wins,optional list,gym-win cards per workouts.csv,Rotate with cat breaks

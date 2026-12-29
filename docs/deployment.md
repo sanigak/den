@@ -302,6 +302,11 @@ fingerprints include archived shopping, recipe and meal rows and their action me
 Migration 0014 verification includes project assignees, due dates, classification
 outcomes and recipe metadata. Older backups treat the missing corrections table
 as empty and use the same unknown metadata defaults as the forward migration.
+Migration 0020 adds the project completion timestamp and display name.
+Fingerprints use a null timestamp and an empty name for older backups.
+Migration 0021 adds Den TV gym sharing preferences to backup fingerprints.
+Older backups default to no sharing. Check restored preferences because
+the restored backup may predate an athlete turning sharing off.
 Migration 0016 updates workout choices without rewriting existing sessions.
 Migration 0018 adds the [Hue selections](home_discovery.md) table, keyed by lamp key.
 Migration 0017 adds the other six Home Control tables. All participate in

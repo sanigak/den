@@ -7,7 +7,7 @@ feed,seconds,number,At least one and normally 30,Seconds per slide
 feed,zone,string,IANA household timezone,Clock and date header
 feed,mode and warnings,text and array of text,Show warnings when present,Program source health
 feed,cards,array,Nonempty ordered cards,One household running order
-card,kind,enum,meals project bulletin cat guide scenery trivia,Select rendering method
+card,kind,enum,meals project bulletin cat guide scenery trivia project-win gym-win,Select rendering method
 rotation,"order(kind, cycle, size)",index array,deterministic shuffle by deck and full pass,Same order on independent displays
 rotation,"pick(kind, turn)",card,minimum three entries per deck,Prevent adjacent cycle repeats
 rotation,"onAir(base, turn, now)",card,exclude expired stories,Choose timed variants or deck material
@@ -32,3 +32,5 @@ player,refresh,GET,Initial load and visible return and after live slot boundarie
 player,failure,offline fallback,Ten-second timeout and ten-second visible retry or manual retry,Local interludes until the next successful feed
 controls,keyboard,keys,Left right Space L F and Escape in theater view,Local transport and return to Live
 controls,full screen,button,Native full screen if permitted and otherwise theater view,Local presentation only
+break,wins,optional array,Scenery on even laps or cat on odd laps,Alternate with original deck when eligible
+wins,"winBoard(card, turn, count)",DOM,One win with local art and zero-based pass number,Rotate comments independently and display the number of wins

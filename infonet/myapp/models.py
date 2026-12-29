@@ -107,6 +107,8 @@ class HouseholdProject(models.Model):
         validators=[MinValueValidator(Decimal('0.1'))],
     )
     is_completed = models.BooleanField(default=False)
+    completed_at = models.DateTimeField(null=True, editable=False)
+    completed_by = models.CharField(max_length=64, blank=True, editable=False)
     created_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:
@@ -263,6 +265,11 @@ class Workout(models.Model):
             models.UniqueConstraint(fields=['athlete'], condition=models.Q(finished_at__isnull=True),
                                     name='one_active_workout'),
         ]
+
+
+# DOC: workouts#sharing-gym-wins
+class WorkoutTVShare(models.Model):
+    athlete = models.CharField(max_length=64, unique=True)
 
 
 # DOC: home_control#storage

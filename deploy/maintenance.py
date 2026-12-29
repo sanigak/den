@@ -8,7 +8,7 @@ from pathlib import Path
 from runpy import run_path
 import sqlite3
 
-OPTIONAL_TABLES = ('myapp_projectcomment', 'myapp_categorychange', 'myapp_workout',
+OPTIONAL_TABLES = ('myapp_projectcomment', 'myapp_categorychange', 'myapp_workout', 'myapp_workouttvshare',
                    'myapp_homestate', 'myapp_homelight', 'myapp_homescene', 'myapp_homerule',
                    'myapp_homelistener', 'myapp_homeevent', 'myapp_homehuelight')
 TABLES = ('myapp_item', 'myapp_recipe', 'myapp_mealplan', 'myapp_householdproject', *OPTIONAL_TABLES)
@@ -21,7 +21,7 @@ LEGACY_DEFAULTS = {
     'myapp_homelistener': dict(history=0),
     'myapp_item': dict(**ENTRY_DEFAULTS, automatic_category='', category_input='', classification='', classified_at=None),
     'myapp_recipe': dict(**ENTRY_DEFAULTS, created_at=None, edited_at=None, edited_by='', edited_device_id=''),
-    'myapp_householdproject': dict(assignees='[]', due_date=None),
+    'myapp_householdproject': dict(assignees='[]', due_date=None, completed_at=None, completed_by=''),
     'myapp_mealplan': dict(**ENTRY_DEFAULTS, created_at=None, shifted_from_id=None),
 }
 

@@ -3,7 +3,8 @@
 const byId = id => document.getElementById(id);
 const art = document.body.dataset.art;
 const lineup = {meals: "Three-day meal outlook", cat: "Cat break", project: "Household projects",
-                scenery: "Field trip", bulletin: "Local desk", guide: "Forest Hills", trivia: "Den trivia"};
+                scenery: "Field trip", bulletin: "Local desk", guide: "Forest Hills", trivia: "Den trivia",
+                "project-win": "Project wins", "gym-win": "Gym wins"};
 const fallback = {seconds: 30, cards: [
     {kind: "cat", title: "Chelsea", detail: "Stefan van der Walt’s photo is a test image used by scikit-image.",
      photo: {url: art + "chelsea.png", alt: "Chelsea the tabby", credit: "Stefan van der Walt · CC0"}},
@@ -264,6 +265,45 @@ function trivia(card, slide, reveal) {
     slide.append(board);
 }
 
+// DOC: den_tv_player#wins
+function winBoard(card, turn, count) {
+    const project = card.kind === "project-win";
+    const body = node("section", "win-board");
+    const header = node("div", "win-header");
+    header.append(node("b", "win-brand", card.label), node("span", "win-rule"),
+                  node("span", "", dateFor(card.date, {weekday: "long", month: "short", day: "numeric"})));
+    const copy = node("div", "win-copy");
+    const bottom = node("div", "win-bottom");
+    const art = byId(project ? "project-art" : "gym-art").content.cloneNode(true);
+    const title = node("h1", card.title.length > 42 ? "long-title" : "", card.title);
+    if (project) {
+        const who = card.closed_by ? "Closed by " + card.closed_by : "Completed";
+        copy.append(node("b", "win-kicker", [who, card.category === "Other" ? "" : card.category].filter(Boolean).join(" · ")), title);
+        if (card.detail) copy.append(node("p", "win-detail", card.detail));
+        if (card.assigned) copy.append(node("p", "win-detail", "Assigned to " + card.assigned));
+        const notes = card.comments;
+        if (notes.length) {
+            const note = notes[((turn % notes.length) + notes.length) % notes.length];
+            const quote = node("blockquote", "win-quote");
+            quote.append(node("p", "", "“" + note.text + "”"), node("cite", "", note.author));
+            copy.append(quote);
+        }
+        bottom.append(node("span", "", count + (count === 1 ? " project" : " projects") + " finished this week"));
+        const more = card.comment_count ? card.comment_count + (card.comment_count === 1 ? " comment" : " comments") : "Open project";
+        const source = card.link && link("win-link", more + " ↗", card.link, true);
+        if (source) bottom.append(source);
+    } else {
+        const badges = {strength: "New estimated 1-rep max", reps: "New rep record",
+                        early: "Before 7 AM", late: "After hours", streak: "Attendance", attendance: "Gym attendance"};
+        const metric = node("div", "win-metric");
+        metric.append(node("strong", "", card.metric), node("span", "", card.unit));
+        copy.append(node("b", "win-kicker", card.athlete + " · " + badges[card.award]), title,
+                    metric, node("p", "win-detail", card.detail));
+        bottom.append(node("span", "", "Den Fitness"), node("span", "", count === 1 ? "1 win" : count + " recent wins"));
+    }
+    body.append(header, copy, art, bottom);
+    return body;
+}
 function onAir(base, turn, now) {
     const choices = (base.options || []).filter(item => {
         if (!item.expires_at) return true;
@@ -283,6 +323,14 @@ function onAir(base, turn, now) {
         const jump = base.slot === "discovery" ? 1 : 2;
         return pick("scenery", turn + Math.floor(jump * library.scenery.length / 3));
     }
+    if (base.wins?.length && (base.kind === "cat" || base.kind === "scenery")) {
+        const pass = Math.floor(turn / 2);
+        if (turn % 2 === (base.kind === "cat" ? 1 : 0)) {
+            const size = base.wins.length;
+            return {...base.wins[pass % size], turn: Math.floor(pass / size), count: size};
+        }
+        return pick(base.kind, pass);
+    }
     if (base.kind in seeds && library) return pick(base.kind, turn);
     return base;
 }
@@ -301,6 +349,9 @@ function show(step, now, secondHalf) {
         slide.id = "slide";
         if (card.kind === "meals") slide.append(forecast(card, lap));
         else if (card.kind === "project") slide.append(docket(card));
+        else if (card.kind === "project-win" || card.kind === "gym-win") {
+            slide.append(winBoard(card, card.turn, card.count));
+        }
         else if (card.kind === "bulletin" || card.kind === "guide") report(card, slide);
         else if (card.kind === "trivia") trivia(card, slide, reveal);
         else stationBreak(card, slide);

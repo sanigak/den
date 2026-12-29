@@ -3,7 +3,7 @@ from django.conf import settings
 from django.core.management.base import BaseCommand, CommandError
 from django.db import transaction
 from myapp.grocery_ai import classification_fields
-from myapp.models import HouseholdProject, Item, MealPlan, ProjectComment, Recipe, Workout
+from myapp.models import HouseholdProject, Item, MealPlan, ProjectComment, Recipe, Workout, WorkoutTVShare
 
 
 class Command(BaseCommand):
@@ -13,7 +13,8 @@ class Command(BaseCommand):
         if settings.DEN_ENV != 'development':
             raise CommandError('Demo data is available only in development.')
         with transaction.atomic():
-            if any(model.objects.exists() for model in (HouseholdProject, Item, MealPlan, ProjectComment, Recipe, Workout)):
+            tables = (HouseholdProject, Item, MealPlan, ProjectComment, Recipe, Workout, WorkoutTVShare)
+            if any(model.objects.exists() for model in tables):
                 raise CommandError('Demo data requires an empty database; existing records are never replaced.')
             HouseholdProject.objects.create(name='Repair the garden gate', project_type='repair', urgency=3,
                 description='Tighten the hinges and check the latch.', estimated_days='0.5')
