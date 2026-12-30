@@ -1,0 +1,19 @@
+interface,field,type,limits,meaning
+CLI,--scan,switch,Mutually exclusive actions,Listen for Bot advertisements without connecting or saving
+CLI,no arguments,interactive,Blank ending cancels registration,Scan and prompt for address ending then code
+CLI,--add CODE ENDING,arguments,One unique match in a fresh scan,Check and register an identified Bot
+CLI,--check,switch,Requires a nonempty local map,Check each registered Bot heard in a fresh scan
+CLI,exit code,integer,0 success or blank cancellation / 1 failure or interrupt / 2 argument error,Check fails if any Bot is absent or unverified
+map,devices.json,JSON object,At most 4096 bytes and 16 entries under %LOCALAPPDATA%\DenBots outside repository,Missing file means empty map
+map,code,string,1 to 48 ASCII characters starting with a lowercase letter then lowercase letters digits underscores or hyphens,Unique local key matching an inventory code
+map,address,string,Unique six uppercase hex octets separated by colons excluding all zero and all FF,Full address stays on the PC
+map,register,atomic replacement,Exclusive devices.lock during update,Revalidate temporary map and reject duplicates before saving
+scan,discover,BLE,12 seconds plus 10 seconds timeout allowance,Latest valid advertisement per address with RSSI above -127 dBm
+scan,decode_advertisement,service data,FD3D or 0D00 and at least 3 bytes with model 0x48 in low seven bits,Return battery percentage from 0 to 100 and press or switch mode and protection flag
+scan,ending,string,Last six hexadecimal digits without separators and case insensitive,Ambiguous or registered matches cannot be added
+connection,verify,status,Skip protected Bots,Require a valid reply before registration
+connection,basic_info,BLE GATT,15 seconds total with 8 seconds to connect and 5 seconds for reply,No pairing request or arm action
+connection,service,UUID,cba20d00-224d-11e6-9fb8-0002a5d5c51b,Required before subscribing or writing
+connection,notify,UUID,cba20003-224d-11e6-9fb8-0002a5d5c51b,Subscribe before requesting information
+connection,write,UUID,cba20002-224d-11e6-9fb8-0002a5d5c51b,Send only 57 02 hexadecimal without GATT write response
+connection,decode_info,notification,13 bytes with success 0x01 and Bot model 0x48 and battery 0 to 100,Battery percentage and mode and firmware in tenths and timer count

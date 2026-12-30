@@ -23,6 +23,7 @@ This file records the project's supplied documentation conventions.
 | `home_control.md` | Home Control and Den Admin, roles, rules, phone check-ins, activity, delivery and preview |
 | `home_overview.md`, `home_conditions.md` | Household estimates, timeline, routines and simulation |
 | `home_devices.md` | Private hardware inventory, speaker channels, placement, coverage and review after moves |
+| `den_bots.md` | Local Windows SwitchBot Bot discovery, registration and live status |
 | `home_outputs.md`, `den_output.md` | Guided checks, manual PC output, shared Den TV and stereo chimes |
 | `den_tv.md`, `den_tv_player.md` | Web channel, running order, household data and playback controls |
 | `den_tv_export.md`, `den_tv_photos.md` | Private station export and bundled photo credits |
